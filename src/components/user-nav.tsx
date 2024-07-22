@@ -48,7 +48,7 @@ export function UserNav() {
 						</Link>
 					</DropdownMenuItem>
 					<DropdownMenuItem>
-						<Link href='#' className='flex flex-row items-center space-x-2'>
+						<Link href='/help' className='flex flex-row items-center space-x-2'>
 							<Icon icon='lucide:life-buoy' className='w-4 h-4 mr-2' />
 							<span>Ping Suav Team for Support</span>
 						</Link>

@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react';
 
-import { SideNavItem } from './types';
+import { SideNavItem, TabNavItems } from './types';
 
 export const SIDENAV_ITEMS: SideNavItem[] = [
 	{
@@ -33,4 +33,32 @@ export const SIDENAV_ITEMS: SideNavItem[] = [
 	// 		{ title: 'Web Design', path: '/clients/chat' },
 	// 	],
 	// },
+];
+
+export const TABNAV_ITEMS: TabNavItems[] = [
+	{
+		title: 'Overview',
+		path: '/profile',
+		value: 'overview',
+	},
+	{
+		title: 'Services',
+		path: '/profile/services',
+		value: 'services',
+	},
+	{
+		title: 'Reviews',
+		path: '/profile/reviews',
+		value: 'reviews',
+	},
+	{
+		title: 'Media',
+		path: '/profile/media',
+		value: 'media',
+	},
+	{
+		title: 'Notification',
+		path: '/profile/notifications',
+		value: 'notifications',
+	},
 ];

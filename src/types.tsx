@@ -10,3 +10,9 @@ export type MenuItemWithSubMenuProps = {
 	item: SideNavItem;
 	toggleOpen: () => void;
 };
+
+export type TabNavItems = {
+	title: string;
+	path: string;
+	value: string;
+};
