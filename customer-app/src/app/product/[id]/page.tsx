@@ -4,6 +4,7 @@ import React from 'react';
 import { Icon } from '@iconify/react';
 import ImageSlider from '@/components/image-slider';
 import ImageGallery from '../components/ImageGallery';
+import GoogleMaps from '@/components/Map';
 
 export default async function ProductPage({
 	params: { id },
@@ -135,7 +136,10 @@ export default async function ProductPage({
 
 							<Button variant={'outline'}>View Profile</Button>
 						</div>
-						<div className='h-96 w-full border rounded-lg bg-blue-100'></div>
+
+						<div className='h-96 w-full border rounded-lg bg-blue-100'>
+							<GoogleMaps />
+						</div>
 					</div>
 				</div>
 			</div>
