@@ -3,6 +3,7 @@ import { Button } from '@/components/button';
 import React from 'react';
 import { Icon } from '@iconify/react';
 import ImageSlider from '@/components/image-slider';
+import ImageGallery from '../components/ImageGallery';
 
 export default async function ProductPage({
 	params: { id },
@@ -21,8 +22,8 @@ export default async function ProductPage({
 				<Button>Book</Button>
 			</div>
 
-			<div className='hidden lg:flex relative w-full h-96 max-h-96  border border-[#d5d5d5] rounded-lg items-center justify-center'>
-				<p className='text-3xl font-semibold'>IMAGE GALLERY</p>
+			<div className='hidden lg:flex relative w-full h-96 max-h-96 rounded-lg items-center justify-center'>
+				<ImageGallery images={images} />
 			</div>
 			<div className='lg:hidden border border-[#d5d5d5] rounded-xl pb-2'>
 				<div className='w-full rounded-xl overflow-hidden lg:hidden'>
@@ -149,3 +150,11 @@ export default async function ProductPage({
 		</div>
 	);
 }
+
+const images = [
+	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB2023091512380020aab913Haircut1.jpg',
+	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB202309151238000a552a5eHaircut2.jpg',
+	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB20230915123801dcba1e80Haircut3.jpg',
+	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB2023091512380163c292ceHaircut4.jpg',
+	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB2023091512380163c292ceHaircut4.jpg',
+];
