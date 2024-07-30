@@ -2,6 +2,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
 import { Button } from '@/components/button';
 import React from 'react';
 import { Icon } from '@iconify/react';
+import ImageSlider from '@/components/image-slider';
+
 export default async function ProductPage({
 	params: { id },
 }: {
@@ -19,8 +21,46 @@ export default async function ProductPage({
 				<Button>Book</Button>
 			</div>
 
-			<div className='w-full h-80 border border-[#d5d5d5] rounded-lg'>
-				{/* <Slider /> */}
+			<div className='hidden lg:flex relative w-full h-96 max-h-96  border border-[#d5d5d5] rounded-lg items-center justify-center'>
+				<p className='text-3xl font-semibold'>IMAGE GALLERY</p>
+			</div>
+			<div className='lg:hidden border border-[#d5d5d5] rounded-xl pb-2'>
+				<div className='w-full rounded-xl overflow-hidden lg:hidden'>
+					<ImageSlider />
+				</div>
+				<div className='md:hidden flex justify-between font-semibold text-lg p-2'>
+					<p className=''>Service Description</p>
+					<p className='text-[#00bfcc]'>$ Price</p>
+				</div>
+				<div className='md:hidden flex justify-between text-xs px-2 py-px'>
+					<p className='flex space-x-2'>
+						<Icon
+							className='text-[#00bfcc]'
+							icon='svg-spinners:clock'
+							width='20'
+							height='20'
+						/>{' '}
+						<span>Duration</span>
+					</p>
+					<p className='flex space-x-2'>
+						<Icon
+							className='text-[#00bfcc]'
+							icon='tdesign:location'
+							width='20'
+							height='20'
+						/>{' '}
+						<span>Where</span>
+					</p>
+					<p className='flex space-x-2'>
+						<Icon
+							className='text-[#00bfcc]'
+							icon='ph:paint-brush'
+							width='20'
+							height='20'
+						/>{' '}
+						<span>Special Requests</span>
+					</p>
+				</div>
 			</div>
 
 			<div className='flex flex-col-reverse space-y-4 lg:flex-row lg:space-x-5'>
@@ -82,14 +122,14 @@ export default async function ProductPage({
 					{/* Map & Stylist Card */}
 					<div className='w-full flex flex-col space-y-4 md:flex-row md:space-x-4 md:space-y-0'>
 						<div className='md:w-1/2 h-96 border rounded-lg flex flex-col space-y-6 justify-center items-center'>
-							<Avatar className='h-36 w-36'>
+							<Avatar className='h-36 w-36 border border-black'>
 								<AvatarImage src='/avatars/02.png' alt='user avatar' />
 								<AvatarFallback>TP</AvatarFallback>
 							</Avatar>
 
-							<div>
+							<div className='flex flex-col justify-center items-center'>
 								<p className='font-semibold text-lg'>Stylist Name</p>
-								<p className='text'>Stylist Profession</p>
+								<p className='text-xs'>Stylist Profession</p>
 							</div>
 
 							<Button variant={'outline'}>View Profile</Button>
