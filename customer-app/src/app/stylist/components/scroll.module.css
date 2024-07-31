@@ -1,0 +1,33 @@
+/* RightSideSliderWrapper */
+.RightSideSliderWrapper {
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	overflow-x: scroll;
+	height: 385px;
+	width: 100%;
+	gap: 25px;
+	scroll-behavior: smooth;
+	padding-right: 50px;
+}
+
+/* Scrollbar Styles */
+.RightSideSliderWrapper::-webkit-scrollbar {
+	width: 0.375rem;
+	height: 0.5rem;
+}
+
+.RightSideSliderWrapper::-webkit-scrollbar-track {
+	background-color: transparent;
+}
+
+.RightSideSliderWrapper::-webkit-scrollbar-thumb {
+	background-color: #00bfcc;
+	border-radius: 2px;
+}
+
+@media (max-width: 820px) {
+	.RightSideSliderWrapper::-webkit-scrollbar-thumb {
+		margin-top: 0px;
+	}
+}
