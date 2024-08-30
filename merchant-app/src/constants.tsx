@@ -62,3 +62,21 @@ export const TABNAV_ITEMS: TabNavItems[] = [
 		value: 'notifications',
 	},
 ];
+
+export const OVERVIEW_NAV = [
+	{
+		id: 'basicinfo-form',
+		title: 'Basic Information',
+		href: '#basicinfo',
+	},
+	{
+		id: 'location-form',
+		title: 'Location Information',
+		href: '#location',
+	},
+	{
+		id: 'contact-form',
+		title: 'Contact Information',
+		href: '#contact',
+	},
+];
