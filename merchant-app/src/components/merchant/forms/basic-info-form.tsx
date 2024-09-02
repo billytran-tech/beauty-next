@@ -1,10 +1,12 @@
 'use client';
-import React, { FC } from 'react';
+import React, { FC, useEffect } from 'react';
 import { useFormik } from 'formik';
 import { Icon } from '@iconify/react';
 import { BasicInfoValidate } from '@/lib/validate';
 import styles from '@/components/merchant/forms/form.module.css';
 import { Button } from '@/components/button';
+// import { getMerchantProfile } from '@/app/actions';
+// import { toast } from 'sonner';
 
 interface LocationCoordinates {
 	latitude: number;
@@ -23,13 +25,27 @@ export interface InputValuesType {
 	coordinates: LocationCoordinates | null;
 }
 
-const BasicInfoForm: FC = () => {
+interface BasicInfoFormProps {
+	name: string;
+	profession: string;
+	username: string;
+	bio: string;
+}
+
+const BasicInfoForm = ({
+	...basic_info
+}: {
+	name: string;
+	username: string;
+	bio: string;
+	profession: string;
+}) => {
 	const formik = useFormik({
 		initialValues: {
-			name: '',
-			profession: '',
-			username: '',
-			bio: '',
+			name: basic_info.name,
+			profession: basic_info.profession,
+			username: basic_info.username,
+			bio: basic_info.bio,
 		},
 		validate: BasicInfoValidate,
 		onSubmit: async () => {},

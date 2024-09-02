@@ -24,13 +24,19 @@ export type InputValuesType = {
 
 const libraries = ['places']; // Define libraries
 
-const LocationInputsForm: FC = () => {
+const LocationInputsForm = ({
+	...location_info
+}: {
+	street_address: string;
+	city: string;
+	country: string;
+}) => {
 	const [loading, setLoading] = useState<boolean>(false);
 	const formik = useFormik({
 		initialValues: {
-			street_address: '',
-			city: '',
-			country: '',
+			street_address: location_info.street_address,
+			city: location_info.city,
+			country: location_info.country,
 			coordinates: {
 				latitude: 0,
 				longitude: 0,
