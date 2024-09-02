@@ -11,9 +11,53 @@ interface Errors {
     latitude?: string;
     longitude?: string;
     country?: string;
+    country_code?:string;
     bio?: string; 
+    first_name?:string;
+    last_name?:string;
   }
   
+
+export function RegisterUserValidate(values:{
+    first_name: string,
+    last_name: string,
+    country_code: string,
+    phone_number: number,
+}): Errors {
+  const errors:Errors = {};
+
+  // VALIDATE FIRST NAME 
+  if(!values.first_name) {
+    errors.first_name = 'Required';
+  } else if (values.last_name.includes(' ')) {
+    errors.first_name = 'No whitespace allowed';
+  } else if (values.first_name.length < 2) {
+    errors.first_name = 'Name must be greater than 2 characters long';
+  }
+
+  // VALIDATE LAST NAME
+  if(!values.last_name) {
+    errors.last_name = 'Required';
+  } else if (values.last_name.includes(' ')) {
+    errors.last_name = 'No whitespace allowed';
+  } else if (values.last_name.length < 2) {
+    errors.last_name = 'Name must be greater than 2 characters long';
+  }
+
+
+  // VALIDATE COUNTRY CODE
+  if(!values.country_code) {
+    errors.country_code = 'Required';
+  } else if (values.country_code.length !== 2) {
+    errors.country_code = 'Not IS0 3166 (alpha-2) format.'
+  }
+
+  // VALIDATE PHONE NUMBER
+
+
+  return errors;  
+}
+
 export function RegisterValidate(values: {
     name: string;
     profession: string;
