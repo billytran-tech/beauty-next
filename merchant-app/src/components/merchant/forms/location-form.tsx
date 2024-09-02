@@ -37,7 +37,7 @@ const LocationInputsForm: FC = () => {
 			},
 		},
 		validate: LocationInfoValidate,
-		onSubmit: async values => {},
+		onSubmit: async (values) => {},
 	});
 
 	return (
