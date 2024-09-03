@@ -146,16 +146,16 @@ export default async function RootLayout({
 		}
 	}
 
-	// return (
-	// 	<html lang='en'>
-	// 		<body className={`bg-white ${inter.className}`}>
-	// 			<Providers>
-	// 				<div className='flex'>
-	// 					<main className='flex-1'>{children}</main>
-	// 					<Toaster richColors />
-	// 				</div>
-	// 			</Providers>
-	// 		</body>
-	// 	</html>
-	// );
+	return (
+		<html lang='en'>
+			<body className={`bg-white ${inter.className}`}>
+				<Providers>
+					<div className='flex'>
+						<main className='flex-1'>{children}</main>
+						<Toaster richColors />
+					</div>
+				</Providers>
+			</body>
+		</html>
+	);
 }
