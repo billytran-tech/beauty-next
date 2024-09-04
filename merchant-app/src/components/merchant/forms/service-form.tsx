@@ -1,13 +1,50 @@
 'use client';
-import React, { useState, Key, RefObject } from 'react';
+import React, { useState, Key, RefObject, ReactElement, FC } from 'react';
 import styles from '@/components/merchant/forms/form.module.css';
 import { Textarea } from '@/components/textarea';
 import { Icon } from '@iconify/react';
 import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
 import { Button } from '@/components/button';
+import { useFormik } from 'formik';
+import { toast } from 'sonner';
+import { createService, updateService } from '@/app/actions';
 
-const ServiceForm = () => {
+interface Currency {
+	code: string;
+	symbol: string;
+	name: string;
+}
+
+interface Currency {
+	code: string;
+	symbol: string;
+	name: string;
+}
+interface Price {
+	currency: Currency;
+	amount: string;
+}
+
+interface ServiceType {
+	_id: string;
+	service_name: string;
+	duration_minutes: number;
+	description: string;
+	price: Price;
+}
+
+interface ServiceFormProps {
+	cancelComponent: ReactElement;
+	currency: Currency;
+	service?: ServiceType;
+}
+const ServiceForm: FC<ServiceFormProps> = ({
+	cancelComponent,
+	currency,
+	service,
+}) => {
+	// console.log(currency);
 	const [selectedFiles, setSelectedFiles] = useState<File[] | null>(null);
 	const [imagePreviews, setImagePreviews] = useState<string[]>([]);
 
@@ -19,7 +56,6 @@ const ServiceForm = () => {
 			...(prevSelectedFiles || []),
 			...imageFilesFiltered,
 		]);
-		console.log(selectedFiles, 'SELECTED FILES...');
 
 		const newImages = imageFilesFiltered.map((file) => ({
 			name: file.name,
@@ -33,20 +69,87 @@ const ServiceForm = () => {
 			...(prevImages || []),
 			...newImagesSRCArray,
 		]);
+
+		// formik.setFieldValue('images', imagePreviews);
 	};
 
 	const handleRemoveImage = (index: Key | null | undefined) => {
 		if (imagePreviews.length > 0) {
 			const newImages = imagePreviews.filter((_, i) => i !== index);
 			setImagePreviews(newImages);
+			formik.setFieldValue('images', newImages);
 		}
 	};
 
 	const { getRootProps, getInputProps } = useDropzone({
 		onDrop: handleImageUpload,
 	});
+
+	const initialValues = {
+		service_name: '',
+		price_amount: 0,
+		duration: 0,
+		description: '',
+		images: [],
+	};
+
+	const formik = useFormik({
+		initialValues: {
+			service_name: service ? service.service_name : '',
+			price_amount: service ? service.price.amount : '',
+			duration: service ? service.duration_minutes / 60 : 0,
+			description: service ? service.description : '',
+			images: [],
+		},
+		// validate: LocationInfoValidate,
+		onSubmit: async (values) => {
+			const toastId = toast('Suav');
+			const data = {
+				service_name: values.service_name,
+				price: {
+					currency: currency,
+					amount: values.price_amount,
+				},
+				out_call: false,
+				duration_minutes: values.duration * 60,
+				description: values.description,
+			};
+
+			if (service) {
+				toast.loading('Updating Product Information...', { id: toastId });
+				const result = await updateService(data, service._id);
+				if (result.error) {
+					toast.error(`Error: ${result.status}`, {
+						id: toastId,
+						description: JSON.stringify(result.message),
+					});
+				} else {
+					toast.success('Service Updated Successfully', {
+						id: toastId,
+					});
+				}
+			} else {
+				toast.loading('Uploading Product Information...', { id: toastId });
+
+				const result = await createService(data);
+				if (result.error) {
+					toast.error(`Error: ${result.status}`, {
+						id: toastId,
+						description: JSON.stringify(result.message),
+					});
+				} else {
+					toast.success('Service Created Successfully', {
+						id: toastId,
+					});
+				}
+			}
+		},
+	});
 	return (
-		<form className='h-fit space-y-4 flex flex-col items-stretch min-w-[250px] w-full border-2 border-dashed border-black mt-2 p-5 rounded-lg '>
+		<form
+			className='h-fit space-y-4 flex flex-col items-stretch min-w-[250px] w-full border-2 border-dashed border-black mt-2 p-5 rounded-lg '
+			onSubmit={formik.handleSubmit}
+		>
 			<div className={styles.InputBox}>
 				<label htmlFor='product_name' className={styles.OverviewLabel}>
 					Product Name
@@ -55,6 +158,7 @@ const ServiceForm = () => {
 					className={styles.OverviewInput}
 					id='product_name'
 					placeholder='Product Name'
+					{...formik.getFieldProps('service_name')}
 				/>
 			</div>
 			<div className='flex space-x-4'>
@@ -67,7 +171,7 @@ const ServiceForm = () => {
 						id='duration'
 						type='number'
 						placeholder='0'
-						// {...formik.getFieldProps('name')}
+						{...formik.getFieldProps('duration')}
 					/>
 				</div>
 				<div className={styles.InputBox}>
@@ -80,10 +184,10 @@ const ServiceForm = () => {
 							id='price'
 							placeholder='0'
 							type='number'
-							// {...formik.getFieldProps('name')}
+							{...formik.getFieldProps('price_amount')}
 						/>
 						<div className='h-full w-16 bg-[#d5d5d5] text-[#707070] flex items-center text-center justify-center rounded-lg'>
-							US$
+							{currency.code}
 						</div>
 					</div>
 				</div>
@@ -92,7 +196,10 @@ const ServiceForm = () => {
 				<label htmlFor='description' className={styles.OverviewLabel}>
 					Description
 				</label>
-				<Textarea placeholder='Product description...' />
+				<Textarea
+					placeholder='Product description...'
+					{...formik.getFieldProps('description')}
+				/>
 			</div>
 
 			{imagePreviews.length > 0 ? (
@@ -138,11 +245,9 @@ const ServiceForm = () => {
 			</div>
 
 			<div className='flex w-full space-x-4'>
-				<Button className='w-full' variant='outline' type='button'>
-					Cancel
-				</Button>
-				<Button className='w-full' type='button'>
-					Add Product
+				{cancelComponent}
+				<Button className='w-full' type='submit'>
+					{service ? 'Edit Product' : 'Add Product'}
 				</Button>
 			</div>
 		</form>

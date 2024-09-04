@@ -90,14 +90,14 @@ export default async function RootLayout({
 	// const phone_verification_status = 200;
 	// const verification_status = {
 	// 	is_verified: false,
-	// // };
+	// // // };
 	// console.log(user_profile_status, 'USER_PROFILE_STATUS');
 	// console.log(merchant_profile_status, 'MERCHANT_PROFILE_STATUS');
 	// console.log(phone_verification_status(), 'PHONE NUMBER VERIFIED STATUS');
 	const onboarding_complete =
 		merchant_profile_res.status === 200 &&
 		user_profile_status === 200 &&
-		phone_verification_status;
+		phone_verification_status();
 	// const onboarding_complete = false;
 	// if (user_profile_status === 500) {
 

@@ -229,6 +229,69 @@ export async function getUserProfile() {
         
 }
 
+export async function getUserCountry() {
+
+    const user = await getUserProfile();
+    const country = user.message.country;
+    return country;
+}
+
+export async function getUserCurrency() {
+    const user = await getUserProfile();
+    const currency = user.message.country.currency;
+    return currency;
+}
+
+export async function getMyServices() {
+    const session = await getServerSession(authOptions);
+
+    try {
+        const response = await fetch(
+            `${process.env.API_STAGING_URL}/services/get_my_services`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${session?.user!.access_token}`,
+                },
+            }
+        );
+        if (!response.ok) {
+
+            const errorResponse = await response.json();
+            const errorMessage = errorResponse.error || `Request failed with status ${response.status}`;
+        
+            const result = {
+                error: true,
+                message: errorMessage,
+                status: response.status
+            }
+            return result
+        }
+        
+        const data = await response.json();
+        const result = {
+            error: false,
+            message: data,
+            status: response.status
+        }
+        return result
+    }
+    catch (error) {
+        console.error('An error occurred:', error);
+        const typedError = error as Error;
+        
+        // Fallback error message in case the error is not from the API response
+        // Since we might not have a status code in this case, use 500 as a fallback
+        const result = {
+            error: true,
+            message: typedError.message,
+            status: 500
+        }
+        return result
+    }
+    
+}
+
 export async function getMerchantProfile() {
     const session = await getServerSession(authOptions);
     try {
@@ -409,6 +472,175 @@ export async function submitVerificationCode(values: VerificationCode) {
         console.error('An error occurred:', error);
         const typedError = error as Error;
 
+        const result = {
+            error: true,
+            message: typedError.message,
+            status: 500
+        }
+        return result
+    }
+}
+
+interface Price{
+    currency:Currency;
+    amount: string;
+}
+
+interface CreateService {
+    service_name: string;
+    duration_minutes: number;
+    description: string;
+    price: Price
+}
+export async function createService(values:CreateService){
+    const session = await getServerSession(authOptions);
+    // console.log(values)
+
+    try {
+        const response = await fetch(`${process.env.API_STAGING_URL}/services/create`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${session?.user.access_token}`
+            },
+            body: JSON.stringify(values),
+        })
+
+        if (!response.ok) {
+
+            const errorResponse = await response.json();
+            const errorMessage = errorResponse.error || `Request failed with status ${response.status}`;
+            const result = {
+                error: true,
+                message: errorMessage,
+                status: response.status
+            }
+            return result
+        }
+        
+        const data = await response.json();
+        const result = {
+            error: false,
+            message: data,
+            status: response.status
+        }
+
+        revalidatePath('/profile/services')
+        return result
+    }
+    catch (error) {
+        console.error('An error occurred:', error);
+        const typedError = error as Error;
+        
+        // Fallback error message in case the error is not from the API response
+        // Since we might not have a status code in this case, use 500 as a fallback
+        const result = {
+            error: true,
+            message: typedError.message,
+            status: 500
+        }
+        return result
+    }
+}
+
+type UpdateService={
+    service_name: string;
+    duration_minutes: number;
+    out_call: boolean;
+    description: string;
+    price: Price
+}
+export async function updateService(values:UpdateService, id: string){
+    const session = await getServerSession(authOptions);
+    // console.log(values)
+
+    try {
+        const response = await fetch(`${process.env.API_STAGING_URL}/services/update/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${session?.user.access_token}`
+            },
+            body: JSON.stringify(values),
+        })
+
+        if (!response.ok) {
+            const errorResponse = await response.json();
+            const errorMessage = errorResponse.error || `Request failed with status ${response.status}`;
+            const result = {
+                error: true,
+                message: errorMessage,
+                status: response.status
+            }
+            return result
+        }
+        
+        const data = await response.json();
+        const result = {
+            error: false,
+            message: data,
+            status: response.status
+        }
+
+        revalidatePath('/profile/services')
+        return result
+    }
+    catch (error) {
+        console.error('An error occurred:', error);
+        const typedError = error as Error;
+        
+        // Fallback error message in case the error is not from the API response
+        // Since we might not have a status code in this case, use 500 as a fallback
+        const result = {
+            error: true,
+            message: typedError.message,
+            status: 500
+        }
+        return result
+    }
+}
+
+export async function deleteService(service_id:string){
+    const session = await getServerSession(authOptions);
+    // console.log(values)
+
+    try {
+        const response = await fetch(`${process.env.API_STAGING_URL}/services/delete/${service_id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${session?.user.access_token}`
+            },
+        })
+
+        if (!response.ok) {
+
+            const errorResponse = await response.json();
+            const errorMessage = errorResponse.error || `Request failed with status ${response.status}`;
+            const result = {
+                error: true,
+                message: errorMessage,
+                status: response.status
+            }
+            return result
+        }
+        
+        const data = await response.json();
+        const result = {
+            error: false,
+            message: data,
+            status: response.status
+        }
+
+        revalidatePath('/profile/services')
+        return result
+    }
+    catch (error) {
+        console.error('An error occurred:', error);
+        const typedError = error as Error;
+        
+        // Fallback error message in case the error is not from the API response
+        // Since we might not have a status code in this case, use 500 as a fallback
         const result = {
             error: true,
             message: typedError.message,
