@@ -16,6 +16,7 @@ import { deleteService } from '@/app/actions';
 import { toast } from 'sonner';
 import ServiceForm from '@/components/merchant/forms/service-form';
 import ImageSlider from '@/components/image-slider';
+import { Icon } from '@iconify/react';
 
 interface Currency {
 	code: string;
@@ -58,10 +59,11 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 			{/* <span className='font-bold text-4xl'>Services</span> */}
 			<div className='h-[470px] w-[400px] border border-black rounded-lg p-3 space-y-3'>
 				<p className='font-bold text-lg'>{service.service_name}</p>
-				<div className='flex space-x-4'>
+				<div className='flex space-x-4 items-center'>
 					<p className='text-[#00bfcc] font-bold'>
 						{service.price.currency.symbol} {service.price.amount}
 					</p>
+					<Icon icon='bi:dot' height='22' width='22' />
 					<p>{service.duration_minutes}mins</p>
 				</div>
 				<p className='text-[#292c37] h-[5.5rem] overflow-y-scroll'>

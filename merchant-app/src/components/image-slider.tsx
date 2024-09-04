@@ -37,7 +37,9 @@ const ImageSlider: FC = () => {
 							alt={`image-${i}`}
 							sizes='100%'
 							fill
-							objectFit='cover'
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 				</SplideSlide>
