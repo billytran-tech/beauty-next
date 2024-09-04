@@ -15,6 +15,7 @@ import { buttonVariants } from '@/components/button';
 import { deleteService } from '@/app/actions';
 import { toast } from 'sonner';
 import ServiceForm from '@/components/merchant/forms/service-form';
+import ImageSlider from '@/components/image-slider';
 
 interface Currency {
 	code: string;
@@ -67,7 +68,10 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 					{service.description}{' '}
 				</p>
 
-				<div className='h-52 w-full border rounded-lg bg-[#292c37]'></div>
+				<div className='h-52 w-full border rounded-lg relative overflow-hidden'>
+					{/* bg-[#292c37] */}
+					<ImageSlider />
+				</div>
 				<div className='w-full flex space-x-4'>
 					<AlertDialog>
 						<AlertDialogTrigger

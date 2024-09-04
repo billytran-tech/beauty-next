@@ -3,7 +3,16 @@ import {withSentryConfig} from '@sentry/nextjs';
 const nextConfig = {
     env: {
         GOOGLE_MAPS_KEY: process.env.GOOGLE_MAPS_KEY
-    }
+    },
+    images: {
+        remotePatterns: [
+            {
+              protocol: 'https',
+              hostname: 'suavmedia.blob.core.windows.net',
+              port: '',
+            },
+        ]
+    },
 };
 
 export default withSentryConfig(nextConfig, {
