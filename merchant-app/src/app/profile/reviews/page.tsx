@@ -2,7 +2,7 @@ import React from 'react';
 import { ReviewsTable } from './components/reviews-table';
 import { columns } from './components/columns';
 
-export type Review = {
+type Review = {
 	name: string;
 	review: string;
 	service: string;
@@ -11,7 +11,7 @@ export type Review = {
 	published: boolean;
 };
 
-export const reviews: Review[] = [
+const reviews: Review[] = [
 	{
 		name: 'Alice Johnson',
 		review:
