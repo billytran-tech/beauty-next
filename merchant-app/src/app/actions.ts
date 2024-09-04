@@ -339,6 +339,12 @@ export async function getMerchantProfile() {
     }
 }
 
+export async function getNotificationPreferences() {
+    const userProfile = await getMerchantProfile();
+    return userProfile.message.settings.notification_preferences;
+
+}
+
 export async function getPhoneVerificationStatus() {
     const session = await getServerSession(authOptions);
     try {
