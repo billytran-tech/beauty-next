@@ -1,0 +1,124 @@
+'use client';
+import React from 'react';
+import { Icon } from '@iconify/react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
+import { Badge } from '@/components/badge';
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from '@/components/select';
+import { useBooking } from '../../bookings/use-booking';
+import { Booking } from './data';
+
+interface BookingListProps {
+	items: Booking[];
+}
+
+export function BookingList({ items }: BookingListProps) {
+	const [booking, setBooking] = useBooking();
+	// items.map((item) => console.log(item.merchant.name));
+	return (
+		// <div className='flex w-full md:h-[calc(100vh-100px)] border border-dashed border-black '>
+		<div className='w-full md:w-1/2 lg:w-[30%] lg:border-r h-full p-5 overflow-scroll space-y-4'>
+			<div className='flex justify-between items-center'>
+				<h1 className='font-bold text-2xl'>Bookings</h1>
+				<Select>
+					<SelectTrigger className='w-32 bg-gray-100 h-6 text-gray-400'>
+						<SelectValue placeholder='Sort' />
+					</SelectTrigger>
+					<SelectContent className='bg-white'>
+						<SelectItem value='type'>Time</SelectItem>
+						<SelectItem value='price'>Price</SelectItem>
+						<SelectItem value='service-type'>Service Type</SelectItem>
+					</SelectContent>
+				</Select>
+			</div>
+
+			{items.map((item) => (
+				// {console.log(item)}
+				<div
+					key={item._id}
+					className={
+						item._id === booking.selected ? 'bg-gray-200 rounded-2xl' : ''
+					}
+					onClick={() =>
+						setBooking({
+							...booking,
+							selected: item._id,
+						})
+					}
+				>
+					<BookingsCard booking={item} />
+				</div>
+				// <div>hello</div>
+			))}
+			{/* <BookingsCard />
+			<BookingsCard />
+			<BookingsCard /> */}
+		</div>
+
+		// </div>
+	);
+}
+
+interface BookingProps {
+	booking: Booking;
+}
+
+function BookingsCard({ booking }: BookingProps) {
+	// console.log(booking, 'BOOKING');
+	return (
+		<div className='flex p-2 full border rounded-2xl space-x-3 xl:space-x-4 items-center hover:bg-gray-200 cursor-pointer'>
+			<Avatar className='w-10 h-10 sm:w-12 sm:h-12 border border-black'>
+				<AvatarImage
+					src={`${booking.merchant.profile_image_url}`}
+					alt='user avatar'
+				/>
+				<AvatarFallback>{booking.merchant.name[0]}</AvatarFallback>
+			</Avatar>
+
+			<div className='flex-1 space-y-px sm:space-y-1'>
+				<div className='flex justify-between items-center'>
+					<p className='font-semibold text-sm sm:text-base'>
+						{booking.merchant.name}
+					</p>
+					<Badge className='bg-[#fff7db] text-[#B88F00] rounded-lg font-normal text-xs'>
+						{booking.booking_status}
+					</Badge>
+				</div>
+				<p className='text-xs sm:text-sm'>
+					You&apos;re booked for{' '}
+					<span className='font-bold'>{booking.service.service_name}</span>{' '}
+				</p>
+				<div className='flex justify-between'>
+					<div className='flex items-center space-x-2 xl:space-x-6 text-gray-400 text-xs sm:text-sm'>
+						<p className='flex space-x-px xl:space-x-2 items-center'>
+							<Icon
+								className='text-[#00bfcc]'
+								icon='svg-spinners:clock'
+								width='10'
+								height='10'
+							/>{' '}
+							<span>{booking.service.duration} mins</span>
+						</p>
+						{/* <p className='flex space-x-px items-center'>
+							<Icon
+								className='text-[#00bfcc]'
+								icon='tdesign:location'
+								width='10'
+								height='10'
+							/>{' '}
+							<span>123 Main Rd</span>
+						</p> */}
+					</div>
+					<p className='font-semibold text-sm sm:text-base xl:text-lg'>
+						{booking.service.price.currency} {booking.service.price.amount}
+					</p>
+				</div>
+			</div>
+		</div>
+	);
+}
