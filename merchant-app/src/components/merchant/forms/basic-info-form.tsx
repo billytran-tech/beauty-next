@@ -1,10 +1,14 @@
 'use client';
 import React, { FC, useEffect } from 'react';
+import { FaCheckCircle } from 'react-icons/fa';
+import { CgUnavailable } from 'react-icons/cg';
 import { useFormik } from 'formik';
 import { Icon } from '@iconify/react';
 import { BasicInfoValidate } from '@/lib/validate';
 import styles from '@/components/merchant/forms/form.module.css';
 import { Button } from '@/components/button';
+import { debounce } from '@/lib/debounce';
+import { toast } from 'sonner';
 // import { getMerchantProfile } from '@/app/actions';
 // import { toast } from 'sonner';
 
@@ -48,11 +52,45 @@ const BasicInfoForm = ({
 			bio: basic_info.bio,
 		},
 		validate: BasicInfoValidate,
-		onSubmit: async () => {},
+		onSubmit: async (values) => {
+			toast(
+				<div>
+					<pre className='mt-2 w-[340px] rounded-md bg-slate-950 p-4'>
+						<code className='text-white'>
+							{JSON.stringify(values, null, 2)}
+						</code>
+					</pre>
+				</div>
+			);
+		},
 	});
 
 	const [loading, setLoading] = React.useState(false);
 	const [usernameAvailable, setUsernameAvailable] = React.useState(true);
+
+	const debouncedCheckUsername = debounce(async (newUsername: string) => {
+		setLoading(true);
+		try {
+			const response = await fetch(
+				`/api/username/check-availability/${newUsername}`,
+				{ method: 'GET' }
+			);
+			if (!response.ok)
+				throw new Error('Failed to check username availability');
+			const result = await response.json();
+			setUsernameAvailable(result.data.available);
+		} catch (error) {
+			console.error('Error checking username availability:', error);
+		} finally {
+			setLoading(false);
+		}
+	}, 500);
+
+	useEffect(() => {
+		if (formik.values.username) {
+			debouncedCheckUsername(formik.values.username);
+		}
+	}, [formik.values.username]);
 
 	return (
 		<form
@@ -94,10 +132,27 @@ const BasicInfoForm = ({
 						<span />
 					</div>
 				) : usernameAvailable ? (
+					<FaCheckCircle
+						color='#00bfcc'
+						size={20}
+						className={styles.StyledCheckingValidity}
+					/>
+				) : (
+					<CgUnavailable
+						color='#AD0000'
+						size={20}
+						className={styles.StyledCheckingValidity}
+					/>
+				)}
+				{/* {loading ? (
+					<div className={styles.StyledLoader}>
+						<span />
+					</div>
+				) : usernameAvailable ? (
 					<Icon icon='icon-park-solid:check-one' width='10' height='10' />
 				) : (
 					<Icon icon='gg:unavailable' width='10' height='10' />
-				)}
+				)} */}
 				{/* Display error message if any */}
 				{formik.touched.username && formik.errors.username && (
 					<span className={styles.ErrorSpan}>{formik.errors.username}</span>
@@ -144,7 +199,7 @@ const BasicInfoForm = ({
 			{/* Other input fields similar to username field */}
 			{/* Update Button */}
 			<div className={styles.ButtonContainer}>
-				<Button>Update</Button>
+				<Button type='submit'>Update</Button>
 			</div>
 		</form>
 	);
