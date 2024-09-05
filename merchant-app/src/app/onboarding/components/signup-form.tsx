@@ -1,5 +1,7 @@
 'use client';
-import React, { FC, useState } from 'react';
+import React, { FC } from 'react';
+import { Loader2 } from 'lucide-react';
+
 import { useFormik } from 'formik';
 import { Icon } from '@iconify/react';
 import { RegisterUserValidate } from '@/lib/validate';
@@ -18,7 +20,6 @@ import {
 } from '@/components/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
 import { toast } from 'sonner';
-import { useSession } from 'next-auth/react';
 import { registerUser } from '@/app/actions';
 
 interface LocationCoordinates {
@@ -112,6 +113,8 @@ interface SignUpFormProps {
 	countries: Country[];
 }
 const SignUpForm: FC<SignUpFormProps> = ({ countries }) => {
+	const [isSubmitting, setIsSubmitting] = React.useState(false);
+
 	const formik = useFormik({
 		initialValues: {
 			first_name: '',
@@ -121,6 +124,8 @@ const SignUpForm: FC<SignUpFormProps> = ({ countries }) => {
 		},
 		validate: RegisterUserValidate,
 		onSubmit: async (values) => {
+			setIsSubmitting(true);
+
 			const data_to_submit = {
 				first_name: values.first_name,
 				last_name: values.last_name,
@@ -132,6 +137,7 @@ const SignUpForm: FC<SignUpFormProps> = ({ countries }) => {
 				toast.error(`Error: ${result.status}`, {
 					description: JSON.stringify(result.message),
 				});
+				setIsSubmitting(false);
 			} else {
 				toast.success(JSON.stringify(result.message));
 			}
@@ -246,7 +252,16 @@ const SignUpForm: FC<SignUpFormProps> = ({ countries }) => {
 			{/* Other input fields similar to username field */}
 			{/* Update Button */}
 			<div className={styles.ButtonContainer}>
-				<Button type='submit'>Submit</Button>
+				<Button disabled={isSubmitting} type='submit'>
+					{isSubmitting ? (
+						<>
+							<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+							Please wait
+						</>
+					) : (
+						'Submit'
+					)}
+				</Button>
 			</div>
 		</form>
 	);

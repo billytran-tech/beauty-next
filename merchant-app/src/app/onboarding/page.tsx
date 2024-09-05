@@ -74,6 +74,7 @@ export default async function OnboardingPage() {
 	const user_profile_exists = user_profile_status === 200;
 	const merchant_profile_exists = merchant_profile_status === 200;
 	const phone_is_verified = phone_verification_status();
+	console.log(merchant_profile_res);
 
 	return (
 		<div className='flex items-center md:h-[calc(100vh-10rem)] h-screen justify-center'>

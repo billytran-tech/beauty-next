@@ -1,8 +1,11 @@
 'use client';
-import React, { FC, useMemo, useRef } from 'react';
+import React, { FC, useEffect, useMemo, useRef } from 'react';
 import { useFormik } from 'formik';
+import { Loader2 } from 'lucide-react';
 import { Icon } from '@iconify/react';
-// import { SignUpValidate } from '@/lib/validate';
+import { FaCheckCircle } from 'react-icons/fa';
+import { CgUnavailable } from 'react-icons/cg';
+import { RegisterMerchantValidate } from '@/lib/validate';
 import { Autocomplete, Libraries, LoadScript } from '@react-google-maps/api';
 import styles from '@/components/merchant/forms/form.module.css';
 import { Button } from '@/components/button';
@@ -80,6 +83,8 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 	// const libraries = useMemo(() => ['places'], []);
 	// const libraries = useMemo(() => ['places'] as const, []);
 	const libraries: Libraries = useMemo(() => ['places'], []);
+	const [usernameAvailable, setUsernameAvailable] = React.useState(true);
+	const [isSubmitting, setIsSubmitting] = React.useState(false);
 
 	const formik = useFormik({
 		initialValues: {
@@ -87,14 +92,16 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 			profession: '',
 			username: '',
 			latitude: 0,
+			username_available: usernameAvailable,
 			longitude: 0,
 			bio: '',
 			street_address: '',
 			city: '',
 		},
-		// validate: BasicInfoValidate,
+		validate: RegisterMerchantValidate,
 		onSubmit: async (values) => {
 			// console.log(values);
+			setIsSubmitting(true);
 			const data_to_submit = {
 				name: values.name,
 				profession: values.profession,
@@ -115,6 +122,7 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 				toast.error(`Error: ${result.status}`, {
 					description: JSON.stringify(result.message),
 				});
+				setIsSubmitting(false);
 			} else {
 				toast.success('Registration Successful', {
 					description: 'Redirecting you soon...',
@@ -180,6 +188,33 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 		formik.setFieldValue('city', city);
 	};
 
+	const [loading, setLoading] = React.useState(false);
+
+	const debouncedCheckUsername = debounce(async (newUsername: string) => {
+		setLoading(true);
+		try {
+			const response = await fetch(
+				`/api/username/check-availability/${newUsername}`,
+				{ method: 'GET' }
+			);
+			if (!response.ok)
+				throw new Error('Failed to check username availability');
+			const result = await response.json();
+			setUsernameAvailable(result.data.available);
+			formik.setFieldValue('username_available', result.data.available);
+		} catch (error) {
+			console.error('Error checking username availability:', error);
+		} finally {
+			setLoading(false);
+		}
+	}, 500);
+
+	useEffect(() => {
+		if (formik.values.username) {
+			debouncedCheckUsername(formik.values.username);
+		}
+	}, [formik.values.username]);
+
 	return (
 		<form
 			className='h-fit space-y-4 flex flex-col items-stretch min-w-[250px] w-full max-w-[420px] mt-2 shadow-md p-5 rounded-lg border'
@@ -215,7 +250,23 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 					placeholder='Username'
 					{...formik.getFieldProps('username')}
 				/>
-
+				{loading ? (
+					<div className={styles.StyledLoader}>
+						<span />
+					</div>
+				) : usernameAvailable ? (
+					<FaCheckCircle
+						color='#00bfcc'
+						size={20}
+						className={styles.StyledCheckingValidity}
+					/>
+				) : (
+					<CgUnavailable
+						color='#AD0000'
+						size={20}
+						className={styles.StyledCheckingValidity}
+					/>
+				)}
 				{/* {loading ? (
 						<div className={styles.StyledLoader}>
 							<span />
@@ -355,7 +406,16 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 			{/* Other input fields similar to username field */}
 			{/* Update Button */}
 			<div className={styles.ButtonContainer}>
-				<Button type='submit'>Submit</Button>
+				<Button disabled={isSubmitting} type='submit'>
+					{isSubmitting ? (
+						<>
+							<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+							Please wait
+						</>
+					) : (
+						'Submit'
+					)}
+				</Button>
 			</div>
 		</form>
 	);

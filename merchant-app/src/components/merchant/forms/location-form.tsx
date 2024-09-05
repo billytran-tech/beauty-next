@@ -81,6 +81,9 @@ const LocationInputsForm = ({
 						placeholder='City'
 						{...formik.getFieldProps('city')}
 					/>
+					{formik.touched.city && formik.errors.city && (
+						<span className={styles.ErrorSpan}>{formik.errors.city}</span>
+					)}
 				</div>
 			</div>
 			<div className={styles.InputBox}>
