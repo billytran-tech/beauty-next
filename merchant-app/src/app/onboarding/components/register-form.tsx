@@ -136,7 +136,7 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 	const [open, setOpen] = React.useState(false);
 	const [value, setValue] = React.useState('');
 
-	const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
+	const googleMapsApiKey = process.env.GOOGLE_MAPS_KEY;
 
 	const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
 	const autocompleteCityRef = useRef<google.maps.places.Autocomplete | null>(

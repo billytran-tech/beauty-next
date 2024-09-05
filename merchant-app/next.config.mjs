@@ -2,7 +2,7 @@ import {withSentryConfig} from '@sentry/nextjs';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     env: {
-        GOOGLE_MAPS_KEY: process.env.GOOGLE_MAPS_KEY
+        GOOGLE_MAPS_KEY: process.env.GOOGLE_MAPS_API_KEY
     },
     images: {
         remotePatterns: [
