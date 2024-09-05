@@ -5,10 +5,13 @@ import { Textarea } from '@/components/textarea';
 import { Icon } from '@iconify/react';
 import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
+import { Loader2 } from 'lucide-react';
+
 import { Button } from '@/components/button';
 import { useFormik } from 'formik';
 import { toast } from 'sonner';
 import { createService, updateService } from '@/app/actions';
+import { ServiceValidate } from '@/lib/validate';
 
 interface Currency {
 	code: string;
@@ -47,6 +50,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 	// console.log(currency);
 	const [selectedFiles, setSelectedFiles] = useState<File[] | null>(null);
 	const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+	const [isSubmitting, setIsSubmitting] = React.useState(false);
 
 	const handleImageUpload = (imageFiles: File[]) => {
 		const imageFilesFiltered = imageFiles.filter((file) =>
@@ -85,30 +89,31 @@ const ServiceForm: FC<ServiceFormProps> = ({
 		onDrop: handleImageUpload,
 	});
 
-	const initialValues = {
-		service_name: '',
-		price_amount: 0,
-		duration: 0,
-		description: '',
-		images: [],
-	};
+	// const initialValues = {
+	// 	service_name: '',
+	// 	price_amount: 0,
+	// 	duration: 0,
+	// 	description: '',
+	// 	images: [],
+	// };
 
 	const formik = useFormik({
 		initialValues: {
 			service_name: service ? service.service_name : '',
-			price_amount: service ? service.price.amount : '',
+			price_amount: service ? Number(service.price.amount) : 0,
 			duration: service ? service.duration_minutes / 60 : 0,
 			description: service ? service.description : '',
 			images: [],
 		},
-		// validate: LocationInfoValidate,
+		validate: ServiceValidate,
 		onSubmit: async (values) => {
+			setIsSubmitting(true);
 			const toastId = toast('Suav');
 			const data = {
 				service_name: values.service_name,
 				price: {
 					currency: currency,
-					amount: values.price_amount,
+					amount: String(values.price_amount),
 				},
 				out_call: false,
 				duration_minutes: values.duration * 60,
@@ -123,6 +128,8 @@ const ServiceForm: FC<ServiceFormProps> = ({
 						id: toastId,
 						description: JSON.stringify(result.message),
 					});
+
+					setIsSubmitting(false);
 				} else {
 					toast.success('Service Updated Successfully', {
 						id: toastId,
@@ -137,6 +144,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 						id: toastId,
 						description: JSON.stringify(result.message),
 					});
+					setIsSubmitting(false);
 				} else {
 					toast.success('Service Created Successfully', {
 						id: toastId,
@@ -160,6 +168,9 @@ const ServiceForm: FC<ServiceFormProps> = ({
 					placeholder='Product Name'
 					{...formik.getFieldProps('service_name')}
 				/>
+				{formik.touched.service_name && formik.errors.service_name && (
+					<span className={styles.ErrorSpan}>{formik.errors.service_name}</span>
+				)}
 			</div>
 			<div className='flex space-x-4'>
 				<div className={styles.InputBox}>
@@ -173,6 +184,9 @@ const ServiceForm: FC<ServiceFormProps> = ({
 						placeholder='0'
 						{...formik.getFieldProps('duration')}
 					/>
+					{formik.touched.duration && formik.errors.duration && (
+						<span className={styles.ErrorSpan}>{formik.errors.duration}</span>
+					)}
 				</div>
 				<div className={styles.InputBox}>
 					<label htmlFor='price' className={styles.OverviewLabel}>
@@ -190,6 +204,11 @@ const ServiceForm: FC<ServiceFormProps> = ({
 							{currency.code}
 						</div>
 					</div>
+					{formik.touched.price_amount && formik.errors.price_amount && (
+						<span className={styles.ErrorSpan}>
+							{formik.errors.price_amount}
+						</span>
+					)}
 				</div>
 			</div>
 			<div className=''>
@@ -200,6 +219,9 @@ const ServiceForm: FC<ServiceFormProps> = ({
 					placeholder='Product description...'
 					{...formik.getFieldProps('description')}
 				/>
+				{formik.touched.description && formik.errors.description && (
+					<span className={styles.ErrorSpan}>{formik.errors.description}</span>
+				)}
 			</div>
 
 			{imagePreviews.length > 0 ? (
@@ -246,8 +268,17 @@ const ServiceForm: FC<ServiceFormProps> = ({
 
 			<div className='flex w-full space-x-4'>
 				{cancelComponent}
-				<Button className='w-full' type='submit'>
-					{service ? 'Edit Product' : 'Add Product'}
+				<Button className='w-full' disabled={isSubmitting} type='submit'>
+					{isSubmitting ? (
+						<>
+							<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+							Please wait
+						</>
+					) : service ? (
+						'Edit Product'
+					) : (
+						'Add Product'
+					)}
 				</Button>
 			</div>
 		</form>

@@ -15,8 +15,48 @@ interface Errors {
     bio?: string; 
     first_name?:string;
     last_name?:string;
+    description?:string;
+    duration?:string;
+    price_amount?:string;
+    service_name?:string;
   }
   
+export function RegisterMerchantValidate(values:{
+  name:string,
+  username:string,
+  username_available: boolean,
+  profession:string,
+  city: string,
+  bio: string,
+  latitude: number,
+  longitude: number,
+  street_address: string,
+}): Errors {
+  const errors:Errors = {};
+
+  // console.log(values)
+  // VALIDATE NAME
+  if(!values.name) {
+    errors.name = 'Required';
+  }
+  
+  if (!values.profession) {
+    errors.profession = 'Required';
+  }
+   if (!values.city) {
+    errors.city = 'Required';
+  } 
+   if (!values.username) {
+    errors.username = 'Required';
+  } 
+   if (!values.username_available) {
+    console.log('HHIT USNO')
+    errors.username = 'Username not available';
+  }
+  return errors;
+
+}
+
 
 export function RegisterUserValidate(values:{
     first_name: string,
@@ -139,18 +179,15 @@ export function RegisterValidate(values: {
   
     if (!values.name) {
       errors.name = 'Required';
-    } else if (values.name.includes(' ')) {
-      errors.name = 'Invalid name...!';
     }
+    
     else if(values.name.length < 2) {
       errors.name = 'Name must be greater than 2 characters long';
     }
   
     if (!values.profession) {
       errors.profession = 'Required';
-    } else if (values.profession.includes(' ')) {
-      errors.profession = 'Invalid profession...!';
-    }
+    } 
     
     // if(!values.username) {
     //   errors.username = 'Required';
@@ -199,4 +236,45 @@ export function RegisterValidate(values: {
     
   
       return errors;
+  }
+  
+
+  export function ServiceValidate(values: {
+    service_name: string,
+    price_amount: number,
+    duration: number,
+    description: string,
+    images: [],
+  }): Errors {
+    const errors: Errors = {};
+
+    if(!values.service_name) {
+      errors.service_name = 'Required';
+    }
+     // Validate price_amount
+  if (!values.price_amount && values.price_amount !== 0) {
+    errors.price_amount = 'Required';
+  } else if (isNaN(values.price_amount)) {
+    errors.price_amount = 'Must be a valid number';
+  } else if (Math.floor(values.price_amount * 100) !== values.price_amount * 100) {
+    errors.price_amount = 'Price can only have two decimal places';
+  }
+
+ // Validate duration (must be a whole number or .5 intervals)
+ if (!values.duration && values.duration !== 0) {
+    errors.duration = 'Required';
+  } else if (values.duration <= 0) {
+    errors.duration = 'Duration must be greater than 0';
+  } else if (values.duration % 0.5 !== 0) {
+    errors.duration = 'Duration must be a whole number or in .5 intervals';
+  }
+
+  // Validate description
+  if (!values.description) {
+    errors.description = 'Required';
+  } else if (values.description.length < 10) {
+    errors.description = 'Description must be at least 10 characters';
+  }
+  return errors;
+
   }
