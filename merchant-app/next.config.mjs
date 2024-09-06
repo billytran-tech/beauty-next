@@ -1,4 +1,15 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
-
-export default nextConfig;
+const nextConfig = {
+    env: {
+        GOOGLE_MAPS_KEY: process.env.GOOGLE_MAPS_API_KEY
+    },
+    images: {
+        remotePatterns: [
+            {
+              protocol: 'https',
+              hostname: 'suavmedia.blob.core.windows.net',
+              port: '',
+            },
+        ]
+    },
+};

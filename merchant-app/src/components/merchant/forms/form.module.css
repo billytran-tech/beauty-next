@@ -1,0 +1,320 @@
+/* .OverviewContainer {
+	width: 350px;
+	height: fit-content;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: space-between;
+	min-width: 220px;
+	padding-left: 2px;
+} */
+/* .InputBox {
+	position: relative;
+	width: 100%;
+	height: fit-content;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	font-size: var(--font-size-16);
+	gap: 5px;
+	margin-bottom: 30px;
+	max-width: 500px;
+} */
+.RegisterFormContainer {
+	margin-top: -75px;
+	display: flex;
+	height: 100vh;
+	width: 100vw;
+	justify-content: center;
+	align-items: center;
+}
+
+/* RegisterInputsContainer */
+.RegisterInputsContainer {
+	height: fit-content;
+	gap: 15px;
+	/* border: 1px solid black; */
+	border-radius: 20px;
+	box-shadow: 2px 2px 5px #3b3c4b;
+	/* background: #3b3b3b; */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: stretch;
+	min-width: 250px;
+	width: 100%; /* max-width: 350px; */
+	max-width: 380px;
+	padding: 20px 20px;
+	margin-left: 20px;
+	margin-top: 7px;
+}
+
+.OverviewInputsContainer {
+	height: fit-content;
+	gap: 15px;
+	/* background: #3b3b3b; */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: stretch;
+	min-width: 250px;
+	width: 100%; /* max-width: 350px; */
+	max-width: 380px;
+	padding-left: 2px;
+	margin-left: 20px;
+	margin-top: 7px;
+}
+
+@media (max-width: 650px) {
+	.OverviewInputsContainer {
+		margin-left: 0px;
+		width: 500px;
+	}
+}
+
+/* InputBox */
+.InputBox {
+	position: relative;
+	width: 100%;
+	/* height: fit-content; */
+	height: 65px;
+	display: flex;
+	flex-direction: column;
+	/* align-items: flex-start; */
+	justify-content: center;
+	font-size: var(--font-size-20);
+	color: var(--color-gray-1);
+	gap: 5px;
+	margin-bottom: 10px;
+	/* max-width: 500px; */
+}
+
+.InputBoxUsername {
+	/* position: relative; */
+	width: 100%;
+	/* height: fit-content; */
+	height: 24px;
+	display: flex;
+	flex-direction: column;
+	/* align-items: flex-start; */
+	justify-content: center;
+	font-size: 10px;
+	color: #c3c6cd;
+	/* gap: 5px; */
+	/* margin-bottom: 10px; */
+}
+
+.InputBoxUsername > p {
+	font-size: 10px;
+	color: #c3c6cd;
+}
+
+.HeadingBox {
+	height: 48px;
+	padding: 20px 0px 10px 0px;
+	border-bottom: 1px solid #d9e0e5;
+	box-shadow: 0px 0px 0px 2px var(--color-gray-7);
+	width: 100%;
+}
+.OverviewFormHeading {
+	height: 18px;
+	width: 230px;
+	font-weight: var(--font-weight-600);
+	font-size: var(--font-size-12);
+	color: #3b3c4b;
+	text-transform: uppercase;
+}
+
+.DescriptionInputBox {
+	position: relative;
+	width: 100%;
+	/* height: fit-content; */
+	height: 150px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	font-size: var(--font-size-20);
+	color: var(--color-gray-1);
+	gap: 5px;
+	margin-bottom: 30px;
+	/* max-width: 500px; */
+}
+
+.InputBox > p {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	color: var(--color-gray-7);
+	font-weight: var(--font-weight-400);
+}
+
+.InputBox > div {
+	font-size: var(--font-size-14);
+	font-weight: var(--font-weight-400);
+	text-align: left;
+}
+
+@media (max-width: 910px) {
+	.InputBox {
+		max-width: 99.7%;
+	}
+}
+
+@media (max-width: 640px) {
+	.InputBox {
+		font-size: var(--font-size-16);
+	}
+	.InputBox > p {
+		top: 15px;
+	}
+}
+
+/* CheckingValidity */
+.CheckingValidity {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+}
+
+@media (max-width: 640px) {
+	.CheckingValidity {
+		top: 15px;
+	}
+}
+
+/* OverviewLabel */
+.OverviewLabel {
+	font-weight: var(--font-weight-500);
+	font-size: var(--font-size-14);
+	color: #20212c;
+	text-align: left;
+	width: 100%;
+}
+
+/* OverviewInput */
+.OverviewInput {
+	height: 44px;
+	border: 1px solid #d4dee9;
+	border-radius: 8px;
+	box-shadow: 0px 0px 0px 2px var(--color-gray-7);
+	font-size: var(--font-size-16);
+	padding: 10px;
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+.OverviewDescriptionInput {
+	height: 120px;
+	border: 1px solid #d4dee9;
+	border-radius: 8px;
+	box-shadow: 0px 0px 0px 2px var(--color-gray-7);
+	font-size: var(--font-size-16);
+	padding: 10px;
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+.OverviewDescriptionInput:focus {
+	outline: none;
+	box-shadow: inset 0px 0px 0px 2px var(--color-turquoise-4);
+}
+.OverviewInput:focus {
+	outline: none;
+	box-shadow: inset 0px 0px 0px 2px var(--color-turquoise-4);
+}
+
+@media (max-width: 640px) {
+	.OverviewInput {
+		height: 54px;
+		font-size: var(--font-size-16);
+	}
+}
+
+.ButtonContainer {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+}
+
+@media (max-width: 460px) {
+	.OverviewInputsContainer {
+		margin-left: 0px;
+		width: 300px;
+	}
+	.InputBox {
+		width: 100%;
+	}
+}
+@media (max-width: 359px) {
+	.OverviewInputsContainer {
+		margin-left: 0px;
+		width: 285px;
+	}
+	.InputBox {
+		width: 100%;
+	}
+}
+
+.ErrorSpan {
+	color: #cd7687;
+	font-size: 0.7rem;
+	margin-top: -5px;
+	display: flex;
+	width: 100%;
+	justify-content: flex-end;
+}
+
+.StyledLoader {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 25px;
+	height: 25px;
+	font-size: 25px;
+	box-sizing: border-box;
+	background-image: linear-gradient(0, #ff00ff 0%, #05efff 100%);
+	border-radius: 50%;
+	position: absolute;
+	right: 17px;
+	top: 22px;
+	animation: rotating 2s ease-in-out infinite;
+	--direction: 1;
+}
+
+.StyledLoader span {
+	position: absolute;
+	background: white;
+	width: 15px;
+	height: 15px;
+	text-align: center;
+	font-family: sans-serif;
+	border-radius: 50%;
+	--direction: -1;
+}
+
+@keyframes rotating {
+	50% {
+		transform: rotate(calc(180deg * var(--direction)));
+	}
+
+	100% {
+		transform: rotate(calc(360deg * var(--direction)));
+	}
+}
+
+.StyledCheckingValidity {
+	position: absolute;
+	top: 22px;
+	right: 20px;
+}
+
+@media (max-width: 640px) {
+	.StyledCheckingValidity {
+		top: 22px;
+	}
+}
