@@ -15,6 +15,15 @@ import {
 	TableRow,
 } from '@/components/table';
 
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+  } from "@/components/dialog"
+  
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[];
 	data: TData[];
@@ -31,11 +40,11 @@ export function ReviewsTable<TData, TValue>({
 	});
 
 	return (
-		<div className='rounded-md border'>
+		<div className='rounded-md border text-[#667085]'>
 			<Table>
-				<TableHeader>
+				<TableHeader className='uppercase text-nowrap'>
 					{table.getHeaderGroups().map((headerGroup) => (
-						<TableRow key={headerGroup.id}>
+						<TableRow key={headerGroup.id} className='bg-[#F9FAFB]'>
 							{headerGroup.headers.map((header) => {
 								return (
 									<TableHead key={header.id}>
@@ -54,19 +63,23 @@ export function ReviewsTable<TData, TValue>({
 				<TableBody>
 					{table.getRowModel().rows?.length ? (
 						table.getRowModel().rows.map((row) => (
+
 							<TableRow
+								className='hover:bg-[#F8FBFF] hover:cursor-pointer'
 								key={row.id}
 								data-state={row.getIsSelected() && 'selected'}
 							>
+								
 								{row.getVisibleCells().map((cell) => (
 									<TableCell key={cell.id}>
 										{flexRender(cell.column.columnDef.cell, cell.getContext())}
 									</TableCell>
 								))}
 							</TableRow>
+
 						))
 					) : (
-						<TableRow>
+						<TableRow className=''>
 							<TableCell colSpan={columns.length} className='h-24 text-center'>
 								No results.
 							</TableCell>
