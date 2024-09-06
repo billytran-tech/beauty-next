@@ -84,7 +84,7 @@ export default function ReviewsPage() {
 						<div className=' flex flex-col justify-center'>
 							<p className='font-semibold text-xl'>No Reviews Yet</p>
 							<p className='md:w-96 w-full'>
-								Once your customer's leave a review, you'll be able to see it
+								Once your customer&apos;s leave a review, you&apos;ll be able to see it
 								here. You can also choose which reviews you to hide and which
 								ones to keep public.
 							</p>
