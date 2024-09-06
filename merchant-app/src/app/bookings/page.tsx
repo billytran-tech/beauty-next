@@ -1,10 +1,43 @@
+'use client';
 import React from 'react';
+import { BookingList } from './components/booking-list';
+import { BookingsDisplay } from './components/booking-display';
+import { bookings } from './components/data';
+import { useBooking } from './use-booking';
+import Image from 'next/image';
 
 const BookingsPage = () => {
+	const [booking, setBooking] = useBooking();
+
 	return (
-		<>
-			<span className='font-bold text-4xl'>Bookings</span>
-		</>
+		<div className='flex flex-row md:h-[calc(100vh-100px)] border-red-600 border-2 border-dashed'>
+			<div className='w-full md:w-1/2 lg:w-[40%]'> 
+				<BookingList items={bookings} />
+			</div>
+			{/* Booking Info Content */}
+			<div className={`${booking.selected===null ? 'hidden': 'flex relative flex-col overflow-y-scroll pb-6 border-2 border-blue-600 border-dashed w-[70%] md:w-1/2 lg:w-[60%]' }`}>				
+				
+					<BookingsDisplay bookings={bookings} />
+
+			</div>
+			{
+				booking.selected === null ?
+					<div className='flex h-full md:w-1/2 lg:w-[60%] flex-col px-2 space-y-6 py-6'>
+						<div className='h-full flex items-center justify-center '>
+							<div className='flex md:flex-row flex-col space-x-6 rounded-xl  p-3  -mt-32 h-fit'>
+								<Image
+									src='/images/undraw_click_here_re_y6uq.png'
+									width={300}
+									height={300}
+									alt='Picture of the author'
+								/>
+							</div>
+						</div>
+					</div>
+				: null
+			}
+
+		</div>
 	);
 };
 
