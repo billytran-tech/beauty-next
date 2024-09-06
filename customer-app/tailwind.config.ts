@@ -12,6 +12,7 @@ const config: Config = {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "suav-gradient": "linear-gradient(129.16deg, #ff00ff 0%, #05efff 100%)",
       },
     },
   },
