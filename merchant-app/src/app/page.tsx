@@ -1,6 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Image from 'next/image';
+import { CircleCheck } from 'lucide-react';
+
 
 import { Button } from '@/components/button';
 import {
@@ -18,6 +20,7 @@ import { RecentSales } from '@/components/dashboard/recent-sales';
 import { Icon } from '@iconify/react';
 import { Progress } from '@/components/progress';
 import { Checkbox } from '@/components/checkbox';
+import Link from 'next/link';
 
 // import { Search } from "./components/search"
 // import TeamSwitcher from "./components/team-switcher"
@@ -50,7 +53,7 @@ export default function DashboardPage() {
 			<div className='hidden flex-col md:flex'>
 				<div className='flex-1 space-y-4 p-8 pt-6'>
 					<div className='flex items-center justify-between space-y-2'>
-						<h2 className='text-3xl font-bold tracking-tight'>Welcome Back</h2>
+						<h2 className='text-3xl font-bold tracking-tight'>Welcome Back 👋</h2>
 
 						{/* <div className='flex items-center space-x-2'>
 							<CalendarDateRangePicker />
@@ -58,63 +61,63 @@ export default function DashboardPage() {
 						</div> */}
 					</div>
 					<div className='w-full flex space-x-6'>
-						<div className='bg-[#00becc7e] flex-1 p-5 space-y-4 flex flex-col rounded-xl'>
+						<div className='bg-[#00bfcc] bg-opacity-20 flex-1 p-5 space-y-4 flex flex-col rounded-xl'>
 							<p className='font-semibold text-lg'>
 								Complete Your Profile To Become a Stylist
 							</p>
-							<div className='space-y-1'>
+							<div className='space-y-1 '>
 								<p className='text-gray-500'>
 									Your profile completion is at 0%
 								</p>
 								<Progress value={0} className='' />
 							</div>
 
-							<div className='flex space-x-2 items-top'>
-								<Checkbox id='item1' className='bg-white' />
+							<div className='flex space-x-2 items-center line-through'>
+								<CircleCheck id='item1' className='text-white border-none' fill='#00bfcc' />
 								<div className='grid gap-1.5 leading-none'>
 									<label
 										htmlFor='item1'
 										className='text-sm font-medium leading-none peer-diabled:cursor-not-allowed peer-disabled:opacity-70'
 									>
-										Verify Email
+										Some completed item
 									</label>
 								</div>
 							</div>
-							<div className='flex space-x-2 items-top'>
-								<Checkbox id='item1' className='bg-white' />
+							<div className='flex space-x-2 items-center line-through'>
+								<CircleCheck id='item1' className='text-white border-none' fill='#00bfcc'  />
 								<div className='grid gap-1.5 leading-none'>
 									<label
 										htmlFor='item1'
 										className='text-sm font-medium leading-none peer-diabled:cursor-not-allowed peer-disabled:opacity-70'
 									>
-										Verify Phone Number
+										Some other completed item
 									</label>
 								</div>
 							</div>
-							<div className='flex space-x-2 items-top'>
-								<Checkbox id='item1' className='bg-white' />
+							<div className='flex space-x-2 items-center'>
+								<CircleCheck id='item1' className='text-white border-none' fill='#e2e8f0'  />
 								<div className='grid gap-1.5 leading-none'>
 									<label
 										htmlFor='item1'
 										className='text-sm font-medium leading-none peer-diabled:cursor-not-allowed peer-disabled:opacity-70'
 									>
-										Complete your payment information
+										Some incomplete item
 									</label>
 								</div>
 							</div>
-							<div className='flex space-x-2 items-top'>
-								<Checkbox id='item1' className='bg-white' />
+							<div className='flex space-x-2 items-center'>
+								<CircleCheck id='item1' className='text-white border-none' fill='#e2e8f0' />
 								<div className='grid gap-1.5 leading-none'>
 									<label
 										htmlFor='item1'
 										className='text-sm font-medium leading-none peer-diabled:cursor-not-allowed peer-disabled:opacity-70'
 									>
-										Set Your Schedule for Customers to See
+										Some other incomplete item
 									</label>
 								</div>
 							</div>
-							<div className='flex space-x-2 items-top'>
-								<Checkbox id='item1' className='bg-white' />
+							<div className='flex space-x-2 items-center'>
+								<CircleCheck id='item1' className='text-white' fill='#e2e8f0' />
 								<div className='grid gap-1.5 leading-none'>
 									<label
 										htmlFor='item1'
@@ -241,10 +244,8 @@ export default function DashboardPage() {
 								</Card>
 								<Card>
 									<CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-										<CardTitle className='text-sm font-medium'>
-											Average Rating
-										</CardTitle>
-										<svg
+										
+										{/* <svg
 											xmlns='http://www.w3.org/2000/svg'
 											viewBox='0 0 24 24'
 											fill='none'
@@ -257,13 +258,11 @@ export default function DashboardPage() {
 											<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
 											<circle cx='9' cy='7' r='4' />
 											<path d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' />
-										</svg>
+										</svg> */}
 									</CardHeader>
-									<CardContent>
-										<div className='text-2xl font-bold'>+2350</div>
-										<p className='text-xs text-muted-foreground'>
-											+180.1% from last month
-										</p>
+									<CardContent className='flex flex-col items-center space-y-2'>
+										<Button>Withdraw Earnings</Button>
+										<Link href='#' className='text-sm text-gray-500 underline'>Manage Payments</Link>
 									</CardContent>
 								</Card>
 							</div>
