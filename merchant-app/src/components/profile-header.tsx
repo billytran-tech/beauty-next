@@ -1,13 +1,95 @@
-// 'use client';
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import TabNav from './tab-nav';
+import { Avatar, AvatarFallback, AvatarImage } from './avatar';
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+  } from "@/components/dialog"
+import { SquarePen, Upload } from 'lucide-react';
+import { Button } from './button';
+// import { useDropzone } from 'react-dropzone';
+
 
 const ProfileHeader = () => {
+	const [selectedFile, setSelectedFile] = useState<File | null>();
+	const [imagePreview, setImagePreview] = useState<string|null>();
+
+	const handleImageUpload = (imageFile: File) => {
+		
+			// file.type.startsWith('image/')
+		
+		setSelectedFile(imageFile);
+
+		const newImage = {
+			name: imageFile.name,
+			size: imageFile.size,
+			src: URL.createObjectURL(imageFile),
+		};
+
+		// const newImagesSRCArray = newImages.map((image) => image.src);
+
+		setImagePreview(newImage.src);
+
+		// formik.setFieldValue('images', imagePreviews);
+	};
+
+	// const { getRootProps, getInputProps } = useDropzone({
+	// 	onDrop: handleImageUpload,
+	// });
+
 	return (
-		<div className='flex flex-col items-center justify-center h-48 w-full border border-dashed border-black'>
-			<div className='flex items-center justify-center h-32'>
-				Profile Header Content
+		<div className='flex flex-col items-start justify-center h-32 md:h-48 w-full border border-dashed border-black'>
+			<div className='flex h-full items-center space-x-3 p-2'>
+				<div className='relative'>
+					<Avatar className='w-14 h-14 lg:w-16 lg:h-16 border border-black'>
+						<AvatarImage
+							src='/images/SBH1.png'
+							alt='user avatar'
+							style={{objectFit:'cover'}}
+							/>
+						<AvatarFallback>TP</AvatarFallback>
+					</Avatar>
+					<div className='bg-white absolute right-0 -mt-5 p-px flex items-center justify-center'>
+						<Dialog>
+							<DialogTrigger asChild className='bg-white w-6 h-6 flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'>
+								<SquarePen className='w-5 h-5'/>
+							</DialogTrigger>
+							<DialogContent className="sm:max-w-[450px] w-[450px] bg-white">
+								<DialogHeader>
+									<DialogTitle>Edit Profile Photo</DialogTitle>
+								</DialogHeader>
+								<div className="grid gap-4 py-4 grid-cols-3">
+									<div className='bg-blue-500 rounded-lg h-32 w-32 col-span-1'>
+
+									</div>
+									<div className='bg-[#f7f7f7] h-32 col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'>
+									{/* {...getRootProps()} */}
+										<Upload/>
+										<p className='text-sm'> Click to browse and upload images</p>
+										{/* <input {...getInputProps()} /> */}
+									</div>
+								
+								</div>
+								<DialogFooter>
+									<Button type="submit">Save changes</Button>
+								</DialogFooter>
+							</DialogContent>
+						</Dialog>
+					</div>
+				</div>
+				
+				<div className=''>
+					<p className='font-bold text-lg'>Title</p>
+					<p className=''>Profession</p>
+				</div>
 			</div>
+
 			<TabNav />
 		</div>
 	);
