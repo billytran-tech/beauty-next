@@ -12,7 +12,7 @@ import SuavLogo from '@/components/suav-logo';
 
 const SideNav = () => {
 	return (
-		<div className='md:w-60 bg-white h-screen flex-1 fixed  hidden md:flex '>
+		<div className='md:w-20 lg:w-60 bg-white h-screen flex-1 fixed  hidden md:flex '>
 			<div className='flex flex-col space-y-6 w-full border-r'>
 				<Link
 					href='/'
