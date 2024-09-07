@@ -13,35 +13,48 @@ import {
   } from "@/components/dialog"
 import { SquarePen, Upload } from 'lucide-react';
 import { Button } from './button';
-// import { useDropzone } from 'react-dropzone';
-
+import { useDropzone } from 'react-dropzone';
+import Image from 'next/image';
 
 const ProfileHeader = () => {
 	const [selectedFile, setSelectedFile] = useState<File | null>();
-	const [imagePreview, setImagePreview] = useState<string|null>();
+	// const [imagePreview, setImagePreview] = useState<string|null>();
 
-	const handleImageUpload = (imageFile: File) => {
+	// const handleImageUpload = (imageFile: File) => {
 		
-			// file.type.startsWith('image/')
+	// 		// file.type.startsWith('image/')
 		
-		setSelectedFile(imageFile);
+	// 	setSelectedFile(imageFile);
 
-		const newImage = {
-			name: imageFile.name,
-			size: imageFile.size,
-			src: URL.createObjectURL(imageFile),
-		};
+	// 	const newImage = {
+	// 		name: imageFile.name,
+	// 		size: imageFile.size,
+	// 		src: URL.createObjectURL(imageFile),
+	// 	};
 
-		// const newImagesSRCArray = newImages.map((image) => image.src);
+	// 	// const newImagesSRCArray = newImages.map((image) => image.src);
 
-		setImagePreview(newImage.src);
+	// 	setImagePreview(newImage.src);
 
-		// formik.setFieldValue('images', imagePreviews);
-	};
+	// 	// formik.setFieldValue('images', imagePreviews);
+	// };
 
 	// const { getRootProps, getInputProps } = useDropzone({
 	// 	onDrop: handleImageUpload,
 	// });
+	const { getRootProps, getInputProps } = useDropzone({
+		maxFiles: 1,
+		onDrop: acceptedFiles => {
+			const imageFiles = acceptedFiles.filter(file =>
+				file.type.startsWith('image/')
+			);
+			setSelectedFile(imageFiles[0]);
+		},
+	});
+	
+	const handleRemoveImage = () => {
+		setSelectedFile(null);
+	}
 
 	return (
 		<div className='flex flex-col items-start justify-center h-32 md:h-48 w-full border border-dashed border-black'>
@@ -55,7 +68,7 @@ const ProfileHeader = () => {
 							/>
 						<AvatarFallback>TP</AvatarFallback>
 					</Avatar>
-					<div className='bg-white absolute right-0 -mt-5 p-px flex items-center justify-center'>
+					<div className='absolute right-0 -mt-5 p-px flex items-center justify-center'>
 						<Dialog>
 							<DialogTrigger asChild className='bg-white w-6 h-6 flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'>
 								<SquarePen className='w-5 h-5'/>
@@ -65,16 +78,28 @@ const ProfileHeader = () => {
 									<DialogTitle>Edit Profile Photo</DialogTitle>
 								</DialogHeader>
 								<div className="grid gap-4 py-4 grid-cols-3">
-									<div className='bg-blue-500 rounded-lg h-32 w-32 col-span-1'>
-
+									<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-1 relative'>
+										<Image
+											src={
+												selectedFile
+												? URL.createObjectURL(selectedFile)
+												: ''
+											}
+											alt='Profile Image'
+											fill
+											style={{
+												objectFit: 'cover'
+											}}
+											className='rounded-lg'
+										/>
+										<div onClick={handleRemoveImage} className='cursor-pointer flex items-center justify-center w-full h-6 bg-red-200 z-5 absolute bottom-0 rounded-b-lg text-red-600 font-semibold'>Remove</div>
 									</div>
-									<div className='bg-[#f7f7f7] h-32 col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'>
-									{/* {...getRootProps()} */}
+									<div {...getRootProps()} className='bg-[#f7f7f7] h-32 col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'>
+									
 										<Upload/>
 										<p className='text-sm'> Click to browse and upload images</p>
-										{/* <input {...getInputProps()} /> */}
+										<input {...getInputProps()} />
 									</div>
-								
 								</div>
 								<DialogFooter>
 									<Button type="submit">Save changes</Button>
