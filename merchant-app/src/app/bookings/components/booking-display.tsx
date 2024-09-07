@@ -5,20 +5,27 @@ import { Button } from '@/components/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
 import { Booking } from './data';
 import { useBooking } from '../use-booking';
+import { ChevronLeft } from 'lucide-react';
 
 interface BookingDisplayProps {
 	bookings: Booking[];
 }
 export function BookingsDisplay({ bookings }: BookingDisplayProps) {
-	const [booking] = useBooking();
+	const [booking, setBooking] = useBooking();
 
 	const booking_item =
 		bookings.find((item) => item._id === booking.selected) || null;
 	// console.log(item);
 	return (
 		<div className='flex h-full  flex-col bg-gray-100 px-2 space-y-6 py-6'>
-			<div className='flex flex-col space-y-4 md:space-y-0 md:flex-row  border-red-600 border-2'>
-				{/* <div className='flex space-x-4'>
+			<div className='flex flex-col justify-between space-y-4 md:space-y-0 xl:flex-row  border-red-600 border-2'>
+				<div className='flex space-x-2  md:space-x-4 items-center'>
+					<Button size='icon' variant='ghost' className='md:hidden ' onClick={()=>setBooking({
+						...booking,
+						selected:null
+					})}>
+						<ChevronLeft className='text-gray-700'/>
+					</Button>
 					<Avatar className='h-12 w-12 border border-black'>
 						<AvatarImage
 							src={`${booking_item?.merchant.profile_image_url}`}
@@ -30,10 +37,10 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 						<p className='font-semibold'>{booking_item?.merchant.name}</p>
 						<p className='text-sm text-gray-600'>Profession</p>
 					</div>
-				</div> */}
+				</div>
 
-				<div className='flex space-x-5 border-2 border-red-700 border-dashed'>
-					<Button variant='outline' className='space-x-2  px-2'>
+				<div className='flex space-x-5 border-2 border-red-700 border-dashed w-full xl:w-1/2'>
+					<Button variant='outline' className='space-x-2  px-2 w-full h-10'>
 						<Icon
 							className='text-[#00bfcc]'
 							icon='carbon:user-profile-alt'
@@ -42,7 +49,7 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 						/>
 						<span>View Profile</span>
 					</Button>
-					<Button className='space-x-2'>
+					<Button className='space-x-2 w-full h-10'>
 						<Icon
 							className='text-white'
 							icon='fluent:chat-multiple-28-regular'
@@ -56,7 +63,7 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 			<div className='border-b w-full border-2 border-red-700 border-dashed' />
 
 			<div className='space-y-5 '>
-				<Button variant='outline' className='min-w-48 space-x-2'>
+				<Button variant='outline' className='min-w-48 h-10 space-x-2'>
 					<Icon icon='tabler:download' width='20' height='20' />
 					<span>Download Invoice</span>
 				</Button>
@@ -104,15 +111,15 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 			</div>
 
 			
-			{/* <div className=' flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-5'>
-				<Button variant='redOutline' className='w-32 sm:w-48'>
+			<div className=' flex sm:flex-row space-x-2  sm:space-y-0 sm:space-x-5'>
+				<Button variant='redOutline' className='w-28 h-10 lg:w-32'>
 					Cancel
 				</Button>
-				<Button className='w-56 sm:w-48'>Reschedule</Button>
-				<Button variant='suav' className='w-56 sm:w-48'>
+				<Button className='w-28 lg:w-32 h-10'>Reschedule</Button>
+				<Button variant='suav' className='h-10 w-28 lg:w-32'>
 					Pay Now
 				</Button>
-			</div> */}
+			</div>
 		</div>
 	);
 }

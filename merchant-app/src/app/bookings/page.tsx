@@ -7,22 +7,22 @@ import { useBooking } from './use-booking';
 import Image from 'next/image';
 
 const BookingsPage = () => {
-	const [booking, setBooking] = useBooking();
-
+	const [booking] = useBooking();
+	
 	return (
 		<div className='flex flex-row md:h-[calc(100vh-100px)] border-red-600 border-2 border-dashed'>
-			<div className='w-full md:w-1/2 lg:w-[40%]'> 
+			<div className={`${booking.selected === null ? 'w-full md:w-1/2 lg:w-[40%]':'hidden md:flex md:w-1/2 lg:w-[40%]'}`}>
 				<BookingList items={bookings} />
 			</div>
 			{/* Booking Info Content */}
-			<div className={`${booking.selected===null ? 'hidden': 'flex relative flex-col overflow-y-scroll pb-6 border-2 border-blue-600 border-dashed w-[70%] md:w-1/2 lg:w-[60%]' }`}>				
+			<div className={`${booking.selected===null ? 'hidden': 'flex relative flex-col overflow-y-scroll pb-6 border-2 border-blue-600 border-dashed w-full md:w-1/2 lg:w-[60%]' }`}>				
 				
 					<BookingsDisplay bookings={bookings} />
 
 			</div>
 			{
 				booking.selected === null ?
-					<div className='flex h-full md:w-1/2 lg:w-[60%] flex-col px-2 space-y-6 py-6'>
+					<div className='hidden md:flex h-full md:w-1/2 lg:w-[60%] flex-col px-2 space-y-6 py-6'>
 						<div className='h-full flex items-center justify-center '>
 							<div className='flex md:flex-row flex-col space-x-6 rounded-xl  p-3  -mt-32 h-fit'>
 								<Image
