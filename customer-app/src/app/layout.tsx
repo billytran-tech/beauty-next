@@ -4,6 +4,12 @@ import './globals.css';
 import HeaderMobile from '@/components/header-mobile';
 import Header from '@/components/header';
 import PageWrapper from '@/components/page-wrapper';
+import dynamic from 'next/dynamic'
+import { Providers } from './provider';
+
+const PostHogPageView = dynamic(() => import('./PostHogPageView'), {
+  ssr: false,
+})
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -20,11 +26,14 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className={inter.className}>
-				<main>
-					<Header />
-					<HeaderMobile />
-					<PageWrapper>{children}</PageWrapper>
-				</main>
+				<Providers>
+					<PostHogPageView/>
+					<main>
+						<Header />
+						<HeaderMobile />
+						<PageWrapper>{children}</PageWrapper>
+					</main>
+				</Providers>
 			</body>
 		</html>
 	);
