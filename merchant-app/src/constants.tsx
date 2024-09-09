@@ -74,9 +74,9 @@ export const OVERVIEW_NAV = [
 		title: 'Location Information',
 		href: '#location',
 	},
-	{
-		id: 'contact-form',
-		title: 'Contact Information',
-		href: '#contact',
-	},
+	// {
+	// 	id: 'contact-form',
+	// 	title: 'Contact Information',
+	// 	href: '#contact',
+	// },
 ];

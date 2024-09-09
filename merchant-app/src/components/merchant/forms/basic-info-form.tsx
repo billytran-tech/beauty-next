@@ -1,5 +1,5 @@
 'use client';
-import React, { FC, useEffect } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
 import { CgUnavailable } from 'react-icons/cg';
 import { useFormik } from 'formik';
@@ -9,6 +9,8 @@ import styles from '@/components/merchant/forms/form.module.css';
 import { Button } from '@/components/button';
 import { debounce } from '@/lib/debounce';
 import { toast } from 'sonner';
+import { updateMerchantBasicInfo } from '@/app/actions';
+import { Loader2 } from 'lucide-react';
 // import { getMerchantProfile } from '@/app/actions';
 // import { toast } from 'sonner';
 
@@ -44,6 +46,8 @@ const BasicInfoForm = ({
 	bio: string;
 	profession: string;
 }) => {
+	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
 	const formik = useFormik({
 		initialValues: {
 			name: basic_info.name,
@@ -53,15 +57,30 @@ const BasicInfoForm = ({
 		},
 		validate: BasicInfoValidate,
 		onSubmit: async (values) => {
-			toast(
-				<div>
-					<pre className='mt-2 w-[340px] rounded-md bg-slate-950 p-4'>
-						<code className='text-white'>
-							{JSON.stringify(values, null, 2)}
-						</code>
-					</pre>
-				</div>
-			);
+			setIsSubmitting(true);
+			const toastId = toast('Suav');
+			const data = {
+				name: values.name,
+				username: values.username,
+				profession: values.profession,
+				bio: values.bio,
+			};
+
+			toast.loading('Updating Profile Information...', { id: toastId });
+			const result = await updateMerchantBasicInfo(data);
+			if (result.error) {
+				toast.error(`Error: ${result.status}`, {
+					id: toastId,
+					description: JSON.stringify(result.message),
+				});
+
+				setIsSubmitting(false);
+			} else {
+				toast.success('Profile Updated Successfully', {
+					id: toastId,
+				});
+				setIsSubmitting(false);
+			}
 		},
 	});
 
@@ -199,7 +218,17 @@ const BasicInfoForm = ({
 			{/* Other input fields similar to username field */}
 			{/* Update Button */}
 			<div className={styles.ButtonContainer}>
-				<Button type='submit'>Update</Button>
+				<Button className='' disabled={isSubmitting} type='submit'>
+					{isSubmitting ? (
+						<>
+							<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+							Please wait
+						</>
+					) : (
+						'Update'
+					)}
+				</Button>
+				{/* <Button type='submit'>Update</Button> */}
 			</div>
 		</form>
 	);
