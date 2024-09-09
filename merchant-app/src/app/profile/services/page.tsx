@@ -87,51 +87,59 @@ export default async function MyServicesPage() {
 	return (
 		<div className='h-[calc(100vh-200px)] p-2'>
 			<div className='w-full space-x-4 py-4'>
-				<AlertDialog>
-					<AlertDialogTrigger className={`h-9 w-44 ${buttonVariants()}`}>
-						Add Product
-					</AlertDialogTrigger>
-					<AlertDialogContent className='bg-white'>
-						<AlertDialogHeader>
-							<AlertDialogTitle className='px-5'>Add Product</AlertDialogTitle>
-						</AlertDialogHeader>
-						<ServiceForm
-							currency={currency}
-							cancelComponent={
-								<AlertDialogCancel className='text-[#00bfcc] w-full border-[#00bfcc] '>
-									Cancel
-								</AlertDialogCancel>
-							}
-						/>
-					</AlertDialogContent>
-				</AlertDialog>
+				{services.length > 0 ? (
+					<>
+						<AlertDialog>
+							<AlertDialogTrigger
+								className={`h-9 w-32 md:w-44 ${buttonVariants()}`}
+							>
+								Add Product
+							</AlertDialogTrigger>
+							<AlertDialogContent className='bg-white'>
+								<AlertDialogHeader>
+									<AlertDialogTitle className='px-5'>
+										Add Product
+									</AlertDialogTitle>
+								</AlertDialogHeader>
+								<ServiceForm
+									currency={currency}
+									cancelComponent={
+										<AlertDialogCancel className='text-[#00bfcc] w-full border-[#00bfcc] '>
+											Cancel
+										</AlertDialogCancel>
+									}
+								/>
+							</AlertDialogContent>
+						</AlertDialog>
 
-				<AlertDialog>
-					<AlertDialogTrigger
-						className={`bg-[#d9e0e5] text-[#3b3c4b] h-9 w-44 border-none ${buttonVariants(
-							{
-								variant: 'outline',
-							}
-						)}`}
-					>
-						Edit My Availability
-					</AlertDialogTrigger>
-					<AlertDialogContent className='bg-white'>
-						<AlertDialogHeader>
-							<AlertDialogTitle className='px-5'>
-								Edit Availability
-							</AlertDialogTitle>
-						</AlertDialogHeader>
-						<div className='flex items-center justify-center p-5'>
-							<p className='font-semibold text-2xl'>Nothing Here Yet.</p>
-						</div>
+						<AlertDialog>
+							<AlertDialogTrigger
+								className={`bg-[#d9e0e5] text-[#3b3c4b] h-9 w-32 md:w-44 border-none ${buttonVariants(
+									{
+										variant: 'outline',
+									}
+								)}`}
+							>
+								Edit My Availability
+							</AlertDialogTrigger>
+							<AlertDialogContent className='bg-white'>
+								<AlertDialogHeader>
+									<AlertDialogTitle className='px-5'>
+										Edit Availability
+									</AlertDialogTitle>
+								</AlertDialogHeader>
+								<div className='flex items-center justify-center p-5'>
+									<p className='font-semibold text-2xl'>Nothing Here Yet.</p>
+								</div>
 
-						<AlertDialogFooter>
-							<AlertDialogCancel>Cancel</AlertDialogCancel>
-							<AlertDialogAction>Continue</AlertDialogAction>
-						</AlertDialogFooter>
-					</AlertDialogContent>
-				</AlertDialog>
+								<AlertDialogFooter>
+									<AlertDialogCancel>Cancel</AlertDialogCancel>
+									<AlertDialogAction>Continue</AlertDialogAction>
+								</AlertDialogFooter>
+							</AlertDialogContent>
+						</AlertDialog>
+					</>
+				) : null}
 			</div>
 
 			{services.length > 0 ? (

@@ -10,7 +10,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
-  } from "@/components/dialog"
+} from '@/components/dialog';
 import { SquarePen, Upload } from 'lucide-react';
 import { Button } from './button';
 import { useDropzone } from 'react-dropzone';
@@ -21,9 +21,9 @@ const ProfileHeader = () => {
 	// const [imagePreview, setImagePreview] = useState<string|null>();
 
 	// const handleImageUpload = (imageFile: File) => {
-		
+
 	// 		// file.type.startsWith('image/')
-		
+
 	// 	setSelectedFile(imageFile);
 
 	// 	const newImage = {
@@ -44,17 +44,17 @@ const ProfileHeader = () => {
 	// });
 	const { getRootProps, getInputProps } = useDropzone({
 		maxFiles: 1,
-		onDrop: acceptedFiles => {
-			const imageFiles = acceptedFiles.filter(file =>
+		onDrop: (acceptedFiles) => {
+			const imageFiles = acceptedFiles.filter((file) =>
 				file.type.startsWith('image/')
 			);
 			setSelectedFile(imageFiles[0]);
 		},
 	});
-	
+
 	const handleRemoveImage = () => {
 		setSelectedFile(null);
-	}
+	};
 
 	return (
 		<div className='flex flex-col items-start justify-center h-32 md:h-48 w-full border border-dashed border-black'>
@@ -64,58 +64,69 @@ const ProfileHeader = () => {
 						<AvatarImage
 							src='/images/SBH1.png'
 							alt='user avatar'
-							style={{objectFit:'cover'}}
-							/>
+							style={{ objectFit: 'cover' }}
+						/>
 						<AvatarFallback>TP</AvatarFallback>
 					</Avatar>
 					<div className='absolute right-0 -mt-5 p-px flex items-center justify-center'>
 						<Dialog>
-							<DialogTrigger asChild className='bg-white w-6 h-6 flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'>
-								<SquarePen className='w-5 h-5'/>
+							<DialogTrigger
+								asChild
+								className='bg-white w-6 h-6 flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'
+							>
+								<SquarePen className='w-5 h-5' />
 							</DialogTrigger>
-							<DialogContent className="sm:max-w-[450px] w-[450px] bg-white">
+							<DialogContent className='sm:max-w-[450px] w-[450px] bg-white'>
 								<DialogHeader>
 									<DialogTitle>Edit Profile Photo</DialogTitle>
 								</DialogHeader>
-								<div className="grid gap-4 py-4 grid-cols-3">
+								<div className='grid gap-4 py-4 grid-cols-3'>
 									<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-1 relative'>
 										<Image
 											src={
-												selectedFile
-												? URL.createObjectURL(selectedFile)
-												: ''
+												selectedFile ? URL.createObjectURL(selectedFile) : ''
 											}
 											alt='Profile Image'
 											fill
 											style={{
-												objectFit: 'cover'
+												objectFit: 'cover',
 											}}
 											className='rounded-lg'
 										/>
-										<div onClick={handleRemoveImage} className='cursor-pointer flex items-center justify-center w-full h-6 bg-red-200 z-5 absolute bottom-0 rounded-b-lg text-red-600 font-semibold'>Remove</div>
+										<div
+											onClick={handleRemoveImage}
+											className='cursor-pointer flex items-center justify-center w-full h-6 bg-red-200 z-5 absolute bottom-0 rounded-b-lg text-red-600 font-semibold'
+										>
+											Remove
+										</div>
 									</div>
-									<div {...getRootProps()} className='bg-[#f7f7f7] h-32 col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'>
-									
-										<Upload/>
-										<p className='text-sm'> Click to browse and upload images</p>
+									<div
+										{...getRootProps()}
+										className='bg-[#f7f7f7] h-32 col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'
+									>
+										<Upload />
+										<p className='text-sm'>
+											{' '}
+											Click to browse and upload images
+										</p>
 										<input {...getInputProps()} />
 									</div>
 								</div>
 								<DialogFooter>
-									<Button type="submit">Save changes</Button>
+									<Button type='submit'>Save changes</Button>
 								</DialogFooter>
 							</DialogContent>
 						</Dialog>
 					</div>
 				</div>
-				
+
 				<div className=''>
 					<p className='font-bold text-lg'>Title</p>
 					<p className=''>Profession</p>
 				</div>
 			</div>
 
-			<TabNav />
+			{/* <TabNav /> */}
 		</div>
 	);
 };

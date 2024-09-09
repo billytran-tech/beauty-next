@@ -57,7 +57,7 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 	return (
 		<div>
 			{/* <span className='font-bold text-4xl'>Services</span> */}
-			<div className='h-[470px] w-[400px] border border-black rounded-lg p-3 space-y-3'>
+			<div className='h-[470px] w-[350px] border border-black rounded-lg p-3 space-y-3'>
 				<p className='font-bold text-lg'>{service.service_name}</p>
 				<div className='flex space-x-4 items-center'>
 					<p className='text-[#00bfcc] font-bold'>
@@ -72,7 +72,7 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 
 				<div className='h-52 w-full border rounded-lg relative overflow-hidden'>
 					{/* bg-[#292c37] */}
-					<ImageSlider />
+					{/* <ImageSlider /> */}
 				</div>
 				<div className='w-full flex space-x-4'>
 					<AlertDialog>
