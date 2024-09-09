@@ -20,7 +20,7 @@ export default async function ProfilePage() {
 
 	const location_info = {
 		street_address: profile_data.location.street_address,
-		country: profile_data.location.country.name,
+		country: profile_data.location.country,
 		city: profile_data.location.city,
 	};
 
@@ -42,7 +42,7 @@ export default async function ProfilePage() {
 				))}
 			</div>
 
-			<div className='ml-[150px] flex-1'>
+			<div className=' flex-1'>
 				<BasicInfoForm
 					name={basic_info.name}
 					username={basic_info.username}

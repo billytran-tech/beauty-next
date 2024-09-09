@@ -84,9 +84,12 @@ interface Country {
 }
 
 interface Location {
+    street_address?:string;
+    city: string;
     coordinates: Coordinates;
     country: Country;
 }
+
 interface RegisterMerchantData {
     name:string;
     profession: string;
@@ -639,6 +642,114 @@ export async function deleteService(service_id:string){
         }
 
         revalidatePath('/profile/services')
+        return result
+    }
+    catch (error) {
+        console.error('An error occurred:', error);
+        const typedError = error as Error;
+        
+        // Fallback error message in case the error is not from the API response
+        // Since we might not have a status code in this case, use 500 as a fallback
+        const result = {
+            error: true,
+            message: typedError.message,
+            status: 500
+        }
+        return result
+    }
+}
+
+interface MerchantBasicInfo {
+    name: string;
+    username: string;
+    profession: string;
+    bio: string;
+}
+
+export async function updateMerchantBasicInfo(values:MerchantBasicInfo){
+    const session = await getServerSession(authOptions);
+
+    try {
+        const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/basic-info`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${session?.user.access_token}`
+            },
+            body: JSON.stringify(values),
+        })
+
+        if (!response.ok) {
+
+            const errorResponse = await response.json();
+            const errorMessage = errorResponse.error || `Request failed with status ${response.status}`;
+       
+            const result = {
+                error: true,
+                message: errorMessage,
+                status: response.status
+            }
+            return result
+        }
+        
+        const data = await response.json();
+        const result = {
+            error: false,
+            message: data,
+            status: response.status
+        }
+
+        revalidatePath('/profile')
+        return result
+    }
+    catch (error) {
+        console.error('An error occurred:', error);
+        const typedError = error as Error;
+        
+        // Fallback error message in case the error is not from the API response
+        // Since we might not have a status code in this case, use 500 as a fallback
+        const result = {
+            error: true,
+            message: typedError.message,
+            status: 500
+        }
+        return result
+    }
+}
+export async function updateMerchantLocationInfo(values:Location){
+    const session = await getServerSession(authOptions);
+
+    try {
+        const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/location-info`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${session?.user.access_token}`
+            },
+            body: JSON.stringify(values),
+        })
+
+        if (!response.ok) {
+
+            const errorResponse = await response.json();
+            const errorMessage = errorResponse.error || `Request failed with status ${response.status}`;
+       
+            const result = {
+                error: true,
+                message: errorMessage,
+                status: response.status
+            }
+            return result
+        }
+        
+        const data = await response.json();
+        const result = {
+            error: false,
+            message: data,
+            status: response.status
+        }
+
+        revalidatePath('/profile')
         return result
     }
     catch (error) {
