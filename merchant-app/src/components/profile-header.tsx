@@ -91,12 +91,12 @@ const ProfileHeader = ({
 							>
 								<SquarePen className='w-5 h-5' />
 							</DialogTrigger>
-							<DialogContent className='sm:max-w-[450px] w-[450px] bg-white'>
+							<DialogContent className='sm:max-w-[450px] w-full max-w-[300px] bg-white'>
 								<DialogHeader>
 									<DialogTitle>Edit Profile Photo</DialogTitle>
 								</DialogHeader>
 								<div className='grid gap-4 py-4 grid-cols-3'>
-									<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-1 relative'>
+									<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-3 sm:col-span-1 relative'>
 										<Image
 											src={
 												selectedFile ? URL.createObjectURL(selectedFile) : ''
@@ -117,7 +117,7 @@ const ProfileHeader = ({
 									</div>
 									<div
 										{...getRootProps()}
-										className='bg-[#f7f7f7] h-32 col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'
+										className='w-full bg-[#f7f7f7] h-32 col-span-3 sm:col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'
 									>
 										<Upload />
 										<p className='text-sm'>
