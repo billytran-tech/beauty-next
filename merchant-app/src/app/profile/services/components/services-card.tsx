@@ -15,7 +15,7 @@ import { buttonVariants } from '@/components/button';
 import { deleteService } from '@/app/actions';
 import { toast } from 'sonner';
 import ServiceForm from '@/components/merchant/forms/service-form';
-import ImageSlider from '@/components/image-slider';
+// import ImageSlider from '@/components/image-slider';
 import { Icon } from '@iconify/react';
 
 interface Currency {
@@ -70,7 +70,7 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 					{service.description}{' '}
 				</p>
 
-				<div className='h-52 w-full border rounded-lg relative overflow-hidden'>
+				<div className='h-52 w-full border rounded-lg relative overflow-hidden bg-[#292c37]'>
 					{/* bg-[#292c37] */}
 					{/* <ImageSlider /> */}
 				</div>

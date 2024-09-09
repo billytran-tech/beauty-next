@@ -11,37 +11,22 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/dialog';
-import { SquarePen, Upload } from 'lucide-react';
+import { Loader2, SquarePen, Upload } from 'lucide-react';
 import { Button } from './button';
 import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
+import { toast } from 'sonner';
 
-const ProfileHeader = () => {
+const ProfileHeader = ({
+	...profile_info
+}: {
+	name: string;
+	profession: string;
+	profile_image_url: string;
+}) => {
 	const [selectedFile, setSelectedFile] = useState<File | null>();
-	// const [imagePreview, setImagePreview] = useState<string|null>();
+	const [isLoading, setIsLoading] = useState<boolean>(false);
 
-	// const handleImageUpload = (imageFile: File) => {
-
-	// 		// file.type.startsWith('image/')
-
-	// 	setSelectedFile(imageFile);
-
-	// 	const newImage = {
-	// 		name: imageFile.name,
-	// 		size: imageFile.size,
-	// 		src: URL.createObjectURL(imageFile),
-	// 	};
-
-	// 	// const newImagesSRCArray = newImages.map((image) => image.src);
-
-	// 	setImagePreview(newImage.src);
-
-	// 	// formik.setFieldValue('images', imagePreviews);
-	// };
-
-	// const { getRootProps, getInputProps } = useDropzone({
-	// 	onDrop: handleImageUpload,
-	// });
 	const { getRootProps, getInputProps } = useDropzone({
 		maxFiles: 1,
 		onDrop: (acceptedFiles) => {
@@ -52,17 +37,47 @@ const ProfileHeader = () => {
 		},
 	});
 
+	const uploadImage = async () => {
+		if (!selectedFile) return;
+		const toastId = toast('Suav');
+		toast.loading('Uploading Image...', { id: toastId });
+		setIsLoading(true);
+
+		const formData = new FormData();
+		formData.append('image', selectedFile);
+		// console.log(formData.get('image'), "Form Data")
+
+		try {
+			const response = await fetch('/api/upload/profile-image', {
+				method: 'POST',
+				body: formData,
+			});
+
+			if (response.ok) {
+				toast.success('Image uploaded successfully', { id: toastId });
+			} else {
+				toast.error('Failed to Upload Image', { id: toastId });
+				console.error('Failed to upload image.', response);
+			}
+		} catch (error) {
+			console.error('Error uploading image:', error);
+			toast.error('Failed to Upload Image', { id: toastId });
+		} finally {
+			setIsLoading(false);
+		}
+	};
+
 	const handleRemoveImage = () => {
 		setSelectedFile(null);
 	};
 
 	return (
-		<div className='flex flex-col items-start justify-center h-32 md:h-48 w-full border border-dashed border-black'>
+		<div className='flex flex-col items-start justify-center h-32 md:h-48 w-full '>
 			<div className='flex h-full items-center space-x-3 p-2'>
 				<div className='relative'>
 					<Avatar className='w-14 h-14 lg:w-16 lg:h-16 border border-black'>
 						<AvatarImage
-							src='/images/SBH1.png'
+							src={`${profile_info.profile_image_url}`}
 							alt='user avatar'
 							style={{ objectFit: 'cover' }}
 						/>
@@ -113,7 +128,22 @@ const ProfileHeader = () => {
 									</div>
 								</div>
 								<DialogFooter>
-									<Button type='submit'>Save changes</Button>
+									{/* <Button type='submit'>Save changes</Button> */}
+									<Button
+										className=''
+										disabled={isLoading}
+										type='submit'
+										onClick={uploadImage}
+									>
+										{isLoading ? (
+											<>
+												<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+												Please wait
+											</>
+										) : (
+											'Save Changes'
+										)}
+									</Button>
 								</DialogFooter>
 							</DialogContent>
 						</Dialog>
@@ -121,12 +151,12 @@ const ProfileHeader = () => {
 				</div>
 
 				<div className=''>
-					<p className='font-bold text-lg'>Title</p>
-					<p className=''>Profession</p>
+					<p className='font-bold text-lg'>{profile_info.name}</p>
+					<p className=''>{profile_info.profession}</p>
 				</div>
 			</div>
 
-			{/* <TabNav /> */}
+			<TabNav />
 		</div>
 	);
 };

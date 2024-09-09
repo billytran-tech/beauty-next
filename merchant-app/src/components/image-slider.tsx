@@ -37,6 +37,7 @@ const ImageSlider: FC = () => {
 							alt={`image-${i}`}
 							sizes='100%'
 							fill
+							priority
 							style={{
 								objectFit: 'cover',
 							}}

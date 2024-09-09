@@ -47,8 +47,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 	currency,
 	service,
 }) => {
-	// console.log(currency);
-	const [selectedFiles, setSelectedFiles] = useState<File[] | null>(null);
+	const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 	const [imagePreviews, setImagePreviews] = useState<string[]>([]);
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
 
@@ -73,8 +72,6 @@ const ServiceForm: FC<ServiceFormProps> = ({
 			...(prevImages || []),
 			...newImagesSRCArray,
 		]);
-
-		// formik.setFieldValue('images', imagePreviews);
 	};
 
 	const handleRemoveImage = (index: Key | null | undefined) => {
@@ -89,14 +86,6 @@ const ServiceForm: FC<ServiceFormProps> = ({
 		onDrop: handleImageUpload,
 	});
 
-	// const initialValues = {
-	// 	service_name: '',
-	// 	price_amount: 0,
-	// 	duration: 0,
-	// 	description: '',
-	// 	images: [],
-	// };
-
 	const formik = useFormik({
 		initialValues: {
 			service_name: service ? service.service_name : '',
@@ -109,6 +98,14 @@ const ServiceForm: FC<ServiceFormProps> = ({
 		onSubmit: async (values) => {
 			setIsSubmitting(true);
 			const toastId = toast('Suav');
+
+			let imageUrlsForUpload: string[] = [];
+
+			// const formData = new FormData();
+			// selectedFiles.forEach((imageFile) => {
+			// 	formData.append('images', imageFile);
+			// });
+
 			const data = {
 				service_name: values.service_name,
 				price: {
@@ -118,6 +115,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 				out_call: false,
 				duration_minutes: values.duration * 60,
 				description: values.description,
+				images: imageUrlsForUpload,
 			};
 
 			if (service) {

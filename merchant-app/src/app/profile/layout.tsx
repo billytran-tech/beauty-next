@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import '../globals.css';
 import ProfileHeader from '@/components/profile-header';
+import { getMerchantProfile } from '../actions';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -11,14 +12,20 @@ export const metadata: Metadata = {
 		'Suav Beauty Business is a platform for beauty professionals to manage their business.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	const merchant_profile_res = await getMerchantProfile();
+
 	return (
 		<div className='flex flex-col'>
-			<ProfileHeader />
+			<ProfileHeader
+				name={merchant_profile_res.message.name}
+				profession={merchant_profile_res.message.profession}
+				profile_image_url={merchant_profile_res.message.profile_image_url}
+			/>
 			<section className='flex-1'>{children}</section>
 		</div>
 	);
