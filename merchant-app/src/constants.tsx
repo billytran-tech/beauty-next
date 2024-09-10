@@ -14,7 +14,7 @@ export const SIDENAV_ITEMS: SideNavItem[] = [
 		icon: <Icon icon='lucide:calendar' width='24' height='24' />,
 	},
 	{
-		title: 'My Profile',
+		title: 'Profile',
 		path: '/profile',
 		icon: <Icon icon='lucide:users' width='24' height='24' />,
 	},

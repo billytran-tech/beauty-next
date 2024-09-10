@@ -16,7 +16,7 @@ const SideNav = () => {
 			<div className='flex flex-col space-y-6 w-full border-r'>
 				<Link
 					href='/'
-					className='flex flex-row space-x-3 items-center justify-center md:justify-start md:px-6 border-b border-zinc-200 h-[64px] w-full'
+					className='flex flex-row space-x-3 items-center justify-center md:justify-start md:px-6 border-b border-zinc-200 h-[64px] w-full min-w-60 bg-white'
 				>
 					<SuavLogo />
 				</Link>
@@ -81,31 +81,34 @@ const MenuItem = ({ item }: { item: SideNavItem }) => {
 			) : (
 				<Link
 					href={item.path}
-					className={`flex flex-row h-full space-x-4 items-center py-2 rounded-lg hover:bg-zinc-100}`}
+					className={`flex flex-row h-full space-x-2 lg:space-x-4 items-center py-2 rounded-lg hover:bg-zinc-100}`}
 				>
 					<div
 						className={`bg-[#00bfcc] h-full w-1.5 rounded-tr-md rounded-br-md ${
 							item.path === pathname ? '' : 'hidden'
 						}`}
 					/>
-					<span
-						className={
-							item.path === pathname
-								? 'text-[#00bfcc] pl-2'
-								: 'text-gray-300 pl-4'
-						}
-					>
-						{item.icon}
-					</span>
-					<span
-						className={` ${
-							item.path === pathname
-								? 'font-semibold text-xl flex text-black'
-								: 'text-gray-300'
-						}`}
-					>
-						{item.title}
-					</span>
+
+					<div className='flex flex-col lg:flex-row lg:space-x-4 text-center w-full items-center justify-center lg:items-start lg:justify-start'>
+						<p
+							className={
+								item.path === pathname
+									? 'text-[#00bfcc] lg:pl-2'
+									: 'text-gray-300 lg:pl-4'
+							}
+						>
+							{item.icon}
+						</p>
+						<p
+							className={`text-xs text-center lg:text-lg ${
+								item.path === pathname
+									? 'font-semibold flex text-black'
+									: 'text-gray-300'
+							}`}
+						>
+							{item.title}
+						</p>
+					</div>
 				</Link>
 			)}
 		</div>

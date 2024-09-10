@@ -16,11 +16,11 @@ import {
 	getPhoneVerificationStatus,
 	getUserProfile,
 } from './actions';
-import dynamic from 'next/dynamic'
+import dynamic from 'next/dynamic';
 
 const PostHogPageView = dynamic(() => import('./PostHogPageView'), {
-  ssr: false,
-})
+	ssr: false,
+});
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -133,9 +133,9 @@ export default async function RootLayout({
 				<html lang='en'>
 					<body className={`bg-white ${inter.className}`}>
 						<Providers>
-							<PostHogPageView /> 
+							<PostHogPageView />
 
-							<div className='flex'>
+							<div className='flex z-2'>
 								<SideNav />
 								<main className='flex-1'>
 									<MarginWidthWrapper>

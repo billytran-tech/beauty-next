@@ -21,6 +21,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
 import { toast } from 'sonner';
 import { registerUser } from '@/app/actions';
+import SuavLogo from '@/components/suav-logo';
 
 interface LocationCoordinates {
 	latitude: number;
@@ -151,8 +152,13 @@ const SignUpForm: FC<SignUpFormProps> = ({ countries }) => {
 			className='h-fit space-y-4 flex flex-col items-stretch min-w-[250px] w-full max-w-[420px] mt-2 shadow-md p-5 rounded-lg border'
 			onSubmit={formik.handleSubmit}
 		>
-			<div className={styles.HeadingBox}>
-				<h3 className={styles.OverviewFormHeading}>Personal Information</h3>
+			<div className='flex items-center justify-center flex-col text-center space-y-2 pb-10'>
+				<SuavLogo />
+				<h3 className='font-semibold'>Welcome to Suav Beauty</h3>
+				<p className='text-sm'>
+					Before we get started, we need a few more details to confirm you are a
+					real person.
+				</p>
 			</div>
 
 			<div className={styles.InputBox}>

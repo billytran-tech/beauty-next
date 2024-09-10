@@ -23,6 +23,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
 import { toast } from 'sonner';
 import { debounce } from '@/lib/debounce';
 import { registerMerchant } from '@/app/actions';
+import SuavLogo from '@/components/suav-logo';
 interface LocationCoordinates {
 	latitude: number;
 	longitude: number;
@@ -222,8 +223,9 @@ const RegisterMerchantForm: FC<RegisterMerchantProps> = ({ country }) => {
 		>
 			{/* Input fields for name, username, profession, description */}
 
-			<div className={styles.HeadingBox}>
-				<h3 className={styles.OverviewFormHeading}>Business Profile</h3>
+			<div className='flex flex-col space-y-2 items-center justify-center pb-5'>
+				<SuavLogo />
+				<h3 className='font-semibold'>Final Step - Business Profile</h3>
 			</div>
 			{/* Name Field */}
 			<div className={styles.InputBox}>

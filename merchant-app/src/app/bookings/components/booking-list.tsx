@@ -42,16 +42,16 @@ export function BookingList({ items }: BookingListProps) {
 			</div>
 
 			<Tabs defaultValue='upcoming' className=''>
-				<TabsList>
+				<TabsList className='space-x-3'>
 					<TabsTrigger
 						value='upcoming'
-						className='data-[state=active]:border-b-2 data-[state=active]:border-[#00bfcc] rounded-none data-[state=active]:shadow-none '
+						className='pr-1 px-0 items-start justify-start data-[state=active]:border-b-2 data-[state=active]:border-[#00bfcc] rounded-none data-[state=active]:shadow-none '
 					>
 						Upcoming Bookings
 					</TabsTrigger>
 					<TabsTrigger
 						value='past'
-						className='data-[state=active]:border-b-2 data-[state=active]:border-[#00bfcc] rounded-none data-[state=active]:shadow-none'
+						className='pr-1 px-0 items-start justify-start data-[state=active]:border-b-2 data-[state=active]:border-[#00bfcc] rounded-none data-[state=active]:shadow-none'
 					>
 						Past Bookings
 					</TabsTrigger>

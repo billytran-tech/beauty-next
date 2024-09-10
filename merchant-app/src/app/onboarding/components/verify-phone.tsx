@@ -11,6 +11,7 @@ import { Button } from '@/components/button';
 import { toast } from 'sonner';
 import { useFormik } from 'formik';
 import { sendVerificationCode, submitVerificationCode } from '@/app/actions';
+import SuavLogo from '@/components/suav-logo';
 
 const VerifyPhone: FC = () => {
 	const promise = () =>
@@ -81,7 +82,8 @@ const VerifyPhone: FC = () => {
 			className='h-fit space-y-4 flex flex-col items-center min-w-[250px] w-full max-w-[420px] mt-2 shadow-md p-5 rounded-lg border'
 			onSubmit={formik.handleSubmit}
 		>
-			<div className=''>
+			<div className='flex items-center justify-center flex-col space-y-2'>
+				<SuavLogo />
 				<h3 className='font-semibold text-2xl'>Verify Phone Number</h3>
 			</div>
 			<div className='flex flex-col items-center '>
