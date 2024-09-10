@@ -2,6 +2,9 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/tabs';
+import Image from 'next/image';
+
 import { Badge } from '@/components/badge';
 import {
 	Select,
@@ -25,6 +28,7 @@ export function BookingList({ items }: BookingListProps) {
 		<div className='w-full lg:border-r h-full p-5 overflow-scroll space-y-4'>
 			<div className='flex justify-between items-center'>
 				<h1 className='font-bold text-2xl'>Bookings</h1>
+
 				<Select>
 					<SelectTrigger className='w-32 bg-gray-100 h-6 text-gray-400'>
 						<SelectValue placeholder='Sort' />
@@ -37,7 +41,77 @@ export function BookingList({ items }: BookingListProps) {
 				</Select>
 			</div>
 
-			{items.map((item) => (
+			<Tabs defaultValue='upcoming' className=''>
+				<TabsList>
+					<TabsTrigger
+						value='upcoming'
+						className='data-[state=active]:border-b-2 data-[state=active]:border-[#00bfcc] rounded-none data-[state=active]:shadow-none '
+					>
+						Upcoming Bookings
+					</TabsTrigger>
+					<TabsTrigger
+						value='past'
+						className='data-[state=active]:border-b-2 data-[state=active]:border-[#00bfcc] rounded-none data-[state=active]:shadow-none'
+					>
+						Past Bookings
+					</TabsTrigger>
+				</TabsList>
+
+				<TabsContent
+					value='upcoming'
+					className='space-y-4 h-[calc(100vh-350px)]'
+				>
+					{/* {items.map((item) => (
+						<div
+							key={item._id}
+							className={
+								item._id === booking.selected ? 'bg-gray-200 rounded-2xl' : ''
+							}
+							onClick={() =>
+								setBooking({
+									...booking,
+									selected: item._id,
+								})
+							}
+						>
+							<BookingsCard booking={item} />
+						</div>
+					))} */}
+					<div className='h-full flex flex-col items-center justify-center '>
+						<div className=' flex flex-col space-y-4 -mt-14'>
+							<Image
+								src='/images/undraw_date_picker_re_r0p8.png'
+								width={250}
+								height={250}
+								alt='Picture of the author'
+							/>
+						</div>
+						<p className='font-medium text-center'>
+							You have no upcoming bookings. <br /> Share your profile and get
+							bookings.
+						</p>
+					</div>
+				</TabsContent>
+
+				<TabsContent value='past' className='h-[calc(100vh-350px)]'>
+					<div className='h-full flex flex-col items-center justify-center '>
+						<div className=' flex flex-col space-y-4 -mt-14'>
+							<Image
+								src='/images/undraw_booking_re_gw4j.png'
+								width={250}
+								height={250}
+								alt='Picture of the author'
+							/>
+						</div>
+						<p className='font-medium text-center'>
+							You have no past bookings to view yet. <br /> Share your profile
+							and get bookings.
+						</p>
+					</div>
+				</TabsContent>
+			</Tabs>
+
+			{/* {items.map((item) => (
 				// {console.log(item)}
 				<div
 					key={item._id}
@@ -54,7 +128,7 @@ export function BookingList({ items }: BookingListProps) {
 					<BookingsCard booking={item} />
 				</div>
 				// <div>hello</div>
-			))}
+			))} */}
 			{/* <BookingsCard />
 			<BookingsCard />
 			<BookingsCard /> */}
