@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 
 const WelcomeAuthComponent = () => {
 	return (
-		<div className='border rounded-lg shadow-lg h-64 md:w-96 min-w-60 bg-white flex items-center flex-col justify-center space-y-4'>
+		<div className='border rounded-lg shadow-lg h-64 md:w-96 min-w-80 bg-white flex items-center flex-col justify-center space-y-4'>
 			<SuavLogo />
 
 			<div className='flex flex-col space-y-4 w-fit items-center'>
