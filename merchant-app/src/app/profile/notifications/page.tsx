@@ -48,7 +48,7 @@ export default async function NotificationSettingsPage() {
 		await getNotificationPreferences()
 	);
 	const renderNotificationChannel = (channel: NotificationChannel) => (
-		<ul className='w-1/3'>
+		<ul className='lg:w-1/2 xl:w-1/3'>
 			<li className='border-b py-2 flex justify-between items-center'>
 				<span>SMS</span> <Switch className='' checked={channel.sms} />
 			</li>

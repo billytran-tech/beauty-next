@@ -151,8 +151,8 @@ export default async function MyServicesPage() {
 					})}
 				</div>
 			) : (
-				<div className='h-full border border-black flex items-center justify-center '>
-					<div className='border border-dashed border-black flex flex-col space-y-4 -mt-14'>
+				<div className='h-full flex items-center justify-center '>
+					<div className=' flex flex-col space-y-4 -mt-14'>
 						<Image
 							src='/images/curly-hair-bro.png'
 							width={250}
@@ -161,7 +161,7 @@ export default async function MyServicesPage() {
 						/>
 						<AlertDialog>
 							<AlertDialogTrigger className={`w-full ${buttonVariants()}`}>
-								Open
+								Add First Product
 							</AlertDialogTrigger>
 							<AlertDialogContent className='bg-white'>
 								<AlertDialogHeader>

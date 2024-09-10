@@ -5,30 +5,34 @@ import { TABNAV_ITEMS } from '@/constants';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
+import { ScrollArea, ScrollBar } from './scroll-area';
 
 function TabNav() {
 	const pathname = usePathname();
 	return (
-		<Tabs className='w-full'>
-			<TabsList className='w-full flex justify-start border-b border-gray-400 rounded-none'>
-				{TABNAV_ITEMS.map((item, idx) => {
-					return (
-						<Link key={idx} href={item.path}>
-							<TabsTrigger
+		<div className='relative border-b border-gray-400 w-full'>
+			<ScrollArea className=''>
+				<div className='w-[320px] md:w-[500px]  flex justify-start rounded-none space-x-4'>
+					{TABNAV_ITEMS.map((item, idx) => {
+						return (
+							<Link
+								key={idx}
+								href={item.path}
 								className={cn(
-									`data-[state=active]:shadow-none -mb-1 rounded-none shadow-none ${
+									`text-sm data-[state=active]:shadow-none min-w-14 rounded-none shadow-none text-center ${
 										pathname === item.path ? 'border-b-4 border-[#00bfcc]' : ''
 									}`
 								)}
-								value={item.value}
+								// value={item.value}
 							>
 								{item.title}
-							</TabsTrigger>
-						</Link>
-					);
-				})}
-			</TabsList>
-		</Tabs>
+							</Link>
+						);
+					})}
+				</div>
+				<ScrollBar className='invisible' orientation='horizontal' />
+			</ScrollArea>
+		</div>
 	);
 }
 
