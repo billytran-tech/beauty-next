@@ -70,7 +70,7 @@ export default function ReviewsPage() {
 				<ReviewsTable columns={columns} data={reviews} />
 			) : ( */}
 			<div className='h-full flex items-center justify-center '>
-				<div className='flex md:flex-row flex-col space-x-6 rounded-xl  p-3 shadow-xl -mt-32 h-fit'>
+				<div className='flex md:flex-row flex-col space-x-4 rounded-xl  p-3 -mt-32 h-fit'>
 					<div className='flex flex-col space-y-4'>
 						<Image
 							src='/images/undraw_empty_re_opql.png'
