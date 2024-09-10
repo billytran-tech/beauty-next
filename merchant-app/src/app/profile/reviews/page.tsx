@@ -77,6 +77,7 @@ export default function ReviewsPage() {
 							width={300}
 							height={300}
 							alt='Picture of the author'
+							priority
 						/>
 					</div>
 					<div className=' flex flex-col justify-center'>
