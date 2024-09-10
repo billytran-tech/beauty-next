@@ -73,9 +73,9 @@ export function Overview() {
 				/>
 				<Bar
 					dataKey='total'
-					fill='currentColor'
+					fill='#00bfcc'
 					radius={[4, 4, 0, 0]}
-					className='fill-primary'
+					className='fill-[#00bfcc]'
 				/>
 			</BarChart>
 		</ResponsiveContainer>
