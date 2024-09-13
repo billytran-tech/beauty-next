@@ -9,10 +9,9 @@ export default function GoogleMaps() {
 	useEffect(() => {
 		const initializeMap = async () => {
 			const loader = new Loader({
-				apiKey: process.env.NEXT_PUBLIC_MAPS_API_KEY as string,
+				apiKey: process.env.GOOGLE_MAPS_KEY as string,
 				version: 'quartely',
 			});
-
 			const { Map } = await loader.importLibrary('maps');
 
 			const locationInMap = {
