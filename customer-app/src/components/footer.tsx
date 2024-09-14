@@ -69,6 +69,40 @@ export function Footer() {
 				<p>Montreal, Canada</p>
 			</div>
 			<p className='col-span-3 text-xs my-2'>hello@suavbeauty.com</p>
+
+			<div className='border-b border-gray-400 my-4 col-span-3' />
+
+			<div className='col-span-3 space-y-4 md:flex md:space-y-0 md:space-x-8'>
+				<div>
+					<h3 className='font-medium text-lg self-stretch sm:text-xl lg:text-2xl'>
+						South Africa
+					</h3>
+					<div className='text-sm'>
+						<p>1st Floor Dainfern Square</p>
+						<p>Cnr William Nicol & Broadacres</p>
+						<p>Johannesburg, Gauteng</p>
+						<p>South Africa</p>
+					</div>
+					<div className='text-sm'>
+						<p>+27 68 338 7847</p>
+					</div>
+				</div>
+
+				<div>
+					<h3 className='font-medium text-lg self-stretch sm:text-xl lg:text-2xl'>
+						Canada
+					</h3>
+					<div className='text-sm'>
+						<p>1059 Aldea Avenue</p>
+						<p>Ottawa, Ontario</p>
+						<p>Canada</p>
+						<p>K1H 8B8</p>
+					</div>
+					<div className='text-sm'>
+						<p>+1 (438) 399-8494</p>
+					</div>
+				</div>
+			</div>
 		</footer>
 	);
 }
@@ -85,10 +119,10 @@ const FooterData = [
 				name: 'Career',
 				path: '#',
 			},
-			{
-				name: 'Contact',
-				path: '/contact',
-			},
+			// {
+			// 	name: 'Contact',
+			// 	path: '/contact',
+			// },
 		],
 	},
 	{
