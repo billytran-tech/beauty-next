@@ -96,11 +96,11 @@ const FooterData = [
 		items: [
 			{
 				name: 'Terms of Use',
-				path: '/terms',
+				path: '/terms-of-use',
 			},
 			{
 				name: 'Privacy Policy',
-				path: '/privacy',
+				path: '/privacy-policy',
 			},
 			{
 				name: 'Code of Conduct',
@@ -108,7 +108,7 @@ const FooterData = [
 			},
 			{
 				name: 'End User License Agreement',
-				path: '/EULA',
+				path: '/eula',
 			},
 		],
 	},
