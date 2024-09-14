@@ -1,0 +1,139 @@
+import React from 'react';
+import styles from './merchant.module.css';
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from '@/components/accordion';
+
+export function FAQSection() {
+	return (
+		<section className='bg-[#f9fafb] md:grid md:grid-cols-2 md:p-10'>
+			{/* heading */}
+			<div className='flex flex-col items-center justify-center space-y-4 md:items-start md:justify-start md:border-r-2 border-[#00bfcc] md:pl-16'>
+				<p className='font-semibold text-xl self-stretch sm:text-2xl lg:text-3xl text-center md:text-start'>
+					Have a question?
+				</p>
+
+				<p className='text-[#6e7082]'>We got you covered!</p>
+			</div>
+
+			{/* <div className='hidden md:block border-r-2 border-[#00bfcc]' /> */}
+
+			<div className='space-y-2 md:pl-3'>
+				<p className='text-[#00bfcc] font-bold text-xl '>Top Questions:</p>
+
+				{/* Question Accordions */}
+				{FAQQuestions.map((item, index) => (
+					<Accordion type='single' collapsible key={index}>
+						<AccordionItem value='key' className=''>
+							<AccordionTrigger className='bg-white font-semibold rounded-lg px-4 w-full'>
+								{item.question}
+							</AccordionTrigger>
+							<AccordionContent>{item.answer}</AccordionContent>
+						</AccordionItem>
+					</Accordion>
+				))}
+			</div>
+		</section>
+	);
+}
+
+{
+	/* <section>
+					<div className={styles.SuavBranding}>
+						<div className={styles.content}>
+							<p className={styles.SuavBrandingTextFilled}>suav</p>
+							<p className={styles.SuavBrandingTextOutlined}>suav</p>
+							<p className={styles.SuavBrandingTextFilled}>suav</p>
+							<p className={styles.SuavBrandingTextOutlined}>suav</p>
+							<p className={styles.SuavBrandingTextFilled}>suav</p>
+							<p className={styles.SuavBrandingTextOutlined}>suav</p>
+							<p className={styles.SuavBrandingTextFilled}>suav</p>
+							<p className={styles.SuavBrandingTextOutlined}>suav</p>
+							<p className={styles.SuavBrandingTextFilled}>suav</p>
+							<p className={styles.SuavBrandingTextOutlined}>suav</p>
+						</div>
+					</div>
+				</section> */
+}
+
+export const FAQQuestions = [
+	{
+		question: 'If I become a stylist, will I be employed by Suav?',
+		answer:
+			'No. The beauty service providers on our platform are freelancers and all self-employed.',
+	},
+	{
+		question: 'How much does it cost to join?',
+		answer:
+			'There is no cost to join. Promote your services at no cost all day long.',
+	},
+	{
+		question: 'How can I list my services for sale?',
+		answer:
+			'Create an account on Suav, complete your profile, and add your services to the platform.',
+	},
+	{
+		question: 'What payment methods are accepted on your platform?',
+		answer:
+			'Suav supports Visa, Mastercard, American Express, Discover, Debit, and Interac payments.',
+	},
+	{
+		question: 'Is it safe to make transactions on your platform?',
+		answer:
+			'Yes. Suav partnered with a global payment system with level 1 service provider certification, ensuring secure payments.',
+	},
+	{
+		question: 'As a service provider, how often am I paid?',
+		answer:
+			'Suav provides instant payouts directly to your bank account at the end of the service. Processing times may vary.',
+	},
+	{
+		question:
+			'Are there any hidden costs or additional charges I should be aware of?',
+		answer:
+			'For each confirmed appointment, Suav charges less 2.5% of applicable fees and deductions for platform maintenance.',
+	},
+	{
+		question: 'What happens if the client cancels, do I still get paid?',
+		answer:
+			'Suav has a refund policy based on flexible, moderate, and strict agreements. Check our Cancellation & Refund policy for details.',
+	},
+	{
+		question: 'What if I am running late?',
+		answer:
+			'Suav allows a 30-minute grace period. If you’re more than 30 minutes late, you’ll be considered a no-show and may be charged.',
+	},
+	{
+		question: 'Can I reschedule my appointment?',
+		answer:
+			"Yes. Refer to our rescheduling policy before the service provider's booking policy takes effect.",
+	},
+	{
+		question: 'What if I decide to book with the stylist directly?',
+		answer:
+			'Suav advises against booking directly to maintain a smooth experience. Any issues must be resolved directly with the stylist.',
+	},
+	{
+		question: 'Are the stylists qualified to offer a service?',
+		answer:
+			'Suav works with qualified stylists and enforces a User Code of Conduct. Poor service providers may face penalties or removal from the platform.',
+	},
+	{
+		question: 'How do I tip my stylist?',
+		answer:
+			'You can tip your stylist through our platform or in cash at the end of your appointment. Tipping via the platform earns you points for future bookings.',
+	},
+	{
+		question: 'Do you have a mobile app, and is it available for my device?',
+		answer:
+			"We are working on a mobile app. Share your ideas for features with us, and we'll strive to include them.",
+	},
+	{
+		question: 'How can I contact customer support?',
+		answer:
+			'For any questions or concerns, please join our WhatsApp group for direct access to our team and community experts.',
+	},
+];
