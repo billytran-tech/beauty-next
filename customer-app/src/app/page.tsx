@@ -6,7 +6,7 @@ import { MerchantSolutions } from '@/components/home/merchant-solutions';
 import { MerchantSetupSteps } from '@/components/home/merchant-steps';
 import { MerchantCategories } from '@/components/home/merchant-categories';
 import { SuavPartnerships } from '@/components/home/partnerships';
-import { CommunityCards } from '@/components/home/community-cards';
+// import { CommunityCards } from '@/components/home/community-cards';
 import { FAQSection } from '@/components/home/faq';
 // import { SuavBanner } from '@/components/home/banner.tsx';
 export default function Home() {

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Button } from '@/components/button';
 import Image from 'next/image';
+import { CirclePlay } from 'lucide-react';
+import Link from 'next/link';
 
 export function MerchantHero() {
 	return (
@@ -22,8 +24,17 @@ export function MerchantHero() {
 					<Button variant='suav' className='w-full h-12 md:w-56'>
 						Get Early Access
 					</Button>
-					<Button variant='outline' className='w-full h-12 md:w-56'>
-						Meet Your Customer
+					<Button
+						variant='outline'
+						className='w-full h-12 md:w-56 space-x-2'
+						asChild
+					>
+						<Link
+							href='https://www.youtube.com/watch?v=cDDyBVDPwMk'
+							target='_blank'
+						>
+							<CirclePlay /> <span>Meet Your Customer</span>
+						</Link>
 					</Button>
 				</div>
 			</div>
