@@ -13,11 +13,9 @@ export const NAV_ITEMS: NavItem[] = [
 		path: '/bookings',
 		icon: <Icon icon='lucide:calendar' width='20' height='20' />,
 	},
-	// {
-	// 	title: 'Chat',
-	// 	path: '/help',
-	// 	icon: (
-	// 		<Icon icon='fluent:chat-multiple-28-regular' width='25' height='25' />
-	// 	),
-	// },
+	{
+		title: 'Explore',
+		path: '/explore',
+		icon: <Icon icon='lucide:search' width='20' height='20' />,
+	},
 ];

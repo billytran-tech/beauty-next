@@ -11,6 +11,7 @@ import { UserNav } from './user-nav';
 import SuavLogo from './suav-logo';
 import { NavItem } from '@/types';
 import { NAV_ITEMS } from '@/constants';
+import { Button } from './button';
 
 const Header = () => {
 	const scrolled = useScroll(5);
@@ -19,7 +20,7 @@ const Header = () => {
 	return (
 		<div
 			className={cn(
-				`sticky inset-x-0 top-0 z-30 w-full transition-all border-b border-gray-200 h-[64px]`,
+				`sticky inset-x-0 top-0 z-30 w-full transition-all border-b border-gray-200 h-[64px]  xl:px-24 2xl:px-56`,
 				{
 					'border-b border-gray-200 bg-white/75 backdrop-blur-lg': scrolled,
 					'border-b border-gray-200 bg-white': selectedLayout,
@@ -34,15 +35,18 @@ const Header = () => {
 					>
 						<SuavLogo />
 					</Link>
-					<div className='hidden md:flex space-x-2'>
+					{/* <div className='hidden md:flex space-x-2'>
 						{NAV_ITEMS.map((item, idx) => {
 							return <MenuItem key={idx} item={item} />;
 						})}
-					</div>
+					</div> */}
 				</div>
 
 				<div className='hidden md:block'>
-					<UserNav />
+					{/* <UserNav /> */}
+					<Button variant='suav' className='w-full h-12 md:w-56'>
+						Get Early Access
+					</Button>
 				</div>
 			</div>
 		</div>

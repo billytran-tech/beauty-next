@@ -135,7 +135,7 @@ const HeaderMobile = () => {
 					</Link>
 				</MenuItem>
 			</motion.ul>
-			<MenuToggle toggle={toggleOpen} />
+			{/* <MenuToggle toggle={toggleOpen} /> */}
 		</motion.nav>
 	);
 };
