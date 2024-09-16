@@ -2,8 +2,7 @@ import React from 'react';
 import { Button } from '@/components/button';
 import VideoPlayerDialog from '@/components/video-player-dialog';
 import Image from 'next/image';
-import { CirclePlay } from 'lucide-react';
-import Link from 'next/link';
+import { HomePageCallToAction } from './call-to-action';
 
 export function MerchantHero() {
 	return (
@@ -22,9 +21,7 @@ export function MerchantHero() {
 				</p>
 
 				<div className='flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4'>
-					<Button variant='suav' className='w-full h-12 md:w-56'>
-						Get Early Access
-					</Button>
+					<HomePageCallToAction />
 					<VideoPlayerDialog />
 				</div>
 			</div>
