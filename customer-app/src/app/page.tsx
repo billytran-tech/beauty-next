@@ -8,7 +8,7 @@ import { MerchantCategories } from '@/components/home/merchant-categories';
 import { SuavPartnerships } from '@/components/home/partnerships';
 // import { CommunityCards } from '@/components/home/community-cards';
 import { FAQSection } from '@/components/home/faq';
-// import { SuavBanner } from '@/components/home/banner.tsx';
+import { JoinSuavSection } from '@/components/home/join-suav';
 export default function Home() {
 	return (
 		// flex flex-col lg:flex-row lg:space-y-0 space-y-4 md:space-x-6
@@ -43,6 +43,7 @@ export default function Home() {
 					<MerchantSolutions />
 					<MerchantSetupSteps />
 					<MerchantCategories />
+					<JoinSuavSection />
 					<FAQSection />
 					<SuavPartnerships />
 				</TabsContent>
