@@ -12,6 +12,7 @@ import SuavLogo from './suav-logo';
 import { NavItem } from '@/types';
 import { NAV_ITEMS } from '@/constants';
 import { Button } from './button';
+import { HomePageCallToAction } from './home/call-to-action';
 
 const Header = () => {
 	const scrolled = useScroll(5);
@@ -44,9 +45,10 @@ const Header = () => {
 
 				<div className='hidden md:block'>
 					{/* <UserNav /> */}
-					<Button variant='suav' className='w-full h-12 md:w-56'>
+					{/* <Button variant='suav' className='w-full h-12 md:w-56'>
 						Get Early Access
-					</Button>
+					</Button> */}
+					<HomePageCallToAction />
 				</div>
 			</div>
 		</div>
