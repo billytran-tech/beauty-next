@@ -1,6 +1,5 @@
 import React from 'react';
-import { Button } from '../button';
-
+import { HomePageCallToAction } from '@/components/home/call-to-action';
 export function MerchantSetupSteps() {
 	return (
 		<section className=' space-y-4 lg:space-y-6 gap-5'>
@@ -112,9 +111,7 @@ export function MerchantSetupSteps() {
 				</div>
 			</div>
 			<div className='flex items-center justify-center'>
-				<Button variant='suav' className='w-full h-12 md:w-56'>
-					Get Early Access
-				</Button>
+				<HomePageCallToAction />
 			</div>
 		</section>
 	);
