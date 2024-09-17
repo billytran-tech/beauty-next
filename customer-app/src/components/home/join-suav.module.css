@@ -1,0 +1,15 @@
+.gradientText {
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: transparent;
+	background: linear-gradient(to bottom, #f738ff, #00efff);
+	-webkit-background-clip: text;
+	display: inline-block;
+	background-clip: text;
+}
+
+@media (min-width: 1024px) {
+	.gradientText {
+		font-size: 1.875rem;
+	}
+}
