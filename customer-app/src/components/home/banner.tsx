@@ -5,22 +5,29 @@ export function SuavBanner() {
 	return (
 		<section className={styles.BannerSection}>
 			<div className={styles.Banner2}>
-				<div className={styles.SuavBranding}>
-					<div className={styles.content}>
-						<p className={styles.SuavBrandingTextFilled}>suav</p>
-						<p className={styles.SuavBrandingTextOutlined}>suav</p>
-						<p className={styles.SuavBrandingTextFilled}>suav</p>
-						<p className={styles.SuavBrandingTextOutlined}>suav</p>
-						<p className={styles.SuavBrandingTextFilled}>suav</p>
-						<p className={styles.SuavBrandingTextOutlined}>suav</p>
-						<p className={styles.SuavBrandingTextFilled}>suav</p>
-						<p className={styles.SuavBrandingTextOutlined}>suav</p>
-						<p className={styles.SuavBrandingTextFilled}>suav</p>
-						<p className={styles.SuavBrandingTextOutlined}>suav</p>
-					</div>
-				</div>
+				<p className={styles.SuavBannerTextFilled}>beauty</p>
+				<p className={styles.SuavBannerTextOutlined}>beauty</p>
+				<p className={styles.SuavBannerTextFilled}>beauty</p>
+				<p className={styles.SuavBannerTextOutlined}>beauty</p>
+				<p className={styles.SuavBannerTextFilled}>beauty</p>
+				<p className={styles.SuavBannerTextOutlined}>beauty</p>
+				<p className={styles.SuavBannerTextFilled}>beauty</p>
+				<p className={styles.SuavBannerTextOutlined}>beauty</p>
+				<p className={styles.SuavBannerTextFilled}>beauty</p>
+				<p className={styles.SuavBannerTextOutlined}>beauty</p>
 			</div>
-			<div className={styles.Banner}></div>
+			<div className={styles.Banner}>
+				<p className={styles.SuavBannerTextFilled}>suav</p>
+				<p className={styles.SuavBannerTextOutlined}>suav</p>
+				<p className={styles.SuavBannerTextFilled}>suav</p>
+				<p className={styles.SuavBannerTextOutlined}>suav</p>
+				<p className={styles.SuavBannerTextFilled}>suav</p>
+				<p className={styles.SuavBannerTextOutlined}>suav</p>
+				<p className={styles.SuavBannerTextFilled}>suav</p>
+				<p className={styles.SuavBannerTextOutlined}>suav</p>
+				<p className={styles.SuavBannerTextFilled}>suav</p>
+				<p className={styles.SuavBannerTextOutlined}>suav</p>
+			</div>
 		</section>
 	);
 }

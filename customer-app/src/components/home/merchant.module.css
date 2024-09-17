@@ -16,6 +16,24 @@
 	-webkit-text-stroke-width: 1px; /* Width of the outline */
 	-webkit-text-stroke-color: #01686f4b; /* Color of the outline */
 }
+.SuavBannerTextFilled {
+	color: #01686f;
+	font-family: STIXGeneral;
+	font-size: 4rem;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 5.625rem; /* 75% */
+}
+.SuavBannerTextOutlined {
+	font-family: STIXGeneral;
+	font-size: 4rem;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 5.625rem; /* 75% */
+	color: transparent; /* Makes the text itself transparent */
+	-webkit-text-stroke-width: 1px; /* Width of the outline */
+	-webkit-text-stroke-color: #01686f; /* Color of the outline */
+}
 
 .content {
 	display: flex;
@@ -39,8 +57,7 @@
 }
 
 .BannerSection {
-	/* display: flex; */
-	/* height: 350px; */
+	height: 250px;
 	margin-top: 5.5rem;
 	margin-bottom: 5.5rem;
 	width: 100%;
@@ -67,6 +84,7 @@
 		linear-gradient(58deg, #00bfcc 0%, #05efff 100%)
 	);
 }
+
 .Banner2 {
 	display: flex;
 	width: 250rem;
@@ -79,10 +97,20 @@
 	position: absolute;
 	right: -80rem;
 	/* top: -16.9375rem; */
-	background: #01686f;
+	/* background: #01686f; */
+	background: var(
+		--gradient1,
+		linear-gradient(58deg, #00a7b2 0%, #00a7b2 100%)
+	);
 }
 
 @media (min-width: 768px) {
+	.SuavBannerTextFilled {
+		font-size: 5.5rem;
+	}
+	.SuavBannerTextOutlined {
+		font-size: 5.5rem;
+	}
 	.BannerSection {
 		/* display: flex; */
 		/* height: 350px; */
@@ -107,10 +135,6 @@
 		position: absolute;
 		right: -170.29744rem;
 		/* top: -16.9375rem; */
-		background: var(
-			--gradient1,
-			linear-gradient(58deg, #00bfcc 0%, #05efff 100%)
-		);
 	}
 	.Banner2 {
 		display: flex;
@@ -123,8 +147,7 @@
 		gap: 0.8125rem;
 		position: absolute;
 		right: -170.29744rem;
-		/* top: -16.9375rem; */
-		background: #01686f;
+		/* background: #01686f; */
 	}
 }
 
@@ -176,6 +199,12 @@
 	line-height: normal;
 }
 @media (min-width: 1024px) {
+	.SuavBannerTextFilled {
+		font-size: 7rem;
+	}
+	.SuavBannerTextOutlined {
+		font-size: 7rem;
+	}
 	.faqSection {
 		display: flex;
 		flex-direction: row;
