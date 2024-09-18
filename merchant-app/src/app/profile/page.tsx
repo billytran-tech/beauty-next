@@ -5,7 +5,7 @@ import BasicInfoForm from '@/components/merchant/forms/basic-info-form';
 // import ContactForm from '@/components/merchant/forms/contact-form';
 import LocationInputsForm from '@/components/merchant/forms/location-form';
 import styles from './page.module.css';
-import { getMerchantProfile } from '../actions';
+import { getMerchantProfile } from '@/app/actions';
 
 export default async function ProfilePage() {
 	const profile_data_res = await getMerchantProfile();
