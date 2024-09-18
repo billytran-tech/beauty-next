@@ -7,7 +7,7 @@ import {
 	getMerchantProfile,
 	getPhoneVerificationStatus,
 	getUserProfile,
-} from '../actions';
+} from '@/app/actions';
 
 interface PhoneVerificationStatusResponse {
 	is_verified: boolean;

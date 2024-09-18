@@ -15,7 +15,7 @@ import {
 	getMerchantProfile,
 	getPhoneVerificationStatus,
 	getUserProfile,
-} from './actions';
+} from '@/app/actions';
 import dynamic from 'next/dynamic';
 
 const PostHogPageView = dynamic(() => import('./PostHogPageView'), {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import '../globals.css';
 import ProfileHeader from '@/components/profile-header';
-import { getMerchantProfile } from '../actions';
+import { getMerchantProfile } from '@/app/actions';
 
 const inter = Inter({ subsets: ['latin'] });
 
