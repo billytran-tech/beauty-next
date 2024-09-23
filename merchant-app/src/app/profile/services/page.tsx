@@ -12,11 +12,20 @@ import {
 	AlertDialogTrigger,
 } from '@/components/alert-dialog';
 
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/tabs';
+
 import React, { Key } from 'react';
 // import VerifyPhone from '@/app/onboarding/components/verify-phone';
 import ServiceForm from '@/components/merchant/forms/service-form';
-import { getMyServices, getUserCountry, getUserCurrency } from '@/app/actions';
+import {
+	getMerchantProfile,
+	getMyServices,
+	getUserCountry,
+	getUserCurrency,
+} from '@/app/actions';
 import ServiceCard from './components/services-card';
+import { OperatingHours } from './components/operating-hours';
+import { BlockedDatesPicker } from './components/blocked-dates';
 
 type Currency = {
 	code: string;
@@ -76,10 +85,13 @@ function validateServiceTypeList(data: any): ServiceType[] {
 	}
 	return data;
 }
+
 export default async function MyServicesPage() {
 	// const services = [];
 	const services = validateServiceTypeList((await getMyServices()).message);
 	const currency = await getUserCurrency();
+	const schedule = (await getMerchantProfile()).message.schedule;
+	console.log(schedule.blocked_dates, 'BLOCKED_DATES');
 
 	// console.log(isServiceType(services).valueOf());
 	// const cancelRef = useRef<HTMLButtonElement | undefined>(undefined);
@@ -128,14 +140,35 @@ export default async function MyServicesPage() {
 										Edit Availability
 									</AlertDialogTitle>
 								</AlertDialogHeader>
-								<div className='flex items-center justify-center p-5'>
-									<p className='font-semibold text-2xl'>Nothing Here Yet.</p>
-								</div>
 
-								<AlertDialogFooter>
-									<AlertDialogCancel>Cancel</AlertDialogCancel>
-									<AlertDialogAction>Continue</AlertDialogAction>
-								</AlertDialogFooter>
+								<Tabs defaultValue='availability' className=''>
+									<TabsList className='grid w-full grid-cols-2'>
+										<TabsTrigger value='availability'>
+											Available Hours
+										</TabsTrigger>
+										<TabsTrigger value='blocked-dates'>
+											Blocked Dates
+										</TabsTrigger>
+									</TabsList>
+									<TabsContent value='availability'>
+										<OperatingHours
+											schedule={schedule.daily_schedule}
+											cancel_component={
+												<AlertDialogCancel>Cancel</AlertDialogCancel>
+											}
+											blocked_dates={schedule.blocked_dates}
+										/>
+									</TabsContent>
+									<TabsContent value='blocked-dates'>
+										<BlockedDatesPicker
+											cancel_component={
+												<AlertDialogCancel>Cancel</AlertDialogCancel>
+											}
+											schedule={schedule.daily_schedule}
+											blocked_dates={schedule.blocked_dates}
+										/>
+									</TabsContent>
+								</Tabs>
 							</AlertDialogContent>
 						</AlertDialog>
 					</>
