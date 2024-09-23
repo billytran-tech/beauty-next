@@ -91,6 +91,7 @@ export default async function MyServicesPage() {
 	const services = validateServiceTypeList((await getMyServices()).message);
 	const currency = await getUserCurrency();
 	const schedule = (await getMerchantProfile()).message.schedule;
+	console.log(schedule.blocked_dates, 'BLOCKED_DATES');
 
 	// console.log(isServiceType(services).valueOf());
 	// const cancelRef = useRef<HTMLButtonElement | undefined>(undefined);
@@ -150,17 +151,24 @@ export default async function MyServicesPage() {
 										</TabsTrigger>
 									</TabsList>
 									<TabsContent value='availability'>
-										<OperatingHours schedule={schedule.daily_schedule} />
+										<OperatingHours
+											schedule={schedule.daily_schedule}
+											cancel_component={
+												<AlertDialogCancel>Cancel</AlertDialogCancel>
+											}
+											blocked_dates={schedule.blocked_dates}
+										/>
 									</TabsContent>
 									<TabsContent value='blocked-dates'>
-										<BlockedDatesPicker />
+										<BlockedDatesPicker
+											cancel_component={
+												<AlertDialogCancel>Cancel</AlertDialogCancel>
+											}
+											schedule={schedule.daily_schedule}
+											blocked_dates={schedule.blocked_dates}
+										/>
 									</TabsContent>
 								</Tabs>
-
-								<AlertDialogFooter>
-									<AlertDialogCancel>Cancel</AlertDialogCancel>
-									<AlertDialogAction>Continue</AlertDialogAction>
-								</AlertDialogFooter>
 							</AlertDialogContent>
 						</AlertDialog>
 					</>
