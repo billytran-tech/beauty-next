@@ -595,3 +595,42 @@ export async function getAvailableCountries() {
       };
     }
   }
+
+  
+  export async function updateMerchantAvailability(payload: any){
+    const session = await getServerSession(authOptions);
+    try {
+      const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/availability`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session?.user.access_token}`
+        },
+        body: JSON.stringify(payload)
+      });
+     
+      if (!response.ok) {
+        const errorResponse = await response.json();
+        return {
+          error: true,
+          message: errorResponse.error || `Request failed with status ${response.status}`,
+          status: response.status
+        };
+      }
+      
+      const data = await response.json();
+      revalidatePath('/profile/services');
+      return {
+        error: false,
+        message: data,
+        status: response.status
+      };
+    } catch(error) {
+      console.error('An error occurred:', error);
+      return {
+        error: true,
+        message: (error as Error).message,
+        status: 500
+      };
+    }
+  }

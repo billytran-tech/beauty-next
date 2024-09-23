@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { addDays, format } from 'date-fns';
-import { Calendar as CalendarIcon, Plus, X } from 'lucide-react';
+import { addDays, addMinutes, format, isSameDay } from 'date-fns'; // Add addMinutes to the imports
+import { Calendar as CalendarIcon, Loader2, Plus, X } from 'lucide-react';
 import { DateRange } from 'react-day-picker';
+import { BlockedDate } from '../types';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/button';
@@ -16,22 +17,85 @@ import {
 	DialogTrigger,
 } from '@/components/dialog';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
+import { updateMerchantAvailability } from '@/app/actions';
+import { toast } from 'sonner';
 
-export function BlockedDatesPicker() {
-	const [ranges, setRanges] = React.useState<DateRange[]>([]);
+interface TimeRange {
+	start_time: string;
+	end_time: string;
+}
+
+interface DaySchedule {
+	is_available: boolean;
+	operating_hours: TimeRange;
+	blocked_hours: TimeRange[];
+}
+
+type ScheduleData = Record<string, DaySchedule>;
+
+export function BlockedDatesPicker({
+	cancel_component,
+	schedule,
+	blocked_dates,
+}: {
+	cancel_component: React.ReactElement;
+	schedule: ScheduleData;
+	blocked_dates: BlockedDate[];
+}) {
+	const [ranges, setRanges] = React.useState<DateRange[]>(
+		blocked_dates.map((date) => ({
+			from: new Date(date.start),
+			to: new Date(date.end),
+		}))
+	);
 	const [currentRange, setCurrentRange] = React.useState<
 		DateRange | undefined
 	>();
 
+	const [isSubmitting, setIsSubmitting] = React.useState(false);
+
 	const addRange = () => {
 		if (currentRange?.from && currentRange?.to) {
-			setRanges([...ranges, currentRange]);
+			let adjustedRange = currentRange;
+			if (isSameDay(currentRange.from, currentRange.to)) {
+				adjustedRange = {
+					from: currentRange.from,
+					to: addMinutes(currentRange.from, 1439), // 23 hours and 59 minutes
+				};
+			}
+			setRanges([...ranges, adjustedRange]);
 			setCurrentRange(undefined);
 		}
 	};
 
 	const deleteRange = (index: number) => {
 		setRanges(ranges.filter((_, i) => i !== index));
+	};
+
+	const handleSubmit = async () => {
+		setIsSubmitting(true);
+		const toastId = toast('Blocked Dates');
+		console.log('Selected Ranges:', JSON.stringify(ranges));
+		const payload = {
+			daily_schedule: schedule,
+			blocked_dates: ranges.map((range) => ({
+				start: range.from,
+				end: range.to,
+			})),
+		};
+		const result = await updateMerchantAvailability(payload);
+		if (result.error) {
+			toast.error(`Error: ${result.status}`, {
+				id: toastId,
+				description: JSON.stringify(result.message),
+			});
+			setIsSubmitting(false);
+		} else {
+			toast.success('Profile Updated Successfully', {
+				id: toastId,
+			});
+			setIsSubmitting(false);
+		}
 	};
 
 	return (
@@ -86,6 +150,28 @@ export function BlockedDatesPicker() {
 			>
 				Add Range
 			</Button>
+
+			<div className='flex w-full justify-around'>
+				{/* <Button variant='outline' type='submit'>
+							Close
+						</Button> */}
+				{cancel_component}
+				<Button
+					className=''
+					disabled={isSubmitting}
+					type='submit'
+					onClick={handleSubmit}
+				>
+					{isSubmitting ? (
+						<>
+							<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+							Please wait
+						</>
+					) : (
+						'Update'
+					)}
+				</Button>
+			</div>
 		</div>
 	);
 }

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { ReactElement, useState } from 'react';
 import { Button } from '@/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/card';
 import { Input } from '@/components/input';
@@ -17,8 +17,28 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from './operating-hours-accordion';
-import { ChevronDownIcon, Trash2 } from 'lucide-react';
+
+import {
+	Command,
+	CommandEmpty,
+	CommandGroup,
+	CommandInput,
+	CommandItem,
+	CommandList,
+} from '@/components/command';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/popover';
+
+import {
+	Check,
+	ChevronDownIcon,
+	ChevronsUpDown,
+	Loader2,
+	Trash2,
+} from 'lucide-react';
 import { Switch } from '@/components/switch';
+import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
+import { updateMerchantAvailability } from '@/app/actions';
 
 interface TimeRange {
 	start_time: string;
@@ -35,10 +55,20 @@ type ScheduleData = Record<string, DaySchedule>;
 
 type ErrorState = Record<string, string>;
 
-export function OperatingHours({ schedule }: { schedule: ScheduleData }) {
+export function OperatingHours({
+	schedule,
+	cancel_component,
+	blocked_dates,
+}: {
+	schedule: ScheduleData;
+	blocked_dates: string[];
+	cancel_component: ReactElement;
+}) {
 	const [scheduleData, setScheduleData] = useState<ScheduleData>(schedule);
 	const [timezone, setTimezone] = useState<string>('+00:00');
 	const [errors, setErrors] = useState<ErrorState>({});
+
+	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
 	const updateAvailability = (day: string, isAvailable: boolean) => {
 		setScheduleData((prevData) => ({
@@ -202,18 +232,41 @@ export function OperatingHours({ schedule }: { schedule: ScheduleData }) {
 		}
 	};
 
-	const handleSubmit = (e: React.FormEvent) => {
+	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (Object.values(errors).some((error) => error !== '')) {
 			console.error('Form has errors. Please correct them before submitting.');
 			return;
 		}
-		console.log(scheduleData);
+		const payload = {
+			daily_schedule: scheduleData,
+			blocked_dates: blocked_dates,
+		};
+		// console.log(payload);
+		setIsSubmitting(true);
+		const toastId = toast('Suav');
+		toast.loading('Updating Availability...', { id: toastId });
+
+		const result = await updateMerchantAvailability(payload);
+		if (result.error) {
+			toast.error(`Error: ${result.status}`, {
+				id: toastId,
+				description: JSON.stringify(result.message),
+			});
+			setIsSubmitting(false);
+		} else {
+			toast.success('Profile Updated Successfully', {
+				id: toastId,
+			});
+			setIsSubmitting(false);
+		}
 	};
 	// console.log(scheduleData, 'SCHEDULE_DATA');
 	// Object.entries(scheduleData).map(([day, day_schedule]) =>
 	// 	console.log(day_schedule.operating_hours, 'DAY_SCHEDULE')
 	// );
+	const [open, setOpen] = React.useState(false);
+	const [value, setValue] = React.useState('');
 
 	return (
 		<Card className='w-full max-w-2xl mx-auto border-none shadow-none'>
@@ -221,17 +274,54 @@ export function OperatingHours({ schedule }: { schedule: ScheduleData }) {
 				<form onSubmit={handleSubmit} className='space-y-4'>
 					<div className='mb-4'>
 						<Label htmlFor='timezone'>Timezone</Label>
-						<Select onValueChange={updateTimezone} defaultValue={timezone}>
-							<SelectTrigger className='w-full'>
-								<SelectValue placeholder='Select timezone' />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value='+00:00'>UTC</SelectItem>
-								<SelectItem value='-05:00'>EST</SelectItem>
-								<SelectItem value='-08:00'>PST</SelectItem>
-								{/* Add more timezone options as needed */}
-							</SelectContent>
-						</Select>
+						{/* <Popover open={open} onOpenChange={setOpen}>
+							<PopoverTrigger asChild>
+								<Button
+									variant='outline'
+									role='combobox'
+									aria-expanded={open}
+									className='w-[200px] justify-between'
+								>
+									{value
+										? frameworks.find((framework) => framework.value === value)
+												?.label
+										: 'Select framework...'}
+									<ChevronsUpDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
+								</Button>
+							</PopoverTrigger>
+							<PopoverContent className='w-[200px] p-0'>
+								<Command>
+									<CommandInput placeholder='Search framework...' />
+									<CommandList>
+										<CommandEmpty>No framework found.</CommandEmpty>
+										<CommandGroup>
+											{frameworks.map((framework) => (
+												<CommandItem
+													key={framework.value}
+													value={framework.value}
+													onSelect={(currentValue) => {
+														setValue(
+															currentValue === value ? '' : currentValue
+														);
+														setOpen(false);
+													}}
+												>
+													<Check
+														className={cn(
+															'mr-2 h-4 w-4',
+															value === framework.value
+																? 'opacity-100'
+																: 'opacity-0'
+														)}
+													/>
+													{framework.label}
+												</CommandItem>
+											))}
+										</CommandGroup>
+									</CommandList>
+								</Command>
+							</PopoverContent>
+						</Popover> */}
 					</div>
 					<Accordion type='single' collapsible>
 						{Object.entries(scheduleData).map(([day, day_schedule]) => (
@@ -352,10 +442,20 @@ export function OperatingHours({ schedule }: { schedule: ScheduleData }) {
 						))}
 					</Accordion>
 					<div className='flex w-full justify-around'>
-						<Button variant='outline' type='submit'>
+						{/* <Button variant='outline' type='submit'>
 							Close
+						</Button> */}
+						{cancel_component}
+						<Button className='' disabled={isSubmitting} type='submit'>
+							{isSubmitting ? (
+								<>
+									<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+									Please wait
+								</>
+							) : (
+								'Update'
+							)}
 						</Button>
-						<Button type='submit'>Update</Button>
 					</div>
 				</form>
 			</CardContent>
@@ -431,3 +531,26 @@ const data: ScheduleData = {
 		blocked_hours: [],
 	},
 };
+
+const frameworks = [
+	{
+		value: 'next.js',
+		label: 'Next.js',
+	},
+	{
+		value: 'sveltekit',
+		label: 'SvelteKit',
+	},
+	{
+		value: 'nuxt.js',
+		label: 'Nuxt.js',
+	},
+	{
+		value: 'remix',
+		label: 'Remix',
+	},
+	{
+		value: 'astro',
+		label: 'Astro',
+	},
+];
