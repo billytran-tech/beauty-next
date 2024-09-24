@@ -16,13 +16,17 @@ import { Button } from './button';
 import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
 import { toast } from 'sonner';
+import {
+	getSignedProfileImageFileUrl,
+	uploadProfileImage,
+} from '@/app/actions';
 
 const ProfileHeader = ({
 	...profile_info
 }: {
 	name: string;
 	profession: string;
-	profile_image_url: string;
+	profile_picture_url: string;
 }) => {
 	const [selectedFile, setSelectedFile] = useState<File | null>();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -43,22 +47,37 @@ const ProfileHeader = ({
 		toast.loading('Uploading Image...', { id: toastId });
 		setIsLoading(true);
 
-		const formData = new FormData();
-		formData.append('image', selectedFile);
-		// console.log(formData.get('image'), "Form Data")
-
 		try {
-			const response = await fetch('/api/upload/profile-image', {
-				method: 'POST',
-				body: formData,
+			// Get the signed URL
+			const signedUrlResponse = await getSignedProfileImageFileUrl();
+			if (!signedUrlResponse.success) {
+				toast.error('Failed to get signed URL for image upload', {
+					id: toastId,
+				});
+				setIsLoading(false);
+				return;
+			}
+
+			const signedUrl = signedUrlResponse.success.url;
+
+			// Upload the image to the signed URL
+			await fetch(signedUrl, {
+				method: 'PUT',
+				body: selectedFile,
+				headers: {
+					'Content-Type': selectedFile.type,
+				},
 			});
 
-			if (response.ok) {
-				toast.success('Image uploaded successfully', { id: toastId });
-			} else {
-				toast.error('Failed to Upload Image', { id: toastId });
-				console.error('Failed to upload image.', response);
+			// Update the profile image URL
+			const uploadResponse = await uploadProfileImage(signedUrl.split('?')[0]);
+			if (uploadResponse.error) {
+				toast.error('Failed to update profile image URL', { id: toastId });
+				setIsLoading(false);
+				return;
 			}
+
+			toast.success('Image uploaded successfully', { id: toastId });
 		} catch (error) {
 			console.error('Error uploading image:', error);
 			toast.error('Failed to Upload Image', { id: toastId });
@@ -70,14 +89,14 @@ const ProfileHeader = ({
 	const handleRemoveImage = () => {
 		setSelectedFile(null);
 	};
-
+	console.log(profile_info, 'profile_picture_url');
 	return (
 		<div className='flex flex-col items-start justify-center h-32 md:h-48 w-full '>
 			<div className='flex h-full items-center space-x-3 p-2'>
 				<div className='relative'>
 					<Avatar className='w-14 h-14 lg:w-16 lg:h-16 border border-black'>
 						<AvatarImage
-							src={`${profile_info.profile_image_url}`}
+							src={`${profile_info.profile_picture_url}`}
 							alt='user avatar'
 							style={{ objectFit: 'cover' }}
 						/>

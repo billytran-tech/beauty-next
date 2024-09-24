@@ -634,3 +634,138 @@ export async function getAvailableCountries() {
       };
     }
   }
+
+// const s3 = new S3Client({
+//     region: process.env.AWS_BUCKET_REGION!,
+//     credentials: {
+//         accessKeyId: process.env.AWS_ACCESS_KEY!,
+//         secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+//     },
+// });
+
+export async function getSignedServiceFileUrl() {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        return {"Error":"Not Authenticated"}
+    }
+
+    const result = await fetch(`${process.env.API_STAGING_URL}/file-uploads/signed-url/service/`,{
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session?.user.access_token}`
+        },
+    })
+    const signedUrl = await result.json();
+
+    return {success: {url:signedUrl.url}}
+}
+
+export async function getSignedProfileImageFileUrl() {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        return {"Error":"Not Authenticated"}
+    }
+
+    const result = await fetch(`${process.env.API_STAGING_URL}/file-uploads/signed-url/profile-image/`,{
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session?.user.access_token}`
+        },
+    })
+    const signedUrl = await result.json();
+
+    return {success: {url:signedUrl.url}}
+}
+export async function getSignedIntroVideoFileUrl() {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        return {"Error":"Not Authenticated"}
+    }
+
+    const result = await fetch(`${process.env.API_STAGING_URL}/file-uploads/signed-url/intro-video/`,{
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session?.user.access_token}`
+        },
+    })
+    const signedUrl = await result.json();
+
+    return {success: {url:signedUrl.url}}
+}
+
+
+export async function uploadProfileImage(payload: string) {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        return {"Error":"Not Authenticated"}
+    }
+
+    const body = {
+      profile_picture_url: payload
+    }
+
+    const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/profile-picture-url`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session?.user.access_token}`
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!response.ok) {
+        const errorResponse = await response.json();
+        console.log(JSON.stringify(errorResponse), "Error Response")
+        return {
+          error: true,
+          message: errorResponse.error || `Request failed with status ${response.status}`,
+          status: response.status
+        };
+    }
+
+    const data = await response.json();
+    revalidatePath('/profile');
+    return {
+      error: false,
+      message: data,
+      status: response.status
+    }
+}
+
+export async function uploadIntroVideoUrl(payload: string) {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+        return {"Error":"Not Authenticated"}
+    }
+
+    const body = {
+      intro_video_url: payload
+    }
+
+    const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/intro-video-url`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session?.user.access_token}`
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!response.ok) {
+        const errorResponse = await response.json();
+        console.log(JSON.stringify(errorResponse), "Error Response")
+        return {
+          error: true,
+          message: errorResponse.error || `Request failed with status ${response.status}`,
+          status: response.status
+        };    
+    }
+
+    const data = await response.json();
+    revalidatePath('/profile/media');
+    return {
+      error: false,
+      message: data,
+      status: response.status
+    }
+}
