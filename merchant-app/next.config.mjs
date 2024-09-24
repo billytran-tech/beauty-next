@@ -7,9 +7,13 @@ const nextConfig = {
         remotePatterns: [
             {
               protocol: 'https',
-              hostname: 'suavmedia.blob.core.windows.net',
+              hostname: process.env.AWS_BUCKET_NAME + '.s3.amazonaws.com',
               port: '',
             },
+            {
+                protocol: 'https',
+                hostname: 'suavmedia.blob.core.windows.net'
+            }
         ]
     },
 };

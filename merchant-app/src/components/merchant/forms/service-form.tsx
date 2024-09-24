@@ -10,7 +10,11 @@ import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/button';
 import { useFormik } from 'formik';
 import { toast } from 'sonner';
-import { createService, updateService } from '@/app/actions';
+import {
+	createService,
+	updateService,
+	getSignedServiceFileUrl,
+} from '@/app/actions';
 import { ServiceValidate } from '@/lib/validate';
 
 interface Currency {
@@ -35,6 +39,7 @@ interface ServiceType {
 	duration_minutes: number;
 	description: string;
 	price: Price;
+	images: string[];
 }
 
 interface ServiceFormProps {
@@ -48,7 +53,10 @@ const ServiceForm: FC<ServiceFormProps> = ({
 	service,
 }) => {
 	const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-	const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+	const [imagePreviews, setImagePreviews] = useState<string[]>(
+		service?.images || []
+	);
+	const [removedImages, setRemovedImages] = useState<string[]>([]);
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
 
 	const handleImageUpload = (imageFiles: File[]) => {
@@ -74,12 +82,20 @@ const ServiceForm: FC<ServiceFormProps> = ({
 		]);
 	};
 
-	const handleRemoveImage = (index: Key | null | undefined) => {
-		if (imagePreviews.length > 0) {
-			const newImages = imagePreviews.filter((_, i) => i !== index);
-			setImagePreviews(newImages);
-			formik.setFieldValue('images', newImages);
+	const handleRemoveImage = (index: number) => {
+		const removedImage = imagePreviews[index];
+		setImagePreviews((prevImages) => prevImages.filter((_, i) => i !== index));
+
+		if (service?.images?.includes(removedImage)) {
+			setRemovedImages((prev) => [...prev, removedImage]);
+		} else {
+			setSelectedFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
 		}
+
+		formik.setFieldValue(
+			'images',
+			imagePreviews.filter((_, i) => i !== index)
+		);
 	};
 
 	const { getRootProps, getInputProps } = useDropzone({
@@ -92,7 +108,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 			price_amount: service ? Number(service.price.amount) : 0,
 			duration: service ? service.duration_minutes / 60 : 0,
 			description: service ? service.description : '',
-			images: [],
+			images: service ? service.images : [],
 		},
 		validate: ServiceValidate,
 		onSubmit: async (values) => {
@@ -101,10 +117,32 @@ const ServiceForm: FC<ServiceFormProps> = ({
 
 			let imageUrlsForUpload: string[] = [];
 
-			// const formData = new FormData();
-			// selectedFiles.forEach((imageFile) => {
-			// 	formData.append('images', imageFile);
-			// });
+			// Upload new images
+			for (const file of selectedFiles) {
+				const signedUrlResponse = await getSignedServiceFileUrl();
+				if (signedUrlResponse.success) {
+					const signedUrl = signedUrlResponse.success.url;
+					await fetch(signedUrl, {
+						method: 'PUT',
+						body: file,
+						headers: {
+							'Content-Type': file.type,
+						},
+					});
+					imageUrlsForUpload.push(signedUrl.split('?')[0]);
+				} else {
+					toast.error('Failed to get signed URL for image upload');
+					setIsSubmitting(false);
+					return;
+				}
+			}
+
+			// Combine existing images (excluding removed ones) with newly uploaded images
+			const updatedImages = [
+				...(service?.images?.filter((img) => !removedImages.includes(img)) ||
+					[]),
+				...imageUrlsForUpload,
+			];
 
 			const data = {
 				service_name: values.service_name,
@@ -115,7 +153,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 				out_call: false,
 				duration_minutes: values.duration * 60,
 				description: values.description,
-				images: imageUrlsForUpload,
+				images: updatedImages,
 			};
 
 			if (service) {
@@ -126,7 +164,6 @@ const ServiceForm: FC<ServiceFormProps> = ({
 						id: toastId,
 						description: JSON.stringify(result.message),
 					});
-
 					setIsSubmitting(false);
 				} else {
 					toast.success('Service Updated Successfully', {
@@ -135,7 +172,6 @@ const ServiceForm: FC<ServiceFormProps> = ({
 				}
 			} else {
 				toast.loading('Uploading Product Information...', { id: toastId });
-
 				const result = await createService(data);
 				if (result.error) {
 					toast.error(`Error: ${result.status}`, {
@@ -149,6 +185,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 					});
 				}
 			}
+			setIsSubmitting(false);
 		},
 	});
 	return (
@@ -222,37 +259,32 @@ const ServiceForm: FC<ServiceFormProps> = ({
 				)}
 			</div>
 
-			{imagePreviews.length > 0 ? (
-				<div className=' flex space-x-3 overflow-scroll'>
-					{imagePreviews.map((image, idx: Key | null | undefined) => {
-						// console.log(image, 'IMADE');
-						return (
-							<div key={idx} className='flex flex-col w-16 h-20 relative'>
-								<div className='flex w-16 relative h-16 border border-gray-500 rounded-lg'>
-									<Image
-										src={image}
-										alt='image-preview'
-										// layout='fill'
-										fill
-										style={{
-											objectFit: 'cover',
-										}}
-										className='overflow-hidden rounded-lg'
-									/>
-								</div>
-								<button
-									type='button'
-									onClick={() => handleRemoveImage(idx)}
-									className='h-4 bg-red-200 font-semibold text-xs text-red-600 z-2 rounded-md'
-								>
-									{' '}
-									Remove
-								</button>
+			{imagePreviews.length > 0 && (
+				<div className='flex space-x-3 overflow-x-auto'>
+					{imagePreviews.map((image, idx) => (
+						<div key={idx} className='flex flex-col w-16 h-20 relative'>
+							<div className='flex w-16 relative h-16 border border-gray-500 rounded-lg'>
+								<Image
+									src={image}
+									alt='image-preview'
+									fill
+									style={{
+										objectFit: 'cover',
+									}}
+									className='overflow-hidden rounded-lg'
+								/>
 							</div>
-						);
-					})}
+							<button
+								type='button'
+								onClick={() => handleRemoveImage(idx)}
+								className='h-4 bg-red-200 font-semibold text-xs text-red-600 z-2 rounded-md'
+							>
+								Remove
+							</button>
+						</div>
+					))}
 				</div>
-			) : null}
+			)}
 			<div
 				className='w-full min-h-12 rounded-lg bg-[#f7f7f7]'
 				{...getRootProps()}

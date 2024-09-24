@@ -244,7 +244,7 @@ export function RegisterValidate(values: {
     price_amount: number,
     duration: number,
     description: string,
-    images: [],
+    images: string[],
   }): Errors {
     const errors: Errors = {};
 

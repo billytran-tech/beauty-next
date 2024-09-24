@@ -91,7 +91,6 @@ export default async function MyServicesPage() {
 	const services = validateServiceTypeList((await getMyServices()).message);
 	const currency = await getUserCurrency();
 	const schedule = (await getMerchantProfile()).message.schedule;
-	console.log(schedule.blocked_dates, 'BLOCKED_DATES');
 
 	// console.log(isServiceType(services).valueOf());
 	// const cancelRef = useRef<HTMLButtonElement | undefined>(undefined);
