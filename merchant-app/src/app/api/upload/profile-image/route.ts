@@ -27,7 +27,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
         // Push the image upload promise to the array
         uploadPromises.push(
-          fetch(`${process.env.API_STAGING_URL}/uploads/merchant/profile_image/`, {
+          fetch(`${process.env.API_URL}/uploads/merchant/profile_image/`, {
             method: 'POST',
             body: formData,
             headers: {

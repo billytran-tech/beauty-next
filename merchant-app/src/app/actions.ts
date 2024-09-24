@@ -26,7 +26,7 @@ export async function registerUser(values: RegisterData) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/users/register`, {
+        const response = await fetch(`${process.env.API_URL}/users/register`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -97,7 +97,7 @@ export async function registerMerchant(values: RegisterMerchantData) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/merchant/create`, {
+        const response = await fetch(`${process.env.API_URL}/merchant/create`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -147,7 +147,7 @@ export async function createService(values: CreateService) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/services/create`, {
+        const response = await fetch(`${process.env.API_URL}/services/create`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -193,7 +193,7 @@ export async function updateService(values: UpdateService, id: string) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/services/update/${id}`, {
+        const response = await fetch(`${process.env.API_URL}/services/update/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -232,7 +232,7 @@ export async function deleteService(service_id: string) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/services/delete/${service_id}`, {
+        const response = await fetch(`${process.env.API_URL}/services/delete/${service_id}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
@@ -277,7 +277,7 @@ export async function updateMerchantBasicInfo(values: MerchantBasicInfo) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/basic-info`, {
+        const response = await fetch(`${process.env.API_URL}/merchant/update/basic-info`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -316,7 +316,7 @@ export async function updateMerchantLocationInfo(values: Location) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/location-info`, {
+        const response = await fetch(`${process.env.API_URL}/merchant/update/location-info`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -355,7 +355,7 @@ export async function sendVerificationCode() {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/users/verify-request/send-otp`, {
+        const response = await fetch(`${process.env.API_URL}/users/verify-request/send-otp`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${session.user.access_token}`
@@ -391,7 +391,7 @@ export async function submitVerificationCode(values: VerificationCode) {
     const session = await checkAuth();
 
     try {
-        const response = await fetch(`${process.env.API_STAGING_URL}/users/submit-otp`, {
+        const response = await fetch(`${process.env.API_URL}/users/submit-otp`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -427,7 +427,7 @@ export async function submitVerificationCode(values: VerificationCode) {
 }
 
 export async function getAvailableCountries() {
-    const response = await fetch(`${process.env.API_STAGING_URL}/country/available`, {
+    const response = await fetch(`${process.env.API_URL}/country/available`, {
       headers: { 'Content-Type': 'application/json' },
     });
     return await response.json();
@@ -438,7 +438,7 @@ export async function getAvailableCountries() {
   
     try {
       const response = await fetch(
-        `${process.env.API_STAGING_URL}/users/`,
+        `${process.env.API_URL}/users/`,
         {
           headers: {
             'Content-Type': 'application/json',
@@ -487,7 +487,7 @@ export async function getAvailableCountries() {
   
     try {
       const response = await fetch(
-        `${process.env.API_STAGING_URL}/services/get_my_services`,
+        `${process.env.API_URL}/services/get_my_services`,
         {
           headers: {
             'Content-Type': 'application/json',
@@ -524,7 +524,7 @@ export async function getAvailableCountries() {
   export async function getMerchantProfile() {
     const session = await getServerSession(authOptions);
     try {
-      const response = await fetch(`${process.env.API_STAGING_URL}/merchant/get-my-profile`, {
+      const response = await fetch(`${process.env.API_URL}/merchant/get-my-profile`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${session?.user.access_token}`
@@ -564,7 +564,7 @@ export async function getAvailableCountries() {
   export async function getPhoneVerificationStatus() {
     const session = await getServerSession(authOptions);
     try {
-      const response = await fetch(`${process.env.API_STAGING_URL}/users/verification-status/phone`, {
+      const response = await fetch(`${process.env.API_URL}/users/verification-status/phone`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${session?.user.access_token}`
@@ -600,7 +600,7 @@ export async function getAvailableCountries() {
   export async function updateMerchantAvailability(payload: any){
     const session = await getServerSession(authOptions);
     try {
-      const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/availability`, {
+      const response = await fetch(`${process.env.API_URL}/merchant/update/availability`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -649,7 +649,7 @@ export async function getSignedServiceFileUrl() {
         return {"Error":"Not Authenticated"}
     }
 
-    const result = await fetch(`${process.env.API_STAGING_URL}/file-uploads/signed-url/service/`,{
+    const result = await fetch(`${process.env.API_URL}/file-uploads/signed-url/service/`,{
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${session?.user.access_token}`
@@ -666,7 +666,7 @@ export async function getSignedProfileImageFileUrl() {
         return {"Error":"Not Authenticated"}
     }
 
-    const result = await fetch(`${process.env.API_STAGING_URL}/file-uploads/signed-url/profile-image/`,{
+    const result = await fetch(`${process.env.API_URL}/file-uploads/signed-url/profile-image/`,{
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${session?.user.access_token}`
@@ -682,7 +682,7 @@ export async function getSignedIntroVideoFileUrl() {
         return {"Error":"Not Authenticated"}
     }
 
-    const result = await fetch(`${process.env.API_STAGING_URL}/file-uploads/signed-url/intro-video/`,{
+    const result = await fetch(`${process.env.API_URL}/file-uploads/signed-url/intro-video/`,{
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${session?.user.access_token}`
@@ -692,7 +692,6 @@ export async function getSignedIntroVideoFileUrl() {
 
     return {success: {url:signedUrl.url}}
 }
-
 
 export async function uploadProfileImage(payload: string) {
     const session = await getServerSession(authOptions);
@@ -704,7 +703,7 @@ export async function uploadProfileImage(payload: string) {
       profile_picture_url: payload
     }
 
-    const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/profile-picture-url`, {
+    const response = await fetch(`${process.env.API_URL}/merchant/update/profile-picture-url`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -742,7 +741,7 @@ export async function uploadIntroVideoUrl(payload: string) {
       intro_video_url: payload
     }
 
-    const response = await fetch(`${process.env.API_STAGING_URL}/merchant/update/intro-video-url`, {
+    const response = await fetch(`${process.env.API_URL}/merchant/update/intro-video-url`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
