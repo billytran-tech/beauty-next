@@ -10,6 +10,7 @@ import { Providers } from '@/app/provider';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { Toaster } from 'sonner';
+import BottomTabNavComponent from '@/components/bottom-tab-nav';
 import OnboardingPage from './onboarding/page';
 import {
 	getMerchantProfile,
@@ -137,7 +138,7 @@ export default async function RootLayout({
 
 							<div className='flex z-2'>
 								<SideNav />
-								<main className='flex-1'>
+								<main className='flex-1 pb-12 md:pb-0'>
 									<MarginWidthWrapper>
 										<Header />
 										<HeaderMobile />
@@ -145,6 +146,7 @@ export default async function RootLayout({
 										<Toaster richColors expand />
 									</MarginWidthWrapper>
 								</main>
+								<BottomTabNavComponent />
 							</div>
 						</Providers>
 					</body>
