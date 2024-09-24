@@ -43,6 +43,7 @@ type ServiceType = {
 	duration_minutes: number;
 	description: string;
 	price: Price;
+	images: string[]; // Add this line to include the images property
 };
 
 function isCurrency(data: any): data is Currency {
@@ -91,7 +92,6 @@ export default async function MyServicesPage() {
 	const services = validateServiceTypeList((await getMyServices()).message);
 	const currency = await getUserCurrency();
 	const schedule = (await getMerchantProfile()).message.schedule;
-	console.log(schedule.blocked_dates, 'BLOCKED_DATES');
 
 	// console.log(isServiceType(services).valueOf());
 	// const cancelRef = useRef<HTMLButtonElement | undefined>(undefined);

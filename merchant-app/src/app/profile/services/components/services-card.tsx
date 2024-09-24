@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import ServiceForm from '@/components/merchant/forms/service-form';
 // import ImageSlider from '@/components/image-slider';
 import { Icon } from '@iconify/react';
+import ImageSlider from '@/components/image-slider';
 
 interface Currency {
 	code: string;
@@ -34,6 +35,7 @@ interface ServiceType {
 	duration_minutes: number;
 	description: string;
 	price: Price;
+	images: string[];
 }
 
 interface ServicesListProps {
@@ -72,7 +74,7 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 
 				<div className='h-52 w-full border rounded-lg relative overflow-hidden bg-[#292c37]'>
 					{/* bg-[#292c37] */}
-					{/* <ImageSlider /> */}
+					<ImageSlider images={service.images || []} />
 				</div>
 				<div className='w-full flex space-x-4'>
 					<AlertDialog>

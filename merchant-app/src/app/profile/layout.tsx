@@ -18,13 +18,14 @@ export default async function RootLayout({
 	children: React.ReactNode;
 }>) {
 	const merchant_profile_res = await getMerchantProfile();
+	// console.log(merchant_profile_res.message, 'merchant_profile_res');
 
 	return (
 		<div className='flex flex-col'>
 			<ProfileHeader
 				name={merchant_profile_res.message.name}
 				profession={merchant_profile_res.message.profession}
-				profile_image_url={merchant_profile_res.message.profile_image_url}
+				profile_picture_url={merchant_profile_res.message.profile_picture_url}
 			/>
 			<section className='flex-1'>{children}</section>
 		</div>
