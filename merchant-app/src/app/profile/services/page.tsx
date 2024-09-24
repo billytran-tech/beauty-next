@@ -43,6 +43,7 @@ type ServiceType = {
 	duration_minutes: number;
 	description: string;
 	price: Price;
+	images: string[]; // Add this line to include the images property
 };
 
 function isCurrency(data: any): data is Currency {
