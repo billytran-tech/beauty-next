@@ -10,6 +10,8 @@ import { SideNavItem } from '@/types';
 import { Icon } from '@iconify/react';
 import { motion, useCycle } from 'framer-motion';
 import { Avatar, AvatarImage, AvatarFallback } from './avatar';
+import { Button } from './button';
+import { signOut } from 'next-auth/react';
 
 type MenuItemWithSubMenuProps = {
 	item: SideNavItem;
@@ -59,7 +61,7 @@ const HeaderMobile = () => {
 				variants={variants}
 				className='absolute grid w-full gap-3 px-10 py-16 max-h-screen overflow-y-auto'
 			>
-				<MenuItem className='mb-6'>
+				{/* <MenuItem className='mb-6'>
 					<div className={`flex flex-row h-full space-x-4 py-2 rounded-lg}`}>
 						<Avatar>
 							<AvatarImage src='/avatars/02.png' alt='user avatar' />
@@ -72,61 +74,13 @@ const HeaderMobile = () => {
 							<span className='text-xs text-gray-300'>Profession</span>
 						</div>
 					</div>
-				</MenuItem>
-
-				{SIDENAV_ITEMS.map((item, idx) => {
-					// DO NOT DELETE THIS COMMENTED CODE: NEEDED FOR FUTURE ITERATIONS
-					//
-					// const isLastItem = idx === SIDENAV_ITEMS.length - 1; // Check if it's the last item
-
-					return (
-						<div key={idx}>
-							{item.submenu ? (
-								<MenuItemWithSubMenu item={item} toggleOpen={toggleOpen} />
-							) : (
-								<MenuItem className='hover:bg-zinc-100 rounded-lg'>
-									<Link
-										href={item.path}
-										className={`flex flex-row h-full space-x-4 py-2 rounded-lg }`}
-									>
-										<span
-											className={`mt-1
-												${item.path === pathname ? 'text-[#00bfcc] pl-2 ' : 'text-gray-300 pl-4'}`}
-										>
-											{item.icon}
-										</span>
-										<div className=''>
-											<span
-												className={`flex text-md${
-													item.path === pathname
-														? 'font-semibold text-lg text-[#00bfcc]'
-														: 'text-gray-300'
-												}`}
-											>
-												{item.title}
-											</span>
-											<span className='text-xs text-gray-300'>
-												Description goes here.
-											</span>
-										</div>
-									</Link>
-								</MenuItem>
-							)}
-
-							{/* DO NOT DELETE THIS COMMENTED CODE: NEEDED FOR FUTURE ITERATIONS */}
-
-							{/* {!isLastItem && (
-								<MenuItem className='my-2 h-px w-full bg-gray-300' />
-							)} */}
-						</div>
-					);
-				})}
+				</MenuItem> */}
 
 				<MenuItem className='border-b border-gray-300 h-px' />
 				<MenuItem className='p-2'>
-					<Link href='#' className='text-red-600'>
+					<button onClick={() => signOut()} className='text-red-600 text-left'>
 						Log Out
-					</Link>
+					</button>
 				</MenuItem>
 			</motion.ul>
 			<MenuToggle toggle={toggleOpen} />

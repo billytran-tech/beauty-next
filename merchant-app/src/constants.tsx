@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react';
 
 import { SideNavItem, TabNavItems } from './types';
+import { Calendar, HomeIcon, UserIcon } from 'lucide-react';
 
 export const SIDENAV_ITEMS: SideNavItem[] = [
 	{
@@ -79,4 +80,28 @@ export const OVERVIEW_NAV = [
 	// 	title: 'Contact Information',
 	// 	href: '#contact',
 	// },
+];
+
+export const BOTTOM_NAV_ITEMS: SideNavItem[] = [
+	{
+		title: 'Home',
+		path: '/',
+		icon: <HomeIcon className='h-5 w-5' />,
+	},
+	{
+		title: 'Bookings',
+		path: '/bookings',
+		icon: <Calendar className='h-5 w-5' />,
+	},
+	{
+		title: 'Profile',
+		path: '/profile',
+		icon: <UserIcon className='h-5 w-5' />,
+	},
+	// {
+	// 	title: 'Help',
+	// 	path: '/help',
+	// 	icon: <Icon icon='lucide:help-circle' width='24' height='24' />,
+	// },
+	//
 ];
