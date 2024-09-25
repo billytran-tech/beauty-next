@@ -14,6 +14,8 @@ import { toast } from 'sonner';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
+import { getMerchantProfile } from '@/app/actions';
+import { useState, useEffect } from 'react';
 
 const handleLogout = async () => {
 	// toast.promise()
@@ -28,8 +30,8 @@ const handleLogout = async () => {
 	// toast.custom((t) => (
 	// 	<div className='border bg-white shadow-md rounded-md h-20 flex space-x-6 items-center p-2'>
 	// 		<Avatar className='h-12 w-12'>
-	// 			<AvatarImage src='/avatars/02.png' alt='user avatar' />
-	// 			<AvatarFallback>TP</AvatarFallback>
+	// 				<AvatarImage src='/avatars/02.png' alt='user avatar' />
+	// 				<AvatarFallback>TP</AvatarFallback>
 	// 		</Avatar>
 	// 		<div>
 	// 			<p className='font-semibold text-gray-700'>New Booking </p>
@@ -49,11 +51,30 @@ const handleLogout = async () => {
 	// toast.warning('Or maybe it might not be.');
 };
 
-// function MyToast() {
-//   return <button onClick={() => toast('This is a sonner toast')}>Render my toast</button>;
-// }
-
 export function UserNav() {
+	const [profilePictureUrl, setProfilePictureUrl] = useState<string | null>(
+		null
+	);
+	const [profileName, setProfileName] = useState<string>('');
+
+	useEffect(() => {
+		const fetchProfileInfo = async () => {
+			try {
+				const result = await getMerchantProfile();
+				if (result.message && result.message.profile_picture_url) {
+					setProfilePictureUrl(result.message.profile_picture_url);
+				}
+				if (result.message && result.message.name) {
+					setProfileName(result.message.name);
+				}
+			} catch (error) {
+				console.error('Error fetching profile picture:', error);
+			}
+		};
+
+		fetchProfileInfo();
+	}, []);
+
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
@@ -62,22 +83,28 @@ export function UserNav() {
 					className='relative h-8 w-8 rounded-full border'
 				>
 					<Avatar className='h-8 w-8'>
-						<AvatarImage src='/avatars/02.png' alt='user avatar' />
-						<AvatarFallback>TP</AvatarFallback>
+						<AvatarImage
+							src={profilePictureUrl || undefined}
+							alt='user avatar'
+						/>
+						<AvatarFallback>{profileName.charAt(0)}</AvatarFallback>
 					</Avatar>
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className='w-64 bg-white' align='end' forceMount>
 				<DropdownMenuLabel className='font-normal flex flex-row space-x-3 border-b'>
 					<Avatar className='h-8 w-8'>
-						<AvatarImage src='/avatars/02.png' alt='user avatar' />
+						<AvatarImage
+							src={profilePictureUrl || undefined}
+							alt='user avatar'
+						/>
 						<AvatarFallback>TP</AvatarFallback>
 					</Avatar>
-					<div className='flex flex-col space-y-1'>
-						<p className='text-sm font-medium leading-none'>Suav User</p>
-						<p className='text-xs leading-none text-muted-foreground'>
+					<div className='flex space-y-1 items-center'>
+						<p className='text-sm font-medium leading-none'>{profileName}</p>
+						{/* <p className='text-xs leading-none text-muted-foreground'>
 							hello@suavbeauty.com
-						</p>
+						</p> */}
 					</div>
 				</DropdownMenuLabel>
 				<DropdownMenuSeparator />

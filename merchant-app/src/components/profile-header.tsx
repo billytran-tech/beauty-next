@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import TabNav from './tab-nav';
 import { Avatar, AvatarFallback, AvatarImage } from './avatar';
 import {
@@ -17,6 +17,7 @@ import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
 import { toast } from 'sonner';
 import {
+	getMerchantProfile,
 	getSignedProfileImageFileUrl,
 	uploadProfileImage,
 } from '@/app/actions';
@@ -118,7 +119,9 @@ const ProfileHeader = ({
 									<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-3 sm:col-span-1 relative'>
 										<Image
 											src={
-												selectedFile ? URL.createObjectURL(selectedFile) : ''
+												selectedFile
+													? URL.createObjectURL(selectedFile)
+													: `${profile_info.profile_picture_url}`
 											}
 											alt='Profile Image'
 											fill
