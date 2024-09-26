@@ -190,7 +190,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 	});
 	return (
 		<form
-			className='h-fit space-y-4 flex flex-col items-stretch min-w-[250px] w-full border-2 border-dashed border-black mt-2 p-5 rounded-lg '
+			className='h-fit space-y-4 flex flex-col items-stretch min-w-[250px] w-full  mt-2 p-5 rounded-lg '
 			onSubmit={formik.handleSubmit}
 		>
 			<div className={styles.InputBox}>
