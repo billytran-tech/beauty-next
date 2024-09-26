@@ -1,5 +1,5 @@
 'use client';
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -11,13 +11,22 @@ import {
 	AlertDialogTitle,
 	AlertDialogTrigger,
 } from '@/components/alert-dialog';
-import { buttonVariants } from '@/components/button';
+import {
+	Drawer,
+	DrawerContent,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+} from '@/components/drawer';
+import { Button, buttonVariants } from '@/components/button';
 import { deleteService } from '@/app/actions';
 import { toast } from 'sonner';
 import ServiceForm from '@/components/merchant/forms/service-form';
 // import ImageSlider from '@/components/image-slider';
 import { Icon } from '@iconify/react';
 import ImageSlider from '@/components/image-slider';
+import { useMediaQuery } from '@/hooks/use-media-query';
 
 interface Currency {
 	code: string;
@@ -42,6 +51,9 @@ interface ServicesListProps {
 	services: ServiceType;
 }
 const ServiceCard = ({ service }: { service: ServiceType }) => {
+	const [open, setOpen] = useState<boolean>(false);
+
+	const isDesktop = useMediaQuery('(min-width: 768px)');
 	// console.log(service, 'SERVICE');
 	const handleDeleteService = async () => {
 		const toastId = toast('Suav');
@@ -89,49 +101,76 @@ const ServiceCard = ({ service }: { service: ServiceType }) => {
 						</AlertDialogTrigger>
 						<AlertDialogContent className='bg-white'>
 							<AlertDialogHeader>
-								<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+								<AlertDialogTitle>Delete Service ?</AlertDialogTitle>
 								<AlertDialogDescription>
-									This action cannot be undone. This will permanently this
-									product from your account.
+									This action cannot be undone.
 								</AlertDialogDescription>
 							</AlertDialogHeader>
-							<AlertDialogFooter>
-								<AlertDialogCancel className='h-10'>Cancel</AlertDialogCancel>
-								<AlertDialogAction
-									onClick={handleDeleteService}
-									className='bg-red-600 h-10'
-								>
-									Delete Product
-								</AlertDialogAction>
+							<AlertDialogFooter className=''>
+									<AlertDialogCancel className='h-10'>Cancel</AlertDialogCancel>
+									<AlertDialogAction
+										onClick={handleDeleteService}
+										className='bg-red-600 h-10'
+									>
+										Delete
+									</AlertDialogAction>
+
 							</AlertDialogFooter>
 						</AlertDialogContent>
 					</AlertDialog>
 
-					<AlertDialog>
-						<AlertDialogTrigger className={`w-full h-8 ${buttonVariants()}`}>
-							Edit
-						</AlertDialogTrigger>
-						<AlertDialogContent className='bg-white'>
-							<AlertDialogHeader>
-								<AlertDialogTitle className='px-5'>
-									Add Product
-								</AlertDialogTitle>
-							</AlertDialogHeader>
-							<ServiceForm
-								currency={service.price.currency}
-								service={service}
-								cancelComponent={
-									<AlertDialogCancel className='text-[#00bfcc] w-full border-[#00bfcc] '>
-										Cancel
-									</AlertDialogCancel>
-								}
-							/>
+					{isDesktop ? (
+						<AlertDialog open={open} onOpenChange={setOpen}>
+							<AlertDialogTrigger className={`w-full h-8 ${buttonVariants()}`}>
+								Edit
+							</AlertDialogTrigger>
+							<AlertDialogContent className='bg-white'>
+								<AlertDialogHeader>
+									<AlertDialogTitle className='px-5'>
+										Edit Service
+									</AlertDialogTitle>
+								</AlertDialogHeader>
+								<ServiceForm
+									currency={service.price.currency}
+									service={service}
+									cancelComponent={
+										<AlertDialogCancel className='text-[#00bfcc] w-full border-[#00bfcc] '>
+											Cancel
+										</AlertDialogCancel>
+									}
+								/>
 
-							{/* <AlertDialogFooter>
-								<AlertDialogAction>Continue</AlertDialogAction>
-							</AlertDialogFooter> */}
-						</AlertDialogContent>
-					</AlertDialog>
+								{/* <AlertDialogFooter>
+									<AlertDialogAction>Continue</AlertDialogAction>
+								</AlertDialogFooter> */}
+							</AlertDialogContent>
+						</AlertDialog>
+					) : (
+						<Drawer open={open} onOpenChange={setOpen}>
+							<DrawerTrigger className={`w-full h-8 ${buttonVariants()}`}>
+								Edit
+							</DrawerTrigger>
+							<DrawerContent className='bg-white'>
+								<DrawerHeader>
+									<DrawerTitle className='px-5'>Edit Service</DrawerTitle>
+								</DrawerHeader>
+								<ServiceForm
+									currency={service.price.currency}
+									service={service}
+									cancelComponent={
+										<Button
+											variant='outline'
+											type='button'
+											className='text-[#00bfcc] w-full border-[#00bfcc] '
+											onClick={() => setOpen(false)}
+										>
+											Cancel
+										</Button>
+									}
+								/>
+							</DrawerContent>
+						</Drawer>
+					)}
 				</div>
 			</div>
 		</div>

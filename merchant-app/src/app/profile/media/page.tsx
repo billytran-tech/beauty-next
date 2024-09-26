@@ -10,6 +10,14 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/dialog';
+import {
+	Drawer,
+	DrawerContent,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+} from '@/components/drawer';
 import { useDropzone } from 'react-dropzone';
 import { Loader2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
@@ -18,12 +26,15 @@ import {
 	uploadIntroVideoUrl,
 	getMerchantProfile,
 } from '@/app/actions';
+import { useMediaQuery } from '@/hooks/use-media-query';
 
 export default function ProfileMediaPage() {
 	const [selectedFile, setSelectedFile] = useState<File | null>();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [introVideoUrl, setIntroVideoUrl] = useState<string | null>(null);
 
+	const [open, setOpen] = useState<boolean>(false);
+	const isDesktop = useMediaQuery('(min-width: 768px)');
 	useEffect(() => {
 		const fetchProfile = async () => {
 			const profileData = await getMerchantProfile();
@@ -119,68 +130,153 @@ export default function ProfileMediaPage() {
 								Upload a short video telling your future customers a little bit
 								about yourself, what you specialise in and why you choose Suav!
 							</p>
-							<Dialog>
-								<DialogTrigger
-									asChild
-									className='flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'
-								>
-									<Button className='w-44'>Let&apos;s get Started</Button>
-								</DialogTrigger>
-								<DialogContent className='sm:max-w-[450px] w-full max-w-[300px] bg-white'>
-									<DialogHeader>
-										<DialogTitle>Edit Profile Video</DialogTitle>
-									</DialogHeader>
-									<div className='grid gap-4 py-4 grid-cols-3'>
-										<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-3 sm:col-span-1 relative'>
-											<Image
-												src={
-													selectedFile ? URL.createObjectURL(selectedFile) : ''
-												}
-												alt='Profile Video'
-												fill
-												style={{
-													objectFit: 'cover',
-												}}
-												className='rounded-lg'
-											/>
+							{isDesktop ? (
+								<Dialog open={open} onOpenChange={setOpen}>
+									<DialogTrigger
+										asChild
+										className='flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'
+									>
+										<Button className='w-44'>Let&apos;s get Started</Button>
+									</DialogTrigger>
+									<DialogContent className='sm:max-w-[450px] w-full max-w-[300px] bg-white'>
+										<DialogHeader>
+											<DialogTitle>Edit Profile Video</DialogTitle>
+										</DialogHeader>
+										<div className='grid gap-4 py-4 grid-cols-3'>
+											<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-3 sm:col-span-1 relative'>
+												<Image
+													src={
+														selectedFile
+															? URL.createObjectURL(selectedFile)
+															: ''
+													}
+													alt='Profile Video'
+													fill
+													style={{
+														objectFit: 'cover',
+													}}
+													className='rounded-lg'
+												/>
+												<div
+													// onClick={handleRemoveVideo}
+													className='cursor-pointer flex items-center justify-center w-full h-6 bg-red-200 z-5 absolute bottom-0 rounded-b-lg text-red-600 font-semibold'
+												>
+													Remove
+												</div>
+											</div>
 											<div
-												// onClick={handleRemoveVideo}
-												className='cursor-pointer flex items-center justify-center w-full h-6 bg-red-200 z-5 absolute bottom-0 rounded-b-lg text-red-600 font-semibold'
+												{...getRootProps()}
+												className='w-full bg-[#f7f7f7] h-32 col-span-3 sm:col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'
 											>
-												Remove
+												<Upload />
+												<p className='text-sm'>
+													{' '}
+													Click to browse and upload your video
+												</p>
+												<input {...getInputProps()} />
 											</div>
 										</div>
-										<div
-											{...getRootProps()}
-											className='w-full bg-[#f7f7f7] h-32 col-span-3 sm:col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'
-										>
-											<Upload />
-											<p className='text-sm'>
-												{' '}
-												Click to browse and upload your video
-											</p>
-											<input {...getInputProps()} />
+										<DialogFooter>
+											<Button
+												className=''
+												variant='outline'
+												type='button'
+												onClick={() => setOpen(false)}
+											>
+												Cancel
+											</Button>
+											<Button
+												className=''
+												disabled={isLoading}
+												type='submit'
+												onClick={uploadVideo}
+											>
+												{isLoading ? (
+													<>
+														<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+														Please wait
+													</>
+												) : (
+													'Save'
+												)}
+											</Button>
+										</DialogFooter>
+									</DialogContent>
+								</Dialog>
+							) : (
+								<Drawer open={open} onOpenChange={setOpen}>
+									<DrawerTrigger
+										asChild
+										className='flex items-center justify-center p-px border shadow-md rounded-md cursor-pointer'
+									>
+										<Button className='w-44'>Let&apos;s get Started</Button>
+									</DrawerTrigger>
+									<DrawerContent className='bg-white px-5 pb-5'>
+										<p className='pb-5 text-lg font-semibold leading-none tracking-tight'>
+											Edit Profile Video
+										</p>
+										<div className='grid gap-4 py-4 grid-cols-3'>
+											<div className='bg-blue-500 bg-opacity-20 rounded-lg h-32 w-32 col-span-3 sm:col-span-1 relative'>
+												<Image
+													src={
+														selectedFile
+															? URL.createObjectURL(selectedFile)
+															: ''
+													}
+													alt='Profile Video'
+													fill
+													style={{
+														objectFit: 'cover',
+													}}
+													className='rounded-lg'
+												/>
+												<div
+													// onClick={handleRemoveVideo}
+													className='cursor-pointer flex items-center justify-center w-full h-6 bg-red-200 z-5 absolute bottom-0 rounded-b-lg text-red-600 font-semibold'
+												>
+													Remove
+												</div>
+											</div>
+											<div
+												{...getRootProps()}
+												className='w-full bg-[#f7f7f7] h-32 col-span-3 sm:col-span-2 border-2 border-dashed rounded-lg relative hover:border-[#00bfcc] cursor-pointer flex flex-col items-center justify-center gap-[20px]'
+											>
+												<Upload />
+												<p className='text-sm'>
+													{' '}
+													Click to browse and upload your video
+												</p>
+												<input {...getInputProps()} />
+											</div>
 										</div>
-									</div>
-									<DialogFooter>
-										<Button
-											className=''
-											disabled={isLoading}
-											type='submit'
-											onClick={uploadVideo}
-										>
-											{isLoading ? (
-												<>
-													<Loader2 className='mr-2 h-4 w-4 animate-spin' />
-													Please wait
-												</>
-											) : (
-												'Save Changes'
-											)}
-										</Button>
-									</DialogFooter>
-								</DialogContent>
-							</Dialog>
+										<div className='flex items-center justify-center space-x-4'>
+											<Button
+												className=''
+												variant='outline'
+												type='button'
+												onClick={() => setOpen(false)}
+											>
+												Cancel
+											</Button>
+											<Button
+												className=''
+												disabled={isLoading}
+												type='submit'
+												onClick={uploadVideo}
+											>
+												{isLoading ? (
+													<>
+														<Loader2 className='mr-2 h-4 w-4 animate-spin' />
+														Please wait
+													</>
+												) : (
+													'Save'
+												)}
+											</Button>
+										</div>
+									</DrawerContent>
+								</Drawer>
+							)}
 						</div>
 					</div>
 				)}
