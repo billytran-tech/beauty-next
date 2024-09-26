@@ -26,6 +26,8 @@ import {
 import ServiceCard from './components/services-card';
 import { OperatingHours } from './components/operating-hours';
 import { BlockedDatesPicker } from './components/blocked-dates';
+import { ServicePageUserActions } from './components/service-user-actions';
+import { AddFirstProduct } from './components/add-first-product';
 
 type Currency = {
 	code: string;
@@ -97,86 +99,15 @@ export default async function MyServicesPage() {
 	// const cancelRef = useRef<HTMLButtonElement | undefined>(undefined);
 	// const continueRef = useRef<HTMLButtonElement | undefined>(undefined);
 	return (
-		<div className='h-[calc(100vh-200px)] p-2'>
+		<div className='h-[calc(100vh-200px)] p-2 '>
 			<div className='w-full space-x-4 py-4'>
 				{services.length > 0 ? (
-					<>
-						<AlertDialog>
-							<AlertDialogTrigger
-								className={`h-9 w-32 md:w-44 ${buttonVariants()}`}
-							>
-								Add Product
-							</AlertDialogTrigger>
-							<AlertDialogContent className='bg-white'>
-								<AlertDialogHeader>
-									<AlertDialogTitle className='px-5'>
-										Add Product
-									</AlertDialogTitle>
-								</AlertDialogHeader>
-								<ServiceForm
-									currency={currency}
-									cancelComponent={
-										<AlertDialogCancel className='text-[#00bfcc] w-full border-[#00bfcc] '>
-											Cancel
-										</AlertDialogCancel>
-									}
-								/>
-							</AlertDialogContent>
-						</AlertDialog>
-
-						<AlertDialog>
-							<AlertDialogTrigger
-								className={`bg-[#d9e0e5] text-[#3b3c4b] h-9 w-32 md:w-44 border-none ${buttonVariants(
-									{
-										variant: 'outline',
-									}
-								)}`}
-							>
-								Edit My Availability
-							</AlertDialogTrigger>
-							<AlertDialogContent className='bg-white'>
-								<AlertDialogHeader>
-									<AlertDialogTitle className='px-5'>
-										Edit Availability
-									</AlertDialogTitle>
-								</AlertDialogHeader>
-
-								<Tabs defaultValue='availability' className=''>
-									<TabsList className='grid w-full grid-cols-2'>
-										<TabsTrigger value='availability'>
-											Available Hours
-										</TabsTrigger>
-										<TabsTrigger value='blocked-dates'>
-											Blocked Dates
-										</TabsTrigger>
-									</TabsList>
-									<TabsContent value='availability'>
-										<OperatingHours
-											schedule={schedule.daily_schedule}
-											cancel_component={
-												<AlertDialogCancel>Cancel</AlertDialogCancel>
-											}
-											blocked_dates={schedule.blocked_dates}
-										/>
-									</TabsContent>
-									<TabsContent value='blocked-dates'>
-										<BlockedDatesPicker
-											cancel_component={
-												<AlertDialogCancel>Cancel</AlertDialogCancel>
-											}
-											schedule={schedule.daily_schedule}
-											blocked_dates={schedule.blocked_dates}
-										/>
-									</TabsContent>
-								</Tabs>
-							</AlertDialogContent>
-						</AlertDialog>
-					</>
+					<ServicePageUserActions currency={currency} schedule={schedule} />
 				) : null}
 			</div>
 
 			{services.length > 0 ? (
-				<div className='flex gap-6 flex-wrap'>
+				<div className='flex gap-6 flex-wrap pb-14 md:pb-5'>
 					{services.map((item, idx: Key | null | undefined) => {
 						if (isServiceType(item)) {
 							return <ServiceCard key={idx} service={item} />;
@@ -192,29 +123,7 @@ export default async function MyServicesPage() {
 							height={250}
 							alt='Picture of the author'
 						/>
-						<AlertDialog>
-							<AlertDialogTrigger className={`w-full ${buttonVariants()}`}>
-								Add First Product
-							</AlertDialogTrigger>
-							<AlertDialogContent className='bg-white'>
-								<AlertDialogHeader>
-									<AlertDialogTitle className='px-5'>
-										Add Product
-									</AlertDialogTitle>
-								</AlertDialogHeader>
-								<ServiceForm
-									currency={currency}
-									cancelComponent={
-										<AlertDialogCancel className='text-[#00bfcc] w-full border-[#00bfcc] '>
-											Cancel
-										</AlertDialogCancel>
-									}
-								/>
-								<AlertDialogFooter>
-									{/* <AlertDialogAction>Continue</AlertDialogAction> */}
-								</AlertDialogFooter>
-							</AlertDialogContent>
-						</AlertDialog>
+						<AddFirstProduct currency={currency} />
 					</div>
 				</div>
 			)}

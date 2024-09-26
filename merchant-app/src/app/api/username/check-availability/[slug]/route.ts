@@ -6,7 +6,7 @@ export async function GET(
 ) {
   const username = params.slug;
   try {
-    const res = await fetch(`${process.env.API_STAGING_URL}/username/${username}`, {
+    const res = await fetch(`${process.env.API_URL}/username/${username}`, {
       headers: {
         accept: 'application/json',
       },

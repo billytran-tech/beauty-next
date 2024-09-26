@@ -334,10 +334,10 @@ export function OperatingHours({
 											updateAvailability(day, checked)
 										}
 									/>
-									<AccordionTrigger className='flex flex-1 justify-between min-w-80'>
+									<AccordionTrigger className='flex flex-1 justify-between min-w-44 sm:min-w-60 md:min-w-80'>
 										<p>{day.charAt(0).toUpperCase() + day.slice(1)}</p>
 										<div className='flex flex-1'></div>
-										<p className='uppercase text-gray-300 text-sm px-5'>
+										<p className='uppercase text-gray-300 text-sm px-5 hidden sm:block'>
 											{day_schedule.is_available ? 'Available' : 'Unavailable'}
 										</p>
 										<ChevronDownIcon className='h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200' />
