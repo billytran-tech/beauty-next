@@ -768,3 +768,44 @@ export async function uploadIntroVideoUrl(payload: string) {
       status: response.status
     }
 }
+
+export async function updatePhoneNumber(payload:string) {
+
+  const session = await checkAuth();
+  const body = {
+    phone_number: payload
+  }
+  try {
+    const response = await fetch(`${process.env.API_URL}/users/update/phone-number`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session.user.access_token}`
+        },
+        body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+        const errorResponse = await response.json();
+        return {
+            error: true,
+            message: errorResponse.error || `Request failed with status ${response.status}`,
+            status: response.status
+        };
+    }
+    
+    const data = await response.json();
+    return {
+        error: false,
+        message: data,
+        status: response.status
+    };
+  } catch (error) {
+    console.error('An error occurred:', error);
+    return {
+        error: true,
+        message: error instanceof Error ? error.message : 'An unknown error occurred',
+        status: 500
+    };
+  }
+}

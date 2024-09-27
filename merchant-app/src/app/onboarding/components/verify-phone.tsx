@@ -12,8 +12,9 @@ import { toast } from 'sonner';
 import { useFormik } from 'formik';
 import { sendVerificationCode, submitVerificationCode } from '@/app/actions';
 import SuavLogo from '@/components/suav-logo';
+import EditPhoneNumber from './edit-phone-number';
 
-const VerifyPhone: FC = () => {
+const VerifyPhone = ({ country_code }: { country_code: string }) => {
 	const promise = () =>
 		new Promise((resolve) =>
 			setTimeout(() => resolve({ name: 'Sonner' }), 500)
@@ -94,8 +95,9 @@ const VerifyPhone: FC = () => {
 					className='text-[#00bfcc]'
 				/>
 				<p className='text-[#3b3c4b]'>
-					A verification code has been sent to ***XXXX
+					A verification code has been sent to you
 				</p>
+				<EditPhoneNumber country_code={country_code} />
 			</div>
 
 			<div className='flex flex-col p-3 items-center '>
