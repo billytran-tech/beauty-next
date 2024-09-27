@@ -52,7 +52,8 @@ export default async function OnboardingPage() {
 	const user_profile_status = user_profile_res.status;
 
 	const user = user_profile_res.message as UserProfile;
-	// console.log(user);
+	const country_phone =
+		user.country.dialing_code + ' (' + user.country.code + ')';
 
 	// console.log(JSON.stringify(user.country), 'HELLO');
 
@@ -80,7 +81,7 @@ export default async function OnboardingPage() {
 			{!user_profile_exists ? (
 				<SignUpForm countries={countries} />
 			) : user_profile_exists && !phone_is_verified ? (
-				<VerifyPhone />
+				<VerifyPhone country_code={country_phone} />
 			) : !merchant_profile_exists ? (
 				<RegisterMerchantForm country={user.country} />
 			) : (
