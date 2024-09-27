@@ -12,6 +12,7 @@ import { motion, useCycle } from 'framer-motion';
 import { Avatar, AvatarImage, AvatarFallback } from './avatar';
 import { Button } from './button';
 import { signOut } from 'next-auth/react';
+import { toast } from 'sonner';
 
 type MenuItemWithSubMenuProps = {
 	item: SideNavItem;
@@ -43,6 +44,39 @@ const HeaderMobile = () => {
 	const { height } = useDimensions(containerRef);
 	const [isOpen, toggleOpen] = useCycle(false, true);
 
+	const handleLogout = async () => {
+		// toast.promise()
+		toast.loading('Signing you out.');
+		try {
+			await signOut({ callbackUrl: '/api/auth/logout' });
+		} catch (error) {
+			console.error('Logout error:', error);
+		}
+
+		// toast(<div>A custom toast with default styling</div>, { duration: 5000 });
+		// toast.custom((t) => (
+		// 	<div className='border bg-white shadow-md rounded-md h-20 flex space-x-6 items-center p-2'>
+		// 		<Avatar className='h-12 w-12'>
+		// 				<AvatarImage src='/avatars/02.png' alt='user avatar' />
+		// 				<AvatarFallback>TP</AvatarFallback>
+		// 		</Avatar>
+		// 		<div>
+		// 			<p className='font-semibold text-gray-700'>New Booking </p>
+		// 			<p className='text-sm text-gray-500'>Service Details [Date] [Time] </p>
+		// 		</div>
+		// 		<button
+		// 			className='text-xs bg-black rounded-md text-white p-1'
+		// 			onClick={() => toast.dismiss(t)}
+		// 		>
+		// 			Dismiss
+		// 		</button>
+		// 	</div>
+		// ));
+
+		// toast.error("Oops! Logout doesn't seem to work.");
+		// toast.success('Just Kidding. It Works.');
+		// toast.warning('Or maybe it might not be.');
+	};
 	return (
 		<motion.nav
 			initial={false}
@@ -78,7 +112,10 @@ const HeaderMobile = () => {
 
 				<MenuItem className='border-b border-gray-300 h-px' />
 				<MenuItem className='p-2'>
-					<button onClick={() => signOut()} className='text-red-600 text-left'>
+					<button
+						onClick={() => handleLogout()}
+						className='text-red-600 text-left'
+					>
 						Log Out
 					</button>
 				</MenuItem>
