@@ -1,12 +1,70 @@
 import React from 'react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/avatar';
-import GoogleMaps from '@/components/Map';
+import ProfileGoogleMaps from '@/components/MapStatic';
 import ScrollableContainer from '../components/scroll-container';
+import { getMerchantByUsername } from '@/lib/utils';
+interface Currency {
+	code: string;
+	symbol: string;
+	name: string;
+}
+
+interface Coordinates {
+	longitude: number;
+	latitude: number;
+}
+
+interface Country {
+	name: string;
+	code: string;
+	dialing_code: string;
+	currency: Currency;
+}
+
+interface Location {
+	country: Country;
+	city: string;
+	street_address: string;
+	coordinates: Coordinates;
+}
+
+interface Profile {
+	name: string;
+	profession: string;
+	location: Location;
+	profile_picture_url: string;
+	intro_video_url: string | null;
+	bio: string;
+}
+
+interface Price {
+	amount: string;
+	currency: Currency;
+}
+
+interface Service {
+	_id: string;
+	service_name: string;
+	duration_minutes: number;
+	out_call: boolean;
+	images: string[];
+	price: Price;
+}
+
+interface MerchantProfile {
+	username: string;
+	name: string;
+	profile: Profile;
+	services: Service[];
+}
+
 export default async function StylistPage({
 	params: { id },
 }: {
 	params: { id: string };
 }) {
+	const merchant = (await getMerchantByUsername(id)) as MerchantProfile;
+
 	return (
 		<div className='flex flex-col lg:flex-row lg:space-y-0 space-y-4 md:space-x-6'>
 			<div className='lg:w-1/3'>
@@ -15,25 +73,25 @@ export default async function StylistPage({
 						className={`flex flex-row space-x-2 py-2 rounded-lg items-center`}
 					>
 						<Avatar className='h-20 w-20'>
-							<AvatarImage src='/avatars/02.png' alt='user avatar' />
-							<AvatarFallback>TP</AvatarFallback>
+							<AvatarImage
+								src={merchant.profile.profile_picture_url}
+								alt='user avatar'
+							/>
+							<AvatarFallback>{merchant.name.charAt(0)}</AvatarFallback>
 						</Avatar>
 						<div className=''>
 							<p className={'flex font-semibold text-md text-black'}>
-								Suav User
+								{merchant.name}
 							</p>
-							<p className='text-sm'>Profession</p>
+							<p className='text-sm'>{merchant.profile.profession}</p>
 						</div>
 					</div>
-					<p className='text-sm text-gray-500'>
-						Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor optio
-						deleniti nesciunt! Unde tempora praesentium amet dignissimos
-						doloremque animi aliquid earum repudiandae, obcaecati inventore id
-						eaque tenetur vero odio. Unde.
-					</p>
+					<p className='text-sm text-gray-500'>{merchant.profile.bio}</p>
 
 					<p className='text-sm'>
-						<span className='font-semibold'>Location:</span> City, Country
+						<span className='font-semibold'>Location:</span>{' '}
+						{merchant.profile.location.city},{' '}
+						{merchant.profile.location.country.name}
 					</p>
 				</div>
 				<div className='hidden lg:block border rounded-lg h-60 p-4 space-y-6 mt-4'>
@@ -48,7 +106,7 @@ export default async function StylistPage({
 
 			<div className='w-full lg:w-2/3 space-y-12'>
 				<div className='flex flex-col justify-start items-center w-full overflow-hidden'>
-					<ScrollableContainer />
+					<ScrollableContainer products={merchant.services} />
 				</div>
 
 				<div className='border-b border-[#d5d5d5]' />
@@ -58,7 +116,9 @@ export default async function StylistPage({
 						Video
 					</div>
 					<div className='h-96 w-full border rounded-lg bg-blue-100'>
-						<GoogleMaps />
+						<ProfileGoogleMaps
+							location={merchant.profile.location.coordinates}
+						/>
 					</div>
 				</div>
 			</div>

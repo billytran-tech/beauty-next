@@ -1,10 +1,58 @@
 import { Button } from '@/components/button';
 import GoogleMaps from '@/components/Map';
+import { getServices } from '@/lib/utils';
 import { Icon } from '@iconify/react';
+import Link from 'next/link';
 
-export default function Explore() {
+import Image from 'next/image';
+import { Key } from 'react';
+import ImageSlider from '@/components/image-slider';
+import BookButton from '@/components/bookings/book-button';
+
+interface ServiceObject {
+	_id: string;
+	service_name: string;
+	duration_minutes: number;
+	out_call: boolean;
+	description: string;
+	owner: {
+		username: string;
+		name: string;
+		profile_image_url: string | null;
+		profession: string;
+		location: {
+			country: {
+				name: string;
+				code: string;
+				dialing_code: string;
+				currency: {
+					code: string;
+					symbol: string;
+					name: string;
+				};
+			};
+			city: string;
+			street_address: string;
+			coordinates?: {
+				longitude: number;
+				latitude: number;
+			};
+		};
+	};
+	images: string[];
+	price: {
+		amount: string;
+		currency: {
+			code: string;
+			symbol: string;
+			name: string;
+		};
+	};
+}
+
+export default async function Explore() {
+	const services = await getServices();
 	return (
-		// flex flex-col lg:flex-row lg:space-y-0 space-y-4 md:space-x-6
 		<div className='flex w-full md:h-[calc(100vh-100px)]'>
 			<div className='w-full lg:w-1/2 lg:border-r h-full lg:pr-5'>
 				{/* Search & Filter Controls */}
@@ -14,23 +62,15 @@ export default function Explore() {
 
 				{/* Results */}
 				<div className='h-[calc(100%-100px)] border border-dashed border-black overflow-y-scroll'>
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
-					<ResultCard />
+					{services.map((item: ServiceObject, idx: Key | null | undefined) => {
+						return <ResultCard key={idx} service={item} />;
+					})}
 				</div>
 			</div>
 
 			{/* Map */}
 			<div className='w-1/2 hidden lg:block'>
-				<GoogleMaps />
+				<GoogleMaps services={services} />
 			</div>
 		</div>
 	);
@@ -40,19 +80,21 @@ export default function Explore() {
 	/* <span className='font-bold text-4xl'>Home/Explore</span> */
 }
 
-const ResultCard = () => {
+const ResultCard = ({ service }: { service: ServiceObject }) => {
 	return (
 		<div className='flex flex-col sm:flex-row py-5 full border border-black border-dashed sm:space-x-6'>
 			{/* Image */}
-			<div className='h-[200px] sm:w-1/2 w-full max-w-2xl bg-gray-300 rounded-lg'></div>
+			<div className='h-64 sm:w-1/2 w-full max-w-2xl bg-gray-300 rounded-lg overflow-clip'>
+				<ImageSlider images={service.images} />
+			</div>
 
 			{/* Details */}
 			<div className='flex flex-col justify-between'>
 				<div className='space-y-px py-2 sm:space-y-2 md:space-y-3'>
 					{/* Title */}
 					<p className='text-lg md:text-xl'>
-						<span className='font-bold'>Outcall Wedding Package</span> by{' '}
-						<span className='font-bold'>Emmanuel</span>
+						<span className='font-bold'>{service.service_name}</span> by{' '}
+						<span className='font-bold'>{service.owner.name}</span>
 					</p>
 					{/* Duration */}
 					{/* <p>Duration</p> */}
@@ -64,7 +106,7 @@ const ResultCard = () => {
 								width='16'
 								height='16'
 							/>{' '}
-							<span>Duration</span>
+							<span>{service.duration_minutes} mins</span>
 						</p>
 						<p className='flex space-x-2 items-center text-gray-400'>
 							<Icon
@@ -73,9 +115,12 @@ const ResultCard = () => {
 								width='16'
 								height='16'
 							/>{' '}
-							<span>Where</span>
+							<span>
+								{service.owner.location.city},{' '}
+								{service.owner.location.country.name}
+							</span>
 						</p>
-						<p className='flex space-x-2 items-center text-gray-400'>
+						{/* <p className='flex space-x-2 items-center text-gray-400'>
 							<Icon
 								className='text-[#00bfcc]'
 								icon='ph:paint-brush'
@@ -83,29 +128,26 @@ const ResultCard = () => {
 								height='16'
 							/>{' '}
 							<span>Special Requests</span>
-						</p>
+						</p> */}
 					</div>
 					{/* Price */}
-					<p className='font-bold my-4 tex-lg'>$ Price</p>
+					<p className='font-bold my-4 tex-lg'>
+						{service.price.currency.symbol} {service.price.amount}
+					</p>
 				</div>
 				<div className='flex space-x-4'>
-					<Button className='w-1/2 space-x-2'>
-						<Icon
-							className='text-white'
-							icon='lucide:calendar'
-							width='16'
-							height='16'
-						/>
-						<span>Book</span>
-					</Button>
-					<Button className='w-1/2 space-x-2' variant='outline'>
-						<Icon
-							className='text-[#00bfcc]'
-							icon='flowbite:profile-card-outline'
-							width='16'
-							height='16'
-						/>
-						<span>View Profile</span>
+					<BookButton service_id={service._id} />
+
+					<Button className='w-1/2 space-x-2' variant='outline' asChild>
+						<Link href={`/stylist/${service.owner.username}`}>
+							<Icon
+								className='text-[#00bfcc]'
+								icon='flowbite:profile-card-outline'
+								width='16'
+								height='16'
+							/>
+							<span>View Profile</span>
+						</Link>
 					</Button>
 				</div>
 			</div>

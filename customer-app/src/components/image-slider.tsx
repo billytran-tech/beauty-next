@@ -5,14 +5,11 @@ import { Splide, SplideSlide } from '@splidejs/react-splide';
 import '@splidejs/splide/dist/css/themes/splide-default.min.css';
 import Image from 'next/image';
 
-const images = [
-	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB2023091512380020aab913Haircut1.jpg',
-	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB202309151238000a552a5eHaircut2.jpg',
-	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB20230915123801dcba1e80Haircut3.jpg',
-	'https://suavmedia.blob.core.windows.net/suav-media-uploads/650440dda16c0afdb169daff/services/SB2023091512380163c292ceHaircut4.jpg',
-];
+interface ImageSliderProps {
+	images: string[];
+}
 
-const ImageSlider: FC = () => {
+const ImageSlider: FC<ImageSliderProps> = ({ images }) => {
 	return (
 		<Splide
 			options={{
@@ -26,7 +23,7 @@ const ImageSlider: FC = () => {
 			{images.map((image, i) => (
 				<SplideSlide key={i}>
 					<div
-						className='relative w-full min-h-64 md:h-80'
+						className='relative w-full h-64 '
 						onClick={(e: any) => {
 							e.preventDefault();
 							e.stopPropagation();
@@ -37,7 +34,10 @@ const ImageSlider: FC = () => {
 							alt={`image-${i}`}
 							sizes='100%'
 							fill
-							objectFit='cover'
+							priority
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 				</SplideSlide>

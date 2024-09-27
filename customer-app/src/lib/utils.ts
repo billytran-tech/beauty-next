@@ -18,3 +18,23 @@ export function formatDate(input: string | number): string {
 export function absoluteUrl(path: string) {
   return `${process.env.NEXT_PUBLIC_APP_URL}${path}`
 }
+
+
+export async function getServices() {
+  const response = await fetch(`${process.env.API_URL}/services/search-services`);
+  const result = await response.json();
+  return result;
+}
+
+export async function getMerchantByUsername(username:string) {
+  const response = await fetch(`${process.env.API_URL}/merchant/username/${username}`)
+  const result = await response.json();
+  return result;
+}
+
+export async function getServiceById(id:string) {
+  const response = await fetch(`${process.env.API_URL}/services/get/${id}`);
+  const result = await response.json();
+  return result;
+
+}
