@@ -44,7 +44,6 @@ export default function Home() {
 					<MerchantSetupSteps />
 					<MerchantCategories />
 					<FAQSection />
-					<SuavPartnerships />
 				</TabsContent>
 			</Tabs>
 		</main>
