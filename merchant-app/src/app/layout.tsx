@@ -18,6 +18,8 @@ import {
 	getUserProfile,
 } from '@/app/actions';
 import dynamic from 'next/dynamic';
+import OnboardingHeader from '@/components/onboarding-header';
+import OnboardingHeaderMobile from '@/components/onboarding-header-mobile';
 
 const PostHogPageView = dynamic(() => import('./PostHogPageView'), {
 	ssr: false,
@@ -123,6 +125,8 @@ export default async function RootLayout({
 				<html lang='en'>
 					<body className={`bg-white ${inter.className}`}>
 						<Providers>
+							<OnboardingHeader />
+							<OnboardingHeaderMobile />
 							<OnboardingPage />
 							<Toaster richColors />
 						</Providers>
