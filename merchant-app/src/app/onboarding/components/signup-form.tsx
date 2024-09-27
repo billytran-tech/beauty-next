@@ -39,48 +39,6 @@ export interface InputValuesType {
 	bio: string;
 	coordinates: LocationCoordinates | null;
 }
-const country_objects = [
-	{
-		name: 'South Africa',
-		code: 'ZA',
-		dialing_code: '+27',
-		currency: {
-			code: 'ZAR',
-			symbol: 'R',
-			name: 'South African Rand',
-		},
-	},
-	{
-		name: 'Canada',
-		code: 'CA',
-		dialing_code: '+1',
-		currency: {
-			code: 'CAD',
-			symbol: 'CA$',
-			name: 'Canadian Dollar',
-		},
-	},
-	{
-		name: 'Mozambique',
-		code: 'MZ',
-		dialing_code: '+258',
-		currency: {
-			code: 'MZN',
-			symbol: 'MTn',
-			name: 'Mozambican Metical',
-		},
-	},
-	{
-		name: 'India',
-		code: 'IN',
-		dialing_code: '+91',
-		currency: {
-			code: 'INR',
-			symbol: 'Rs',
-			name: 'Indian Rupee',
-		},
-	},
-];
 
 interface Country {
 	value: string;
@@ -88,28 +46,6 @@ interface Country {
 	label: string;
 }
 
-// const countries = [
-// 	{
-// 		value: 'South Africa',
-// 		code: 'ZA',
-// 		label: '+27 (ZA)',
-// 	},
-// 	{
-// 		value: 'Canada',
-// 		code: 'CA',
-// 		label: '+1 (CA)',
-// 	},
-// 	{
-// 		value: 'Mozambique',
-// 		code: 'MZ',
-// 		label: '+258 (MZ)',
-// 	},
-// 	{
-// 		value: 'India',
-// 		code: 'IN',
-// 		label: '+91 (IN)',
-// 	},
-// ];
 interface SignUpFormProps {
 	countries: Country[];
 }
@@ -225,9 +161,8 @@ const SignUpForm: FC<SignUpFormProps> = ({ countries }) => {
 													setValue(currentValue === value ? '' : currentValue);
 													formik.setFieldValue(
 														'country_code',
-														country_objects.find(
-															(item) => item.code === country.code
-														)?.code
+														countries.find((item) => item.code === country.code)
+															?.code
 													);
 													setOpen(false);
 												}}
