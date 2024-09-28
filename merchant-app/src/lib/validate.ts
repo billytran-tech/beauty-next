@@ -19,6 +19,8 @@ interface Errors {
     duration?:string;
     price_amount?:string;
     service_name?:string;
+    duration_mins?:string;
+    duration_hrs?:string;
   }
   
 export function RegisterMerchantValidate(values:{
@@ -242,7 +244,8 @@ export function RegisterValidate(values: {
   export function ServiceValidate(values: {
     service_name: string,
     price_amount: number,
-    duration: number,
+    duration_mins: number,
+    duration_hrs: number,
     description: string,
     images: string[],
   }): Errors {
@@ -260,14 +263,22 @@ export function RegisterValidate(values: {
     errors.price_amount = 'Price can only have two decimal places';
   }
 
- // Validate duration (must be a whole number or .5 intervals)
- if (!values.duration && values.duration !== 0) {
-    errors.duration = 'Required';
-  } else if (values.duration <= 0) {
-    errors.duration = 'Duration must be greater than 0';
-  } else if (values.duration % 0.5 !== 0) {
-    errors.duration = 'Duration must be a whole number or in .5 intervals';
+ // Validate duration 
+ if (!values.duration_hrs && values.duration_hrs !== 0) {
+    errors.duration_hrs = 'Required';
+  } else if (values.duration_hrs < 0) {
+    errors.duration_hrs = 'Negative not allowed';
+  } else if (values.duration_hrs >= 24) {
+    errors.duration_hrs = 'Must be less than 1 day';
   }
+ if (!values.duration_mins && values.duration_mins !== 0) {
+    errors.duration_mins = 'Required';
+  } else if (values.duration_mins < 0) {
+    errors.duration_mins = 'Negative not allowed';
+  } else if (values.duration_mins >= 60) {
+    errors.duration_mins = 'Must be less than 60';
+  }
+  
 
   // Validate description
   if (!values.description) {
