@@ -28,42 +28,46 @@ export default function GoogleMaps({ services }: GoogleMapsProps) {
 		const initializeMap = async () => {
 			const loader = new Loader({
 				apiKey: process.env.GOOGLE_MAPS_KEY as string,
-				version: 'quartely',
+				version: 'quarterly',
 			});
 			const { Map } = await loader.importLibrary('maps');
-
-			const defaultLocation = {
-				lat: 39.60128890889341,
-				lng: -9.069839810859907,
-			};
 
 			const { Marker } = (await loader.importLibrary(
 				'marker'
 			)) as google.maps.MarkerLibrary;
 
-			const options: google.maps.MapOptions = {
-				center: defaultLocation,
+			const map = new Map(mapRef.current as HTMLDivElement, {
 				zoom: 10,
 				mapId: 'NEXT_MAPS_TUTS',
-			};
+			});
 
-			const map = new Map(mapRef.current as HTMLDivElement, options);
+			const bounds = new google.maps.LatLngBounds();
 
 			// Create markers for each service
 			services.forEach((service) => {
 				if (service.owner.location.coordinates) {
+					const position = {
+						lat: service.owner.location.coordinates.latitude,
+						lng: service.owner.location.coordinates.longitude,
+					};
+
 					const marker = new Marker({
 						map: map,
-						position: {
-							lat: service.owner.location.coordinates.latitude,
-							lng: service.owner.location.coordinates.longitude,
-						},
+						position: position,
 						title: `${service.service_name} by ${service.owner.name}`,
 					});
 
-					// You can add an info window or other interactions here if needed
+					bounds.extend(position);
 				}
 			});
+
+			// Fit the map to the bounds
+			map.fitBounds(bounds);
+
+			// Optionally, you can add a slight zoom out to ensure all markers are visible
+			if (map) {
+				map.setZoom((map.getZoom() ?? 0) - 1);
+			}
 		};
 
 		initializeMap();

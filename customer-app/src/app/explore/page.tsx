@@ -84,12 +84,14 @@ const ResultCard = ({ service }: { service: ServiceObject }) => {
 	return (
 		<div className='flex flex-col sm:flex-row py-5 full  sm:space-x-6'>
 			{/* Image */}
-			<div className='h-64 sm:w-1/2 w-full max-w-2xl bg-gray-300 rounded-lg overflow-clip'>
+			{/* <div className='h-52 sm:w-64 md:h-56 md:w-80 md:min-w-80 lg:min-w-none lg:w-1/2w-full max-w-2xl bg-gray-300 rounded-lg overflow-clip'> */}
+
+			<div className='h-52 sm:w-1/2 w-full lg:min-w-52 lg:w-64 xl:w-80 max-w-2xl bg-gray-300 rounded-lg overflow-clip'>
 				<ImageSlider images={service.images} />
 			</div>
 
 			{/* Details */}
-			<div className='flex flex-col justify-between'>
+			<div className='flex flex-col justify-between flex-1'>
 				<div className='space-y-px py-2 sm:space-y-2 md:space-y-3'>
 					{/* Title */}
 					<p className='text-lg md:text-xl'>
