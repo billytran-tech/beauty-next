@@ -64,6 +64,14 @@ export const authOptions: NextAuthOptions = {
             // Persist the OAuth access_token to the token right after signin
             if (account) {
                 token.access_token = account.access_token;
+                token.expiresAt = Math.floor(Date.now() / 1000 + 86400); // 1 day from now
+            }
+
+            if (token.expiresAt && typeof token.expiresAt === 'number') {
+                if (Date.now() >= token.expiresAt * 1000) {
+                    // TODO: Refresh token
+                    return token;
+                }
             }
 
             return token;
@@ -73,7 +81,6 @@ export const authOptions: NextAuthOptions = {
             if (token) {
                 session.user = token;
               }
-            //   console.log(session, 'SESSION')
               return session;
         },
     },
