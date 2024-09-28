@@ -59,6 +59,13 @@ const ServiceForm: FC<ServiceFormProps> = ({
 	const [removedImages, setRemovedImages] = useState<string[]>([]);
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
 
+	const [durationHours, setDurationHours] = useState<number>(
+		service ? Math.floor(service.duration_minutes / 60) : 0
+	);
+	const [durationMinutes, setDurationMinutes] = useState<number>(
+		service ? service.duration_minutes % 60 : 0
+	);
+
 	const handleImageUpload = (imageFiles: File[]) => {
 		const imageFilesFiltered = imageFiles.filter((file) =>
 			file.type.startsWith('image/')
@@ -106,7 +113,8 @@ const ServiceForm: FC<ServiceFormProps> = ({
 		initialValues: {
 			service_name: service ? service.service_name : '',
 			price_amount: service ? Number(service.price.amount) : 0,
-			duration: service ? service.duration_minutes / 60 : 0,
+			duration_hrs: service ? Math.floor(service.duration_minutes / 60) : 0,
+			duration_mins: service ? service.duration_minutes % 60 : 0,
 			description: service ? service.description : '',
 			images: service ? service.images : [],
 		},
@@ -143,6 +151,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 					[]),
 				...imageUrlsForUpload,
 			];
+			const duration_in_mins = values.duration_hrs * 60 + values.duration_mins;
 
 			const data = {
 				service_name: values.service_name,
@@ -151,7 +160,7 @@ const ServiceForm: FC<ServiceFormProps> = ({
 					amount: String(values.price_amount),
 				},
 				out_call: false,
-				duration_minutes: values.duration * 60,
+				duration_minutes: duration_in_mins,
 				description: values.description,
 				images: updatedImages,
 			};
@@ -207,20 +216,46 @@ const ServiceForm: FC<ServiceFormProps> = ({
 					<span className={styles.ErrorSpan}>{formik.errors.service_name}</span>
 				)}
 			</div>
-			<div className='flex space-x-4'>
+			<div className='flex flex-col space-x-0 sm:flex-row sm:space-x-4'>
 				<div className={styles.InputBox}>
 					<label htmlFor='duration' className={styles.OverviewLabel}>
-						Duration (hours)
+						Duration
 					</label>
-					<input
-						className={styles.OverviewInput}
-						id='duration'
-						type='number'
-						placeholder='0'
-						{...formik.getFieldProps('duration')}
-					/>
-					{formik.touched.duration && formik.errors.duration && (
-						<span className={styles.ErrorSpan}>{formik.errors.duration}</span>
+					<div className='flex'>
+						<input
+							className={styles.OverviewInput}
+							id='duration_hrs'
+							type='number'
+							placeholder='0'
+							min={0}
+							max={23}
+							{...formik.getFieldProps('duration_hrs')}
+						/>
+						<div className=' h-full min-w-10 sm:text-base bg-[#d5d5d5] text-[#707070] flex items-center text-center justify-center rounded-lg'>
+							hrs
+						</div>
+						<input
+							className={styles.OverviewInput}
+							id='duration_mins'
+							type='number'
+							placeholder='0'
+							min={0}
+							max={59}
+							{...formik.getFieldProps('duration_mins')}
+						/>
+						<div className=' h-full min-w-10 bg-[#d5d5d5] text-[#707070] flex items-center text-center justify-center rounded-lg'>
+							mins
+						</div>
+					</div>
+					{formik.errors.duration_mins && (
+						<span className={styles.ErrorSpan}>
+							{formik.errors.duration_mins}
+						</span>
+					)}
+					{formik.errors.duration_hrs && (
+						<span className={styles.ErrorSpan}>
+							{formik.errors.duration_hrs}
+						</span>
 					)}
 				</div>
 				<div className={styles.InputBox}>
