@@ -120,14 +120,16 @@ export function ServicePageUserActions({
 				</DrawerTrigger>
 				<DrawerContent className='bg-white'>
 					<p className='pb-5 text-lg font-semibold leading-none tracking-tight'>
-						Edit Availability
+						Add Product
 					</p>
 					<ServiceForm
 						currency={currency}
 						cancelComponent={
 							<Button
 								variant='outline'
-								className='text-[#00bfcc] w-full border-[#00bfcc] '
+								type='button'
+								className='text-[#00bfcc] w-full border-[#00bfcc]'
+								onClick={() => setAddProductOpen(false)}
 							>
 								Cancel
 							</Button>
@@ -159,13 +161,29 @@ export function ServicePageUserActions({
 						<TabsContent value='availability'>
 							<OperatingHours
 								schedule={schedule.daily_schedule}
-								cancel_component={<Button variant='outline'>Cancel</Button>}
+								cancel_component={
+									<Button
+										variant='outline'
+										type='button'
+										onClick={() => setAvailabilityOpen(false)}
+									>
+										Cancel
+									</Button>
+								}
 								blocked_dates={schedule.blocked_dates}
 							/>
 						</TabsContent>
 						<TabsContent value='blocked-dates'>
 							<BlockedDatesPicker
-								cancel_component={<Button variant='outline'>Cancel</Button>}
+								cancel_component={
+									<Button
+										variant='outline'
+										type='button'
+										onClick={() => setAvailabilityOpen(false)}
+									>
+										Cancel
+									</Button>
+								}
 								schedule={schedule.daily_schedule}
 								blocked_dates={schedule.blocked_dates}
 							/>
