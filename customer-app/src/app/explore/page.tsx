@@ -61,7 +61,7 @@ export default async function Explore() {
 				</div>
 
 				{/* Results */}
-				<div className='h-[calc(100%-100px)] border border-dashed border-black overflow-y-scroll'>
+				<div className='h-[calc(100%-100px)]  overflow-y-scroll'>
 					{services.map((item: ServiceObject, idx: Key | null | undefined) => {
 						return <ResultCard key={idx} service={item} />;
 					})}
@@ -82,7 +82,7 @@ export default async function Explore() {
 
 const ResultCard = ({ service }: { service: ServiceObject }) => {
 	return (
-		<div className='flex flex-col sm:flex-row py-5 full border border-black border-dashed sm:space-x-6'>
+		<div className='flex flex-col sm:flex-row py-5 full  sm:space-x-6'>
 			{/* Image */}
 			<div className='h-64 sm:w-1/2 w-full max-w-2xl bg-gray-300 rounded-lg overflow-clip'>
 				<ImageSlider images={service.images} />
