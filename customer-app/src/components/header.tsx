@@ -17,11 +17,15 @@ import { HomePageCallToAction } from './home/call-to-action';
 const Header = () => {
 	const scrolled = useScroll(5);
 	const selectedLayout = useSelectedLayoutSegment();
+	const pathname = usePathname();
+	console.log(pathname, 'CURRENT PATH');
 
 	return (
 		<div
 			className={cn(
-				`sticky inset-x-0 top-0 z-30 w-full transition-all border-b border-gray-200 h-[64px]  xl:px-24 2xl:px-56`,
+				`sticky inset-x-0 top-0 z-30 w-full transition-all border-b border-gray-200 h-[64px]  ${
+					pathname === '/explore' ? '' : 'xl:px-24 2xl:px-56'
+				}`,
 				{
 					'border-b border-gray-200 bg-white/75 backdrop-blur-lg': scrolled,
 					'border-b border-gray-200 bg-white': selectedLayout,

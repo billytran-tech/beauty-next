@@ -66,7 +66,7 @@ export default async function StylistPage({
 	const merchant = (await getMerchantByUsername(id)) as MerchantProfile;
 
 	return (
-		<div className='flex flex-col lg:flex-row lg:space-y-0 space-y-4 md:space-x-6'>
+		<div className='flex flex-col lg:flex-row lg:space-y-0 space-y-4 md:space-x-6 xl:px-24 2xl:px-56'>
 			<div className='lg:w-1/3'>
 				<div className='w-full pb-8 border bg-[#f7f7f7] border-[#d5d5d5] rounded-xl px-6 space-y-4'>
 					<div

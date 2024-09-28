@@ -1,10 +1,20 @@
 /* LegalWrapper */
 .LegalWrapper {
 	height: 100%;
-	padding: 2rem;
-	/* margin-top: 5%; */
 }
 
+@media (min-width: 1280px) {
+	.LegalWrapper {
+		padding-left: 6rem;
+		padding-right: 6rem;
+	}
+}
+@media (min-width: 1536px) {
+	.LegalWrapper {
+		padding-left: 14rem;
+		padding-right: 14rem;
+	}
+}
 /* LegalItemBody */
 .LegalItemBody {
 	width: 100%;
