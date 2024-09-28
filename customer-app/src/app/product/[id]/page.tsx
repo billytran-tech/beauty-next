@@ -58,7 +58,7 @@ export default async function ProductPage({
 }) {
 	const product = (await getServiceById(id)) as Service;
 	return (
-		<div className='flex flex-col w-full h-full px-px space-y-4'>
+		<div className='flex flex-col w-full h-full px-px space-y-4 xl:px-24 2xl:px-56'>
 			<div className='hidden md:flex w-full h-20 border border-[#d5d5d5] bg-[#f7f7f7] rounded-lg p-6 items-center justify-between'>
 				<div className='flex space-x-8 items-center text-xl'>
 					<p className='text-xl'>
