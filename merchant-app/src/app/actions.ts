@@ -809,3 +809,71 @@ export async function updatePhoneNumber(payload:string) {
     };
   }
 }
+
+// export async function createStripeAccount() {
+// }
+
+// , {
+    // const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+// console.log(stripe,'STRIPE')
+// console.log('STRIPE SECRET KEY', process.env.STRIPE_SECRET_KEY)
+
+
+type BusinessFormData = {
+  email: string;
+  // businessType: string;
+  businessName: string;
+  country: string;
+  // stripeDashboardType: string;
+  // paymentLosses: number | string; // Assuming this could be either a number or string
+  // feePayer: string;
+  redirect: boolean;
+};
+import {stripe} from '@/lib/stripe';
+import { resolveControllerParams } from "@/lib/utils";
+export async function createStripeAccount(payload:BusinessFormData){
+    // 'use server';
+
+    const session = await checkAuth();
+    // console.log('server', session);
+    console.log(session, 'SESSION IN CREATE STRIPE METHOD')
+    console.log(payload, 'PAYLOAD IN CREATE STRIPE METHOD')
+    const account = await stripe.accounts.create({
+        country: payload.country,
+        business_type: 'individual',
+        business_profile: {
+          name: payload.businessName ,
+        },
+        email: payload.email,
+        controller: resolveControllerParams({
+          feePayer: 'application',
+          paymentLosses: 'stripe',
+          stripeDashboardType: 'none'
+        }),
+            capabilities: {
+            card_payments: {
+                requested: true,
+            },
+            transfers: {
+                requested: true,
+            },
+            },
+    })
+    const payments_account = {
+      provider: 'stripe',
+      account_id: account.id
+    }
+    await fetch(`${process.env.API_URL}/stripe/update/account/id`, {
+      method:'PUT',
+        headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.user.access_token}`
+      },
+      body: JSON.stringify(payments_account)
+    })
+    // const result = await res.json();
+
+    
+    // console.log('Created stripe account', account.id);
+
+}

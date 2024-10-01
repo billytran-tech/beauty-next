@@ -1,5 +1,6 @@
 import Auth0Provider from 'next-auth/providers/auth0';
 import type { NextAuthOptions } from 'next-auth';
+import {stripe} from '@/lib/stripe';
 
 function getAuth0Credentials() {
     const clientId = process.env.AUTH0_CLIENT_ID;
@@ -80,8 +81,32 @@ export const authOptions: NextAuthOptions = {
         async session ({ session, token }) {
             if (token) {
                 session.user = token;
-              }
-              return session;
+            }
+            
+            if(session?.user?.stripeAccount) {
+                return session;
+            }
+
+            let stripeAccount;
+           
+
+            try {
+                const lets_try = await fetch(`${process.env.API_URL}/stripe/account/id`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.user.access_token}`
+                    },
+                }) 
+                if (lets_try.ok) {
+                    const stripeAccountId = await lets_try.json()
+                    stripeAccount = await stripe.accounts.retrieve(stripeAccountId)
+                }   
+            } catch (err) {
+                console.error('Could not retrieve stripe account for user', err);
+                throw err;
+            }
+            session.user.stripeAccount = stripeAccount;
+            return session;
         },
     },
 };
