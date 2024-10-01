@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 
 import { SideNavItem, TabNavItems } from './types';
-import { Calendar, HomeIcon, UserIcon } from 'lucide-react';
+import { Calendar, HandCoins, HomeIcon, UserIcon } from 'lucide-react';
 
 export const SIDENAV_ITEMS: SideNavItem[] = [
 	{
@@ -13,6 +13,11 @@ export const SIDENAV_ITEMS: SideNavItem[] = [
 		title: 'Bookings',
 		path: '/bookings',
 		icon: <Icon icon='lucide:calendar' width='24' height='24' />,
+	},
+	{
+		title: 'Finances',
+		path: '/finances',
+		icon: <Icon icon='lucide:hand-coins' width='24' height='24' />,
 	},
 	{
 		title: 'Profile',
@@ -75,11 +80,6 @@ export const OVERVIEW_NAV = [
 		title: 'Location Information',
 		href: '#location',
 	},
-	// {
-	// 	id: 'contact-form',
-	// 	title: 'Contact Information',
-	// 	href: '#contact',
-	// },
 ];
 
 export const BOTTOM_NAV_ITEMS: SideNavItem[] = [
@@ -94,14 +94,13 @@ export const BOTTOM_NAV_ITEMS: SideNavItem[] = [
 		icon: <Calendar className='h-5 w-5' />,
 	},
 	{
+		title: 'Finances',
+		path: '/finances',
+		icon: <HandCoins className='h-5 w-5' />,
+	},
+	{
 		title: 'Profile',
 		path: '/profile',
 		icon: <UserIcon className='h-5 w-5' />,
 	},
-	// {
-	// 	title: 'Help',
-	// 	path: '/help',
-	// 	icon: <Icon icon='lucide:help-circle' width='24' height='24' />,
-	// },
-	//
 ];
