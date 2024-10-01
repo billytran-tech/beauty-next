@@ -53,7 +53,7 @@ export default async function OnboardingPage() {
 
 	const user = user_profile_res.message as UserProfile;
 	const country_phone =
-		user.country.dialing_code + ' (' + user.country.code + ')';
+		user?.country?.dialing_code + ' (' + user?.country?.code + ')';
 
 	// console.log(JSON.stringify(user.country), 'HELLO');
 
