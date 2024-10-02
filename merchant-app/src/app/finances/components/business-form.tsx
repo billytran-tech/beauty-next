@@ -37,6 +37,7 @@ import {
 } from '@/types/stripe-account';
 import type { FeePayer, StripeDashboardType } from '@/types/stripe-account';
 import { createStripeAccount } from '@/app/actions';
+import { toast } from 'sonner';
 // import { createStripeAccount } from '@/lib/stripe';
 
 const businessTypeLabels = {
@@ -266,7 +267,14 @@ function StripeDashboardTypeSelect({
 	);
 }
 
-export default function BusinessDetailsForm({ email }: { email: string }) {
+interface BusinessDetailsFormProps {
+	email:string;
+	businessName: string;
+	country: string;
+}
+type countryType = (typeof countries[number])
+
+export default function BusinessDetailsForm({ email, businessName, country }: { email: string, businessName:string, country:countryType}) {
 	const router = useRouter();
 	const [showMoreOptions, setShowMoreOptions] = React.useState(false);
 
@@ -274,8 +282,8 @@ export default function BusinessDetailsForm({ email }: { email: string }) {
 		resolver: zodResolver(formSchema),
 		defaultValues: {
 			businessType: 'individual',
-			businessName: '',
-			country: 'US',
+			businessName: businessName,
+			country: country,
 			stripeDashboardType: 'none',
 			paymentLosses: 'stripe',
 			feePayer: 'application',
@@ -293,6 +301,8 @@ export default function BusinessDetailsForm({ email }: { email: string }) {
 	const businessType = 'individual';
 
 	const onSubmit = async (values: z.infer<typeof formSchema>) => {
+		const toastId = toast('Creating Stripe Account');
+		toast.loading('Creating Stripe Account', {id:toastId});
 		const details_submitted = {
 			email: 'tphaahla@suavbeauty.com',
 			businessType: values.businessType,
@@ -303,25 +313,17 @@ export default function BusinessDetailsForm({ email }: { email: string }) {
 			feePayer: 'application',
 			redirect: false,
 		};
-		// console.log(details_submitted, 'STRIPE_ACCOUNT_SETTINGS');
-		await createStripeAccount(details_submitted);
-		await signIn('auth0');
-		// try {
-		// 	await signIn('createaccount', {
-		// 		email: email,
-		// 		businessType: values.businessType,
-		// 		businessName: values.businessName,
-		// 		country: values.country,
-		// 		stripeDashboardType: values.stripeDashboardType,
-		// 		paymentLosses: values.paymentLosses,
-		// 		feePayer: application,
-		// 		redirect: false,
-		// 	});
+		const create_stripe_account_response = await createStripeAccount(details_submitted);
+		if (create_stripe_account_response.error ) {
+			toast.error('Error Creating Account', {
 
-		// 	router.push('/onboarding');
-		// } catch (error: any) {
-		// 	console.error('An error occured', error);
-		// }
+				id:toastId, description: create_stripe_account_response.message
+			})
+			return 
+		}
+
+		await signIn('auth0');
+		
 	};
 
 	const formValues = form.getValues();
@@ -333,36 +335,7 @@ export default function BusinessDetailsForm({ email }: { email: string }) {
 				className='mt-6 w-full space-y-4 text-primary'
 			>
 				<div className='flex flex-col gap-y-6'>
-					<div>
-						<FormField
-							control={form.control}
-							name='businessType'
-							render={({ field }) => (
-								<>
-									<FormLabel className='text-base text-primary'>
-										Business type
-									</FormLabel>
-									{businessTypes.map((option) => (
-										<FormItem key={option}>
-											<div className='mt-2 flex h-5 flex-row items-start justify-items-start space-x-2'>
-												<FormControl>
-													<Input
-														{...field}
-														className='border-accent-300 h-[14px] w-[14px] rounded-md border placeholder:text-gray-400'
-														type='radio'
-														value={option}
-														checked={field.value === option}
-													/>
-												</FormControl>
-												<FormLabel>{businessTypeLabels[option]}</FormLabel>
-											</div>
-											<FormMessage />
-										</FormItem>
-									))}
-								</>
-							)}
-						/>
-					</div>
+	
 					<div>
 						<FormField
 							control={form.control}
@@ -370,7 +343,7 @@ export default function BusinessDetailsForm({ email }: { email: string }) {
 							render={({ field }) => (
 								<>
 									<FormLabel className='text-base text-primary'>
-										Business name
+										Business Name
 									</FormLabel>
 									<FormControl>
 										<Input
