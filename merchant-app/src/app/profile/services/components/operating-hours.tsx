@@ -64,11 +64,28 @@ export function OperatingHours({
 	blocked_dates: string[];
 	cancel_component: ReactElement;
 }) {
-	const [scheduleData, setScheduleData] = useState<ScheduleData>(schedule);
-	const [timezone, setTimezone] = useState<string>('+00:00');
-	const [errors, setErrors] = useState<ErrorState>({});
+	function getTimezoneIntl(): string {
+		return Intl.DateTimeFormat().resolvedOptions().timeZone;
+	}
+	
+	// Get timezone offset in hours and minutes
+	function getTimezoneOffset(): string {
+		const date = new Date();
+		const offset = -date.getTimezoneOffset();
+		const hours = Math.floor(Math.abs(offset) / 60);
+		const minutes = Math.abs(offset) % 60;
+		const sign = offset >= 0 ? '+' : '-';
+		
+		return `${sign}${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+	}
 
+	const [scheduleData, setScheduleData] = useState<ScheduleData>(schedule);
+	const [timezone, setTimezone] = useState<string>(getTimezoneOffset());
+	const [errors, setErrors] = useState<ErrorState>({});
 	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+
+	
 
 	const updateAvailability = (day: string, isAvailable: boolean) => {
 		setScheduleData((prevData) => ({
@@ -273,55 +290,9 @@ export function OperatingHours({
 			<CardContent>
 				<form onSubmit={handleSubmit} className='space-y-4'>
 					<div className='mb-4'>
-						<Label htmlFor='timezone'>Timezone</Label>
-						{/* <Popover open={open} onOpenChange={setOpen}>
-							<PopoverTrigger asChild>
-								<Button
-									variant='outline'
-									role='combobox'
-									aria-expanded={open}
-									className='w-[200px] justify-between'
-								>
-									{value
-										? frameworks.find((framework) => framework.value === value)
-												?.label
-										: 'Select framework...'}
-									<ChevronsUpDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
-								</Button>
-							</PopoverTrigger>
-							<PopoverContent className='w-[200px] p-0'>
-								<Command>
-									<CommandInput placeholder='Search framework...' />
-									<CommandList>
-										<CommandEmpty>No framework found.</CommandEmpty>
-										<CommandGroup>
-											{frameworks.map((framework) => (
-												<CommandItem
-													key={framework.value}
-													value={framework.value}
-													onSelect={(currentValue) => {
-														setValue(
-															currentValue === value ? '' : currentValue
-														);
-														setOpen(false);
-													}}
-												>
-													<Check
-														className={cn(
-															'mr-2 h-4 w-4',
-															value === framework.value
-																? 'opacity-100'
-																: 'opacity-0'
-														)}
-													/>
-													{framework.label}
-												</CommandItem>
-											))}
-										</CommandGroup>
-									</CommandList>
-								</Command>
-							</PopoverContent>
-						</Popover> */}
+						<p><span className='text-[#00bfcc] font-semibold text-sm'>UTC{timezone} ({getTimezoneIntl()})</span></p>
+						{/* <TimezoneSelect   onChange={(timezone) => console.log(timezone)}/> */}
+
 					</div>
 					<Accordion type='single' collapsible>
 						{Object.entries(scheduleData).map(([day, day_schedule]) => (
