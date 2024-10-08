@@ -3,16 +3,21 @@ import { BookingList } from './components/booking-list';
 import { BookingsDisplay } from './components/booking-display';
 import { AdditionalServices } from './components/additional-services';
 import { bookings } from './components/data';
+import { getMyBookings } from './data/actions';
+import { revalidateBooking } from '../actions';
 
-const BookingsPage = () => {
+export default async function BookingsPage() {
+	const myBookings = (await getMyBookings()).message;
+	const rev = await revalidateBooking();
+	console.log('MY BOOKINGS:\n', myBookings);
 	return (
 		<div className='flex flex-row w-full md:h-[calc(100vh-100px)] '>
-			<BookingList items={bookings} />
-
+			<BookingList items={myBookings} />
+			{/* <BookingList */}
 			{/* Booking Info Content */}
 			<div className='hidden md:flex flex-col lg:flex-row md:w-1/2 lg:w-[70%] overflow-y-scroll pb-6'>
 				<div className='hidden md:flex w-full lg:w-[70%] h-full'>
-					<BookingsDisplay bookings={bookings} />
+					<BookingsDisplay bookings={myBookings} />
 				</div>
 
 				<div className='lg:flex w-full lg:w-[30%] h-full'>
@@ -21,6 +26,6 @@ const BookingsPage = () => {
 			</div>
 		</div>
 	);
-};
+}
 
-export default BookingsPage;
+// export default BookingsPage;

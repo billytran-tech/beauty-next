@@ -4,24 +4,37 @@ import { Icon } from '@iconify/react';
 import { Button } from '@/components/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/avatar';
 import { Booking } from './data';
+import { CancelBookingButton } from './cancel-booking-button';
+import { RescheduleBookingButton } from './reschedule-booking-button';
 import { useBooking } from '../use-booking';
+import { CreateCheckoutSession } from '../data/actions';
+import { useRouter } from 'next/navigation';
 
 interface BookingDisplayProps {
 	bookings: Booking[];
 }
 export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 	const [booking] = useBooking();
+	const router = useRouter();
 
 	const booking_item =
 		bookings.find((item) => item._id === booking.selected) || null;
 	// console.log(item);
+
+	const handlePayment = async () => {
+		if (!booking_item) {
+			return;
+		}
+		const client_secret = await CreateCheckoutSession(booking_item._id);
+		router.push(`/payment?cs=${client_secret}`);
+	};
 	return (
 		<div className='flex h-full w-full flex-col bg-gray-100 px-2 md:px-6 space-y-6 py-6'>
 			<div className='flex flex-col space-y-4 md:space-y-0 w-full md:flex-row justify-between'>
 				<div className='flex space-x-4'>
 					<Avatar className='h-12 w-12 border border-black'>
 						<AvatarImage
-							src={`${booking_item?.merchant.profile_image_url}`}
+							src={`${booking_item?.merchant.profile_picture_url}`}
 							alt='user avatar'
 						/>
 						<AvatarFallback>{booking_item?.merchant.name[0]}</AvatarFallback>
@@ -87,13 +100,13 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 									: i === 3
 									? booking_item?.appointment_date.start_time
 									: i === 4
-									? booking_item?.service.duration
+									? `${booking_item?.service.duration_minutes} mins`
 									: i === 5
 									? booking_item?.booking_status
 									: i === 6
-									? booking_item?.service.price.amount
+									? `${booking_item?.service.price.currency.symbol} ${booking_item?.service.price.amount}`
 									: i === 7
-									? 'No Payment Status'
+									? booking_item?.payment_status
 									: booking_item?.comments}
 							</p>
 						</div>
@@ -101,11 +114,10 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 				</div>
 			</div>
 			<div className='flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-5 w-full md:w-2/3 md:space-x-8'>
-				<Button variant='redOutline' className='w-56 sm:w-48'>
-					Cancel
-				</Button>
-				<Button className='w-56 sm:w-48'>Reschedule</Button>
-				<Button variant='suav' className='w-56 sm:w-48'>
+				<CancelBookingButton booking_id={booking_item?._id} />
+				{/* <Button className='w-56 sm:w-48'>Reschedule</Button> */}
+				<RescheduleBookingButton />
+				<Button onClick={handlePayment} variant='suav' className='w-56 sm:w-48'>
 					Pay Now
 				</Button>
 			</div>

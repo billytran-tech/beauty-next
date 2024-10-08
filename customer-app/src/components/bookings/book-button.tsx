@@ -1,54 +1,79 @@
+// 'use client';
 import React from 'react';
-import {
-	Dialog,
-	DialogClose,
-	DialogContent,
-	DialogDescription,
-	DialogFooter,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
-} from '@/components/dialog';
-import { Button } from '@/components/button';
-import { Icon } from '@iconify/react';
-import Image from 'next/image';
+import { getPossibleStartTimes } from '@/lib/utils';
+// import DateTimeSelector from './time-selection';
+import BookingData from './booking-data';
 
-function BookButton({ service_id }: { service_id: string }) {
-	return (
-		<Dialog>
-			<DialogTrigger asChild>
-				<Button className='w-1/2 space-x-2'>
-					<Icon
-						className='text-white'
-						icon='lucide:calendar'
-						width='16'
-						height='16'
-					/>
-					<span>Book</span>
-				</Button>
-			</DialogTrigger>
-			<DialogContent className='sm:max-w-[425px] bg-white'>
-				<div className='h-full flex items-center justify-center '>
-					<div className=' flex flex-col space-y-4'>
-						<Image
-							src='/images/unavailable.png'
-							width={250}
-							height={250}
-							alt='Picture of the author'
-						/>
-					</div>
-				</div>
-				<p className='font-semibold text-lg md:text-xl'>
-					This Stylist is Currently Not Available
-				</p>
-				<DialogFooter>
-					<DialogClose asChild>
-						<Button type='button'>Close</Button>
-					</DialogClose>
-				</DialogFooter>
-			</DialogContent>
-		</Dialog>
+interface ServiceObject {
+	_id: string;
+	service_name: string;
+	duration_minutes: number;
+	out_call: boolean;
+	description: string;
+	owner: {
+		username: string;
+		name: string;
+		profile_picture_url: string | undefined;
+		profession: string;
+		location: {
+			country: {
+				name: string;
+				code: string;
+				dialing_code: string;
+				currency: {
+					code: string;
+					symbol: string;
+					name: string;
+				};
+			};
+			city: string;
+			street_address: string;
+			coordinates?: {
+				longitude: number;
+				latitude: number;
+			};
+		};
+	};
+	images: string[];
+	price: {
+		amount: string;
+		currency: {
+			code: string;
+			symbol: string;
+			name: string;
+		};
+	};
+}
+
+async function BookButton({ service }: { service: ServiceObject }) {
+	// const [availability, setAvailability] = useState<any[]>([]);
+	// const [isLoading, setIsLoading] = useState(true);
+
+	const availability = await getPossibleStartTimes(
+		new Date(),
+		service.owner.username,
+		service.duration_minutes
 	);
+
+	// useEffect(() => {
+	// 	const fetchAvailability = async () => {
+	// 	  try {
+	// 		const times = await getPossibleStartTimes(
+	// 		  new Date('2025-10-07'),
+	// 		  'suavbarber',
+	// 		  45
+	// 		);
+	// 		setAvailability(times);
+	// 		console.log(times, 'times')
+	// 	  } catch (error) {
+	// 		console.error('Error fetching availability:', error);
+	// 	  }
+	// 	};
+
+	// 	fetchAvailability();
+	//   }, [service.owner.username, service.duration_minutes]);
+
+	return <BookingData availability={availability} service={service} />;
 }
 
 export default BookButton;

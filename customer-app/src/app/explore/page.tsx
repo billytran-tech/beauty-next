@@ -3,11 +3,15 @@ import GoogleMaps from '@/components/Map';
 import { getServices } from '@/lib/utils';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
+import { signIn } from 'next-auth/react';
 
 import Image from 'next/image';
 import { Key } from 'react';
 import ImageSlider from '@/components/image-slider';
 import BookButton from '@/components/bookings/book-button';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import SignInFromResultCardButton from './components/booking-card-auth-button';
 
 interface ServiceObject {
 	_id: string;
@@ -18,7 +22,7 @@ interface ServiceObject {
 	owner: {
 		username: string;
 		name: string;
-		profile_image_url: string | null;
+		profile_picture_url: string | undefined;
 		profession: string;
 		location: {
 			country: {
@@ -80,7 +84,8 @@ export default async function Explore() {
 	/* <span className='font-bold text-4xl'>Home/Explore</span> */
 }
 
-const ResultCard = ({ service }: { service: ServiceObject }) => {
+const ResultCard = async ({ service }: { service: ServiceObject }) => {
+	const session = await getServerSession(authOptions);
 	return (
 		<div className='flex flex-col sm:flex-row py-5 full  sm:space-x-6'>
 			{/* Image */}
@@ -138,7 +143,11 @@ const ResultCard = ({ service }: { service: ServiceObject }) => {
 					</p>
 				</div>
 				<div className='flex space-x-4'>
-					<BookButton service_id={service._id} />
+					{session ? (
+						<BookButton service={service} />
+					) : (
+						<SignInFromResultCardButton />
+					)}
 
 					<Button className='w-1/2 space-x-2' variant='outline' asChild>
 						<Link href={`/stylist/${service.owner.username}`}>

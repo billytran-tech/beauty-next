@@ -74,7 +74,7 @@ function BookingsCard({ booking }: BookingProps) {
 		<div className='flex p-2 full border rounded-2xl space-x-3 xl:space-x-4 items-center hover:bg-gray-200 cursor-pointer'>
 			<Avatar className='w-10 h-10 sm:w-12 sm:h-12 border border-black'>
 				<AvatarImage
-					src={`${booking.merchant.profile_image_url}`}
+					src={`${booking.merchant.profile_picture_url}`}
 					alt='user avatar'
 				/>
 				<AvatarFallback>{booking.merchant.name[0]}</AvatarFallback>
@@ -102,7 +102,7 @@ function BookingsCard({ booking }: BookingProps) {
 								width='10'
 								height='10'
 							/>{' '}
-							<span>{booking.service.duration} mins</span>
+							<span>{booking.service.duration_minutes} mins</span>
 						</p>
 						{/* <p className='flex space-x-px items-center'>
 							<Icon
@@ -115,7 +115,8 @@ function BookingsCard({ booking }: BookingProps) {
 						</p> */}
 					</div>
 					<p className='font-semibold text-sm sm:text-base xl:text-lg'>
-						{booking.service.price.currency} {booking.service.price.amount}
+						{booking.service.price.currency.symbol}{' '}
+						{booking.service.price.amount}
 					</p>
 				</div>
 			</div>
