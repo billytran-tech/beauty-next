@@ -6,6 +6,7 @@ import Header from '@/components/header';
 import PageWrapper from '@/components/page-wrapper';
 import dynamic from 'next/dynamic';
 import { Providers } from './provider';
+import { Toaster } from 'sonner';
 import { Footer } from '@/components/footer';
 
 const PostHogPageView = dynamic(() => import('./PostHogPageView'), {
@@ -33,6 +34,7 @@ export default function RootLayout({
 						<Header />
 						<HeaderMobile />
 						<PageWrapper>{children}</PageWrapper>
+						<Toaster richColors />
 					</main>
 					<Footer />
 				</Providers>

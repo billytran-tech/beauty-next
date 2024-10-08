@@ -34,7 +34,7 @@ interface Service {
 			};
 			city: string;
 			street_address: string;
-			coordinates: {
+			coordinates?: {
 				longitude: number;
 				latitude: number;
 			};
@@ -71,7 +71,7 @@ export default async function ProductPage({
 				</div>
 				{/* <Button>Book</Button> */}
 				<div className='flex w-64 justify-end'>
-					<BookButton service_id={product._id} />
+					<BookButton service={product} />
 				</div>
 			</div>
 
@@ -199,7 +199,11 @@ export default async function ProductPage({
 
 						<div className='h-96 w-full border rounded-lg bg-blue-100'>
 							<ProfileGoogleMaps
-								location={product.owner.location.coordinates}
+								location={
+									product.owner.location.coordinates
+										? product.owner.location.coordinates
+										: { latitude: 0, longitude: 0 }
+								}
 							/>
 						</div>
 					</div>
@@ -215,7 +219,7 @@ export default async function ProductPage({
 						{product.service_name} by {product.owner.name}
 					</p>
 				</div>
-				<BookButton service_id={product._id} />
+				<BookButton service={product} />
 			</div>
 		</div>
 	);
