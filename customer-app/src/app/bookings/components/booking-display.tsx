@@ -9,12 +9,13 @@ import { RescheduleBookingButton } from './reschedule-booking-button';
 import { useBooking } from '../use-booking';
 import { CreateCheckoutSession } from '../data/actions';
 import { useRouter } from 'next/navigation';
+import { ChevronLeft } from 'lucide-react';
 
 interface BookingDisplayProps {
 	bookings: Booking[];
 }
 export function BookingsDisplay({ bookings }: BookingDisplayProps) {
-	const [booking] = useBooking();
+	const [booking, setBooking] = useBooking();
 	const router = useRouter();
 
 	const booking_item =
@@ -32,6 +33,19 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 		<div className='flex h-full w-full flex-col bg-gray-100 px-2 md:px-6 space-y-6 py-6'>
 			<div className='flex flex-col space-y-4 md:space-y-0 w-full md:flex-row justify-between'>
 				<div className='flex space-x-4'>
+					<Button
+						size='icon'
+						variant='ghost'
+						className='md:hidden '
+						onClick={() =>
+							setBooking({
+								...booking,
+								selected: null,
+							})
+						}
+					>
+						<ChevronLeft className='text-gray-700' />
+					</Button>
 					<Avatar className='h-12 w-12 border border-black'>
 						<AvatarImage
 							src={`${booking_item?.merchant.profile_picture_url}`}
