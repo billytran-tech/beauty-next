@@ -44,23 +44,15 @@ export default function BookingData({
 	const [content, setContent] = useState<
 		'select' | 'confirmed' | 'failed' | 'unavailable' | 'creating'
 	>('select');
-	// console.log('a');
-
-	const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-	// const [messageTitle, setMessageTitle] = useState<string>('');
-	// const [messageBody, setMessageBody] = useState<string>('');
-	console.log('AVAILABILITY:\n', availability);
 
 	const handleBooking = async () => {
-		setIsSubmitting(true);
-		// setContent
+		setContent('creating');
 		const bookingPayload = {
 			service_id: service._id,
 			appointment_date: {
 				date: selectedDate + 'T' + selectedSlot,
 			},
 		};
-		// console.log('BOOKING PAYLOAD\n', bookingPayload);
 		const result = await createNewBooking(
 			service.owner.username,
 			bookingPayload
@@ -69,49 +61,18 @@ export default function BookingData({
 			toast.error(`Error: ${result.status}`, {
 				description: JSON.stringify(result.message),
 			});
-			setIsSubmitting(false);
+			if (result.status === 409) {
+				setContent('unavailable');
+			} else {
+				setContent('failed');
+			}
 		} else {
 			toast.success(JSON.stringify('Booking Reserved'));
-			console.log('RAW MESSAGE:\n', result.message);
-			console.log('STRINGIFIED MESSAGE: \n', JSON.stringify(result.message));
-			setIsSubmitting(false);
 			setContent('confirmed');
 			setClientSecret(result.message.client_secret);
 		}
-		// console.log('SELECTED_DATE: ', selectedDate);
-		// console.log('SELECTED_SLOT: ', selectedSlot);
-		// console.log('SERVICE_ID: ', service._id);
 	};
 
-	// const handlePayment = () => {
-	// 	const line_items = [
-	// 		{'price_data': {
-	// 			'currency':
-	// 			'product_data': {
-	// 				'name':
-	// 				'description':
-	// 				'images':
-
-	// 			},
-	// 			'unit_amount':
-	// 		},
-	// 	'quantity': 1
-	// }
-	// 	]
-	// }
-	// const buttonStyling = () => {
-	// 	switch (content) {
-	// 		case 'select':
-	// 			return 'Confirm Booking';
-	// 		case 'confirmed':
-	// 			return 'Continue to Payment';
-	// 		case 'loading':
-	// 		case 'failed':
-	// 		case 'unavailable':
-	// 		case 'creating':
-	// 		default:
-	// 			return 'Confirm Booking';
-	// }
 	const buttonText = () => {
 		switch (content) {
 			case 'select':
@@ -126,23 +87,6 @@ export default function BookingData({
 		}
 	};
 
-	const buttonAction = () => {
-		switch (content) {
-			case 'select':
-				return handleBooking;
-			// case 'confirmed':
-			// 	return handlePayment;
-			// case 'loading':
-			default:
-				return;
-		}
-	};
-
-	const buttonStyling = () => {
-		if (content === 'creating' || 'failed' || 'unavailable' || 'loading') {
-			return 'hidden';
-		}
-	};
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
@@ -157,49 +101,63 @@ export default function BookingData({
 				</Button>
 			</DialogTrigger>
 			<DialogContent className=' bg-white'>
-				{/* <DateTimeSelector availability={availability} service_id={service._id}/> */}
 				{content === 'select' ? (
-					<div className=''>
-						<div className='max-w-80  sm:max-w-[600px] flex gap-5 overflow-x-scroll'>
-							{Object.keys(availability).map((date) => {
-								const { weekday, dayMonth } = formatDateParts(date);
-								return (
-									<div
-										key={date}
-										onClick={() => setSelectedDate(date)}
-										className={`cursor-pointer flex items-center justify-center border rounded-xl h-[80px] w-[80px] min-w-[80px] min-h-[80px] ${
-											date === selectedDate ? 'bg-[#B5FAFF]' : ''
-										}`}
-									>
+					<>
+						<div className='space-y-2 md:space-y-5'>
+							<div className='max-w-80  sm:max-w-[600px] flex gap-5 overflow-x-scroll'>
+								{Object.keys(availability).map((date) => {
+									const { weekday, dayMonth } = formatDateParts(date);
+									return (
 										<div
 											key={date}
-											className='flex flex-col items-center justify-center space-y-2'
+											onClick={() => setSelectedDate(date)}
+											className={`cursor-pointer flex items-center justify-center border rounded-xl h-[80px] w-[80px] min-w-[80px] min-h-[80px] ${
+												date === selectedDate ? 'bg-[#B5FAFF]' : ''
+											}`}
 										>
-											<p>{weekday}</p>
-											<p className='font-bold text-xl'>{dayMonth}</p>
+											<div
+												key={date}
+												className='flex flex-col items-center justify-center space-y-px'
+											>
+												<p>{weekday}</p>
+												<p className='font-bold text-xl'>{dayMonth}</p>
+												<p className='text-sm font-medium text-[#C700D0]'>
+													{availability[date].length} Slots
+												</p>
+											</div>
 										</div>
-									</div>
-								);
-							})}
-						</div>
+									);
+								})}
+							</div>
 
-						<div>
-							<p className='uppercase'>available slots</p>
+							<div>
+								<p className='uppercase text-[#C3C6CD]'>available slots</p>
+							</div>
+							<div className='flex gap-5 flex-wrap md:px-5'>
+								{availability[selectedDate]?.map((slot: any, idx: any) => (
+									<div
+										key={idx}
+										className={`cursor-pointer border p-2 rounded-lg ${
+											selectedSlot === slot ? 'bg-[#B5FAFF]' : ''
+										}`}
+										onClick={() => setSelectedSlot(slot)}
+									>
+										{slot}
+									</div>
+								))}
+							</div>
 						</div>
-						<div className='flex gap-5 flex-wrap'>
-							{availability[selectedDate]?.map((slot: any, idx: any) => (
-								<div
-									key={idx}
-									className={`cursor-pointer border p-2 rounded-lg ${
-										selectedSlot === slot ? 'bg-[#B5FAFF]' : ''
-									}`}
-									onClick={() => setSelectedSlot(slot)}
-								>
-									{slot}
-								</div>
-							))}
+						<div className='w-full gap-5 flex items-center justify-center'>
+							<DialogClose asChild>
+								<Button type='button' variant='outline'>
+									Close
+								</Button>
+							</DialogClose>
+							<Button className='' onClick={handleBooking}>
+								{buttonText()}
+							</Button>
 						</div>
-					</div>
+					</>
 				) : content === 'confirmed' ? (
 					<div className='flex flex-col items-center justify-center'>
 						<p className='text-lg font-semibold'>Booking Reserved</p>
@@ -208,7 +166,7 @@ export default function BookingData({
 							your booking will be confirmed and you will receive your booking
 							confirmation and invoice via email.
 						</p>
-						<Button asChild>
+						<Button asChild variant='suav' className='w-56'>
 							<Link href={`/payment?cs=${clientSecret}`}>
 								Continue to Payment
 							</Link>
@@ -223,6 +181,16 @@ export default function BookingData({
 					<div className='flex items-center justify-center flex-col'>
 						<CircleAlert className='h-14 w-14 text-white' fill='#00BFCC' />
 						<p>Error Booking With Stylist</p>
+						<div className='w-full gap-5 flex items-center justify-center'>
+							<DialogClose asChild>
+								<Button type='button' variant='outline'>
+									Close
+								</Button>
+							</DialogClose>
+							<Button className='' onClick={handleBooking}>
+								{buttonText()}
+							</Button>
+						</div>
 					</div>
 				) : content === 'unavailable' ? (
 					<div className='flex flex-col items-center justify-center'>
@@ -239,6 +207,16 @@ export default function BookingData({
 						<p className='font-semibold text-lg md:text-xl'>
 							This Stylist is Currently Not Available
 						</p>
+						<div className='w-full gap-5 flex items-center justify-center'>
+							{/* <DialogClose asChild>
+								<Button type='button' variant='suav' className='w-56'>
+									Continue Exploring
+								</Button>
+							</DialogClose> */}
+							<Button className='w-56' onClick={() => setContent('select')}>
+								Select Different Time
+							</Button>
+						</div>
 					</div>
 				) : null}
 
@@ -278,7 +256,7 @@ export default function BookingData({
 					</div>
 				</div> */}
 
-				<div className='w-full gap-5 flex items-center justify-center'>
+				{/* <div className='w-full gap-5 flex items-center justify-center'>
 					<DialogClose asChild>
 						<Button type='button' variant='outline'>
 							Close
@@ -287,7 +265,7 @@ export default function BookingData({
 					<Button className='' onClick={handleBooking}>
 						{buttonText()}
 					</Button>
-				</div>
+				</div> */}
 			</DialogContent>
 		</Dialog>
 	);
