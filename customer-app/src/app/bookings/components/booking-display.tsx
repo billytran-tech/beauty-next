@@ -128,12 +128,30 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 				</div>
 			</div>
 			<div className='flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-5 w-full md:w-2/3 md:space-x-8'>
-				<CancelBookingButton booking_id={booking_item?._id} />
-				{/* <Button className='w-56 sm:w-48'>Reschedule</Button> */}
+				{booking_item?.booking_status === 'cancelled' ||
+				booking_item?.booking_status === 'completed' ||
+				booking_item?.booking_status === 'rejected' ? (
+					<Button variant='redOutline' disabled className='w-56 sm:w-48'>
+						Cancel
+					</Button>
+				) : (
+					<CancelBookingButton booking_id={booking_item?._id} />
+				)}
 				<RescheduleBookingButton />
-				<Button onClick={handlePayment} variant='suav' className='w-56 sm:w-48'>
+
+				{booking_item?.payment_status === 'pending' ||
+				booking_item?.payment_status === 'failed' ? (
+					<Button
+						onClick={handlePayment}
+						variant='suav'
+						className='w-56 sm:w-48'
+					>
+						Pay Now
+					</Button>
+				) : null}
+				{/* <Button onClick={handlePayment} variant='suav' className='w-56 sm:w-48'>
 					Pay Now
-				</Button>
+				</Button> */}
 			</div>
 		</div>
 	);
