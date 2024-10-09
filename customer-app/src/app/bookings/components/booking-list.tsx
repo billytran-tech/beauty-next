@@ -73,7 +73,29 @@ interface BookingProps {
 }
 
 function BookingsCard({ booking }: BookingProps) {
-	// console.log(booking, 'BOOKING');
+	const bookingStatusBadgeColor = () => {
+		switch (booking.booking_status) {
+			case 'confirmed':
+				return 'bg-[#DCFFDB] text-[#14AC0F]';
+			case 'cancelled':
+				return 'bg-[#FFDBDB] text-[#AD0000]';
+			case 'pending':
+				return 'bg-[#FFF7DB] text-[#B88F00]';
+			case 'reschedule_pending':
+				return 'bg-[#FFF7DB] text-[#B88F00]';
+			case 'rejected':
+				return 'bg-[#FFDBDB] text-[#AD0000]';
+			case 'completed':
+				return 'bg-[#B5FAFF] text-[#00BFCC]';
+			case 'in_progress':
+				return 'bg-[#B5FAFF] text-[#00BFCC]';
+			case 'no show':
+				return 'bg-[#B5FAFF] text-[#00BFCC]';
+			default:
+				break;
+		}
+	};
+
 	return (
 		<div className='flex p-2 full border rounded-2xl space-x-3 xl:space-x-4 items-center hover:bg-gray-200 cursor-pointer'>
 			<Avatar className='w-10 h-10 sm:w-12 sm:h-12 border border-black'>
@@ -89,7 +111,9 @@ function BookingsCard({ booking }: BookingProps) {
 					<p className='font-semibold text-sm sm:text-base'>
 						{booking.merchant.name}
 					</p>
-					<Badge className='bg-[#fff7db] text-[#B88F00] rounded-lg font-normal text-xs'>
+					<Badge
+						className={`${bookingStatusBadgeColor()} rounded-lg font-normal text-xs`}
+					>
 						{booking.booking_status}
 					</Badge>
 				</div>
