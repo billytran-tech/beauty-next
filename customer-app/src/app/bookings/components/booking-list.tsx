@@ -22,7 +22,11 @@ export function BookingList({ items }: BookingListProps) {
 	// items.map((item) => console.log(item.merchant.name));
 	return (
 		// <div className='flex w-full md:h-[calc(100vh-100px)] border border-dashed border-black '>
-		<div className='w-full md:w-1/2 lg:w-[30%] lg:border-r h-full p-5 overflow-scroll space-y-4'>
+		<div
+			className={`w-full md:w-1/2 lg:w-[30%] lg:border-r h-full p-5 overflow-scroll space-y-4 ${
+				booking.selected === null ? '' : 'hidden md:block'
+			}`}
+		>
 			<div className='flex justify-between items-center'>
 				<h1 className='font-bold text-2xl'>Bookings</h1>
 				<Select>
