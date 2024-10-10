@@ -63,7 +63,7 @@ export const FAQQuestions = [
 	{
 		question: 'If I become a stylist, will I be employed by Suav?',
 		answer:
-			'No. The beauty service providers on our platform are freelancers and all self-employed.',
+			'No. The service providers using our platform are partnered with us and not employed by us.',
 	},
 	{
 		question: 'How much does it cost to join?',
@@ -78,43 +78,43 @@ export const FAQQuestions = [
 	{
 		question: 'What payment methods are accepted on your platform?',
 		answer:
-			'Suav supports Visa, Mastercard, American Express, Discover, Debit, and Interac payments.',
+			'Suav supports Visa, Mastercard, Link, Apple Pay, Google Pay, Samsung Pay, Pay by bank EFT (South Africa), American Express, Discover, Debit, and Interac payments.',
 	},
 	{
 		question: 'Is it safe to make transactions on your platform?',
 		answer:
-			'Yes. Suav partnered with a global payment system with level 1 service provider certification, ensuring secure payments.',
+			'Yes. Suav partners with payment service providers with PCI DSS Level 1 certified providers. This is the most stringent level of certification in the payments industry.',
 	},
 	{
 		question: 'As a service provider, how often am I paid?',
 		answer:
-			'Suav provides instant payouts directly to your bank account at the end of the service. Processing times may vary.',
+			'Suav provides payouts once a week. Instant payouts are available to merchants in Canada, provided they have a positive wallet balance. Processing times may be affected by weekends and holidays.',
 	},
 	{
 		question:
 			'Are there any hidden costs or additional charges I should be aware of?',
 		answer:
-			'For each confirmed appointment, Suav charges less 2.5% of applicable fees and deductions for platform maintenance.',
+			'Suav charges a single service fee, which helps us to continue building the platform and providing high quality customer support. ',
 	},
 	{
 		question: 'What happens if the client cancels, do I still get paid?',
 		answer:
-			'Suav has a refund policy based on flexible, moderate, and strict agreements. Check our Cancellation & Refund policy for details.',
+			'This depends on the cancellation posibility enforced on your profile. Merchants have the ability to set the cancellation policy they would like enforced on their bookings. Check our Cancellation & Refund policy for details.',
 	},
 	{
 		question: 'What if I am running late?',
 		answer:
-			'Suav allows a 30-minute grace period. If you’re more than 30 minutes late, you’ll be considered a no-show and may be charged.',
+			'Let your stylist know if you are running late, otherwise your appointment will be marked as a no-show and you will be charged.',
 	},
 	{
 		question: 'Can I reschedule my appointment?',
 		answer:
-			"Yes. Refer to our rescheduling policy before the service provider's booking policy takes effect.",
+			'Yes. Simply click the reschedule button in the app and pick a new date. You will not be charged when rescheduling, if you reschedule within the allowed window set by the merchant.',
 	},
 	{
 		question: 'What if I decide to book with the stylist directly?',
 		answer:
-			'Suav advises against booking directly to maintain a smooth experience. Any issues must be resolved directly with the stylist.',
+			'Suav advises against booking directly to maintain a smooth experience, and ensure you have access to customer support when you need it. Any issues must be resolved directly with the stylist.',
 	},
 	{
 		question: 'Are the stylists qualified to offer a service?',
