@@ -63,7 +63,7 @@ export default function VideoPlayerDialog() {
 		<Dialog>
 			<DialogTrigger asChild>
 				<Button variant='outline' className='w-full h-12 md:w-56 space-x-2'>
-					<CirclePlay /> <span>Meet Your Customer</span>
+					<CirclePlay /> <span>Watch Video</span>
 				</Button>
 			</DialogTrigger>
 			<DialogContent className='sm:max-w-[720px] backdrop-blur-lg border-none shadow-none'>
