@@ -149,9 +149,6 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 						Pay Now
 					</Button>
 				) : null}
-				{/* <Button onClick={handlePayment} variant='suav' className='w-56 sm:w-48'>
-					Pay Now
-				</Button> */}
 			</div>
 		</div>
 	);
