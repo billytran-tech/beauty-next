@@ -18,17 +18,24 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 	// console.log(item);
 	return (
 		<div className='flex h-full  flex-col bg-gray-100 px-2 space-y-6 py-6'>
-			<div className='flex flex-col justify-between space-y-4 md:space-y-0 xl:flex-row  border-red-600 border-2'>
+			<div className='flex flex-col justify-between space-y-4 md:space-y-0 xl:flex-row  '>
 				<div className='flex space-x-2  md:space-x-4 items-center'>
-					<Button size='icon' variant='ghost' className='md:hidden ' onClick={()=>setBooking({
-						...booking,
-						selected:null
-					})}>
-						<ChevronLeft className='text-gray-700'/>
+					<Button
+						size='icon'
+						variant='ghost'
+						className='md:hidden '
+						onClick={() =>
+							setBooking({
+								...booking,
+								selected: null,
+							})
+						}
+					>
+						<ChevronLeft className='text-gray-700' />
 					</Button>
 					<Avatar className='h-12 w-12 border border-black'>
 						<AvatarImage
-							src={`${booking_item?.merchant.profile_image_url}`}
+							src={`${booking_item?.merchant.profile_picture_url}`}
 							alt='user avatar'
 						/>
 						<AvatarFallback>{booking_item?.merchant.name[0]}</AvatarFallback>
@@ -39,7 +46,7 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 					</div>
 				</div>
 
-				<div className='flex space-x-5 border-2 border-red-700 border-dashed w-full xl:w-1/2'>
+				{/* <div className='flex space-x-5 border-2 border-red-700 border-dashed w-full xl:w-1/2'>
 					<Button variant='outline' className='space-x-2  px-2 w-full h-10'>
 						<Icon
 							className='text-[#00bfcc]'
@@ -58,15 +65,15 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 						/>
 						<span>Chat</span>
 					</Button>
-				</div>
+				</div> */}
 			</div>
-			<div className='border-b w-full border-2 border-red-700 border-dashed' />
+			<div className='border-b w-full border-2 ' />
 
 			<div className='space-y-5 '>
-				<Button variant='outline' className='min-w-48 h-10 space-x-2'>
+				{/* <Button variant='outline' className='min-w-48 h-10 space-x-2'>
 					<Icon icon='tabler:download' width='20' height='20' />
 					<span>Download Invoice</span>
-				</Button>
+				</Button> */}
 
 				<div className='flex flex-col items-start justify-start text-gray-600 '>
 					{[
@@ -96,13 +103,13 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 									: i === 3
 									? booking_item?.appointment_date.start_time
 									: i === 4
-									? `${booking_item?.service.duration}`
+									? `${booking_item?.service.duration_minutes} mins`
 									: i === 5
 									? booking_item?.booking_status
 									: i === 6
-									? booking_item?.service.price.amount
+									? `${booking_item?.service.price.currency.symbol} ${booking_item?.service.price.amount}`
 									: i === 7
-									? 'No Payment Status'
+									? booking_item?.payment_status
 									: booking_item?.comments}
 							</p>
 						</div>
@@ -110,15 +117,14 @@ export function BookingsDisplay({ bookings }: BookingDisplayProps) {
 				</div>
 			</div>
 
-			
 			<div className=' flex sm:flex-row space-x-2  sm:space-y-0 sm:space-x-5'>
 				<Button variant='redOutline' className='w-28 h-10 lg:w-32'>
 					Cancel
 				</Button>
 				<Button className='w-28 lg:w-32 h-10'>Reschedule</Button>
-				<Button variant='suav' className='h-10 w-28 lg:w-32'>
+				{/* <Button variant='suav' className='h-10 w-28 lg:w-32'>
 					Pay Now
-				</Button>
+				</Button> */}
 			</div>
 		</div>
 	);
