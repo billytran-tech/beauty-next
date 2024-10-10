@@ -7,7 +7,7 @@ import { MerchantSolutions } from '@/components/home/merchant-solutions';
 import { MerchantSetupSteps } from '@/components/home/merchant-steps';
 import { MerchantCategories } from '@/components/home/merchant-categories';
 import { HomeExploreCardsSection } from '@/components/home/explore-cards';
-import { CustomerVirtualAssistantSection } from '@/components/home/customer-assistant-section.tsx';
+import { CustomerVirtualAssistantSection } from '@/components/home/customer-assistant-section';
 import { SuavPartnerships } from '@/components/home/partnerships';
 // import { CommunityCards } from '@/components/home/community-cards';
 import { FAQSection } from '@/components/home/faq';
