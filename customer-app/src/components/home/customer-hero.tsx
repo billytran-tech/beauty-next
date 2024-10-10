@@ -110,7 +110,7 @@ export function CustomerHero() {
 				</div>
 			</div>
 
-			<div className='relative'>
+			<div className='relative sm:hidden'>
 				<Image
 					src='/images/image5hero.png'
 					alt='World Map'
