@@ -1,5 +1,4 @@
 import React from 'react';
-import Schedule from './schedule';
 import WeeklyView from './weekly-schedule';
 // import { authOptions } from '@/lib/auth';
 // import { getServerSession } from 'next-auth';
