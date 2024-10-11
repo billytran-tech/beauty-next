@@ -1,10 +1,21 @@
 import React from 'react';
 import WeeklyView from './weekly-schedule';
-// import { authOptions } from '@/lib/auth';
-// import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { getServerSession } from 'next-auth';
 
-export default function SchedulePage() {
-	// const session = await getServerSession(authOptions);
+export default async function SchedulePage() {
+	const session = await getServerSession(authOptions);
+	const response = await fetch(
+		`${process.env.API_URL}/bookings/merchant/my-bookings`,
+		{
+			headers: {
+				'Content-Type': 'application/json',
+				Authorization: `Bearer ${session?.user.access_token}`,
+			},
+		}
+	);
+	const myBookings = await response.json();
+	// console.log('MY BOOKINGS:\n', myBookings);
 	// const response = await fetch(
 	// 	`${process.env.API_URL}/merchant/get-my-profile`,
 	// 	{
@@ -17,7 +28,8 @@ export default function SchedulePage() {
 	// const schedule = await response.json();
 	// console.log('SCHEDULE:\n', schedule.schedule.daily_schedule);
 	// return <Schedule />;
-	return <WeeklyView />;
+
+	return <WeeklyView bookings={myBookings} />;
 }
 
 const session = {

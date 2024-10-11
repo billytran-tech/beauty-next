@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/card';
 import { Badge } from '@/components/badge';
 
 const referenceHour = 8;
-const WeeklyView = () => {
+const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 	const [currentDayOffset, setCurrentDayOffset] = useState(0);
 	const [currentTime, setCurrentTime] = useState(new Date());
 
@@ -16,7 +16,12 @@ const WeeklyView = () => {
 		return () => clearInterval(timer);
 	}, []);
 
-	const getDates = (startOffset) => {
+	// console.log()
+	// for (let index = 0; index < bookings.length; index++) {
+	// 	console.log('BOOKING:\n', bookings[index]);
+	// 	console.log('EVENT:\n', transformBookingToCalendarEvent(bookings[index]));
+	// }
+	const getDates = (startOffset: number) => {
 		const dates = [] as Date[];
 		const today = new Date();
 		const daysOfWeek = [
@@ -93,9 +98,24 @@ const WeeklyView = () => {
 		);
 	};
 
-	const Event = ({ dateInfo }) => {
-		if (!dateInfo.isToday) return null;
-		const event_data = transformBookingToCalendarEvent(booking);
+	function isSameDate(date1: Date, date2: Date): boolean {
+		return (
+			date1.getFullYear() === date2.getFullYear() &&
+			date1.getMonth() === date2.getMonth() &&
+			date1.getDate() === date2.getDate()
+		);
+	}
+	const Event = ({ dateInfo, event_data }) => {
+		// console.log('DATE_INFO: ', dateInfo);
+		// console.log('=========================');
+		// console.log('DATE_INFO_FULL_DATE: ', dateInfo.fullDate);
+		// console.log('EVENT_DATA_DATE: ', event_data.start_time);
+		// console.log(isSameDate(dateInfo.fullDate, event_data.start_time));
+		// console.log('=========================\n\n');
+		// console.log(IS);
+		// if (!dateInfo.isToday) return null;
+		if (!isSameDate(dateInfo.fullDate, event_data.start_time)) return null;
+		// const event_data = transformBookingToCalendarEvent(booking);
 
 		const start_hour =
 			event_data.start_time.getHours() +
@@ -109,8 +129,8 @@ const WeeklyView = () => {
 
 		const start_top = start_hour * 96;
 		// const height = start_hour
-		console.log('START_HOUR: ', start_hour);
-		console.log('END_HOUR: ', end_hour);
+		// console.log('START_HOUR: ', start_hour);
+		// console.log('END_HOUR: ', end_hour);
 		// const referenceHour = 9;
 		// const start_hour = 10.9 - referenceHour; // 7 PM
 		// const end_hour = 11 - referenceHour; // 8 PM
@@ -119,7 +139,7 @@ const WeeklyView = () => {
 
 		return (
 			<div
-				className='absolute bg-[#B5FAFF] bg-opacity-40 cursor-pointer left-2 right-2 rounded-md border border-[#00bfcc] p-1 z-20 shadow-md hover:shadow-lg'
+				className='absolute bg-[#B5FAFF] bg-opacity-5 cursor-pointer left-2 right-2 rounded-md border border-[#00bfcc] p-1 z-20 shadow-md hover:shadow-lg'
 				style={{
 					top: `${startTop}px`,
 					height: `${height}px`,
@@ -174,7 +194,13 @@ const WeeklyView = () => {
 						<TimeSlot key={hour} hour={hour} />
 					))}
 					<CurrentTimeLine />
-					<Event dateInfo={dateInfo} />
+					{bookings.map((item, idx) => (
+						<Event
+							key={idx}
+							dateInfo={dateInfo}
+							event_data={transformBookingToCalendarEvent(item)}
+						/>
+					))}
 				</div>
 			</CardContent>
 		</Card>
@@ -240,7 +266,12 @@ const WeeklyView = () => {
 			</div>
 			<div className='flex-1 hidden md:grid grid-cols-4 sticky top-24 z-30'>
 				{visibleDates.lg.map((dateInfo, index) => (
-					<div key={index} className='text-center py-2 bg-white border-b'>
+					<div
+						key={index}
+						className={`text-center py-2  border-b ${
+							dateInfo.isToday ? 'bg-[#B5FAFF] bg-opacity-40 ' : 'bg-white'
+						}`}
+					>
 						<div
 							className={`font-semibold ${
 								dateInfo.isToday ? 'text-[#00BFCC]' : ''
