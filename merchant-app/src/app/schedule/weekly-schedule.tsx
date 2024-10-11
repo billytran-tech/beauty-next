@@ -210,7 +210,7 @@ const WeeklyView = () => {
 			</div>
 			<div className='flex-1 grid grid-cols-1 sm:hidden sticky top-24'>
 				{visibleDates.sm.map((dateInfo, index) => (
-					<div className='text-center py-2 bg-white border-b'>
+					<div key={index} className='text-center py-2 bg-white border-b'>
 						<div
 							className={`font-semibold ${
 								dateInfo.isToday ? 'text-[#00BFCC]' : ''
@@ -225,7 +225,7 @@ const WeeklyView = () => {
 			</div>
 			<div className='flex-1 hidden sm:grid md:hidden grid-cols-2 sticky top-24'>
 				{visibleDates.md.map((dateInfo, index) => (
-					<div className='text-center py-2 bg-white  border-b'>
+					<div key={index} className='text-center py-2 bg-white  border-b'>
 						<div
 							className={`font-semibold ${
 								dateInfo.isToday ? 'text-[#00BFCC]' : ''
@@ -240,7 +240,7 @@ const WeeklyView = () => {
 			</div>
 			<div className='flex-1 hidden md:grid grid-cols-4 sticky top-24 z-30'>
 				{visibleDates.lg.map((dateInfo, index) => (
-					<div className='text-center py-2 bg-white border-b'>
+					<div key={index} className='text-center py-2 bg-white border-b'>
 						<div
 							className={`font-semibold ${
 								dateInfo.isToday ? 'text-[#00BFCC]' : ''
