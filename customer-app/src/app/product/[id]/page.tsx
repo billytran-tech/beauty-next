@@ -5,10 +5,10 @@ import { Icon } from '@iconify/react';
 import ImageSlider from '@/components/image-slider';
 import ImageGallery from '../components/ImageGallery';
 import GoogleMaps from '@/components/Map';
-import { getServiceById } from '@/lib/utils';
 import ProfileGoogleMaps from '@/components/MapStatic';
 import Link from 'next/link';
 import BookButton from '@/components/bookings/book-button';
+import { notFound } from 'next/navigation';
 
 interface Service {
 	_id: string;
@@ -56,7 +56,12 @@ export default async function ProductPage({
 }: {
 	params: { id: string };
 }) {
-	const product = (await getServiceById(id)) as Service;
+	const response = await fetch(`${process.env.API_URL}/services/get/${id}`);
+	if (!response.ok) {
+		notFound();
+	}
+	const product = await response.json();
+
 	return (
 		<div className='flex flex-col w-full h-full px-px space-y-4 xl:px-24 2xl:px-56'>
 			<div className='hidden md:flex w-full h-20 border border-[#d5d5d5] bg-[#f7f7f7] rounded-lg p-6 items-center justify-between'>
@@ -69,7 +74,6 @@ export default async function ProductPage({
 						{product.price.currency.symbol} {product.price.amount}
 					</p>
 				</div>
-				{/* <Button>Book</Button> */}
 				<div className='flex w-64 justify-end'>
 					<BookButton service={product} />
 				</div>
