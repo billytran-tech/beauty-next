@@ -1,12 +1,71 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader } from '@/components/card';
+import { Card, CardContent } from '@/components/card';
 import { Badge } from '@/components/badge';
 
+interface Booking {
+	_id: string;
+	customer: {
+		id: string;
+		name: string;
+		profile_picture_url: string | null;
+	};
+	merchant: {
+		id: string;
+		profile_picture_url: string | null;
+		name: string;
+	};
+	service: {
+		_id: string;
+		service_name: string;
+		duration_minutes: number;
+		out_call: boolean;
+		description: string;
+		images: string[];
+		price: {
+			currency: {
+				symbol: string;
+				name: string;
+				code: string;
+			};
+			amount: number;
+		};
+		owner_id: string;
+	};
+	date_created: string;
+	booking_status: string;
+	payment_status: string;
+	appointment_date: {
+		start_time: string;
+		end_time: string;
+	};
+	appointment_location: string | null;
+	comments: string | null;
+}
+
+interface CalendarEvent {
+	_id: string;
+	service_name: string;
+	start_time: Date;
+	end_time: Date;
+	customer_name: string;
+	profile_picture_url: string;
+	booking_status: string;
+}
+
+interface DateInfo {
+	date: number;
+	day: string;
+	month: string;
+	isToday: boolean;
+	fullDate: Date;
+}
+
 const referenceHour = 8;
-const WeeklyView = ({ bookings }: { bookings: any[] }) => {
-	const [currentDayOffset, setCurrentDayOffset] = useState(0);
-	const [currentTime, setCurrentTime] = useState(new Date());
+
+const WeeklyView: React.FC<{ bookings: Booking[] }> = ({ bookings }) => {
+	const [currentDayOffset, setCurrentDayOffset] = useState<number>(0);
+	const [currentTime, setCurrentTime] = useState<Date>(new Date());
 
 	useEffect(() => {
 		const timer = setInterval(() => {
@@ -16,13 +75,8 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 		return () => clearInterval(timer);
 	}, []);
 
-	// console.log()
-	// for (let index = 0; index < bookings.length; index++) {
-	// 	console.log('BOOKING:\n', bookings[index]);
-	// 	console.log('EVENT:\n', transformBookingToCalendarEvent(bookings[index]));
-	// }
-	const getDates = (startOffset: number) => {
-		const dates = [] as Date[];
+	const getDates = (startOffset: number): DateInfo[] => {
+		const dates: DateInfo[] = [];
 		const today = new Date();
 		const daysOfWeek = [
 			'Sunday',
@@ -36,7 +90,6 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 
 		for (let i = 0; i < 7; i++) {
 			const date = new Date(today);
-			// console.log('DATE: ', date);
 			date.setDate(today.getDate() + startOffset + i);
 
 			dates.push({
@@ -64,10 +117,11 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 		(_, i) => i + referenceHour
 	);
 
-	const TimeSlot = ({ hour }) => (
+	const TimeSlot: React.FC<{ hour: number }> = ({ hour }) => (
 		<div className='h-24 border-t border-gray-200 relative'></div>
 	);
-	const TimeSlotMain = ({ hour }) => (
+
+	const TimeSlotMain: React.FC<{ hour: number }> = ({ hour }) => (
 		<div className='h-24 border-t border-gray-200 relative'>
 			<span className='absolute -top-2.5 left-0 text-xs text-gray-500'>
 				{hour === 0
@@ -81,18 +135,17 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 		</div>
 	);
 
-	const CurrentTimeLine = () => {
+	const CurrentTimeLine: React.FC = () => {
 		const now = currentTime;
 		const hours = now.getHours();
 		const minutes = now.getMinutes();
-		const top = ((hours - referenceHour) * 60 + minutes) * (96 / 60); // Convert to pixels based on our height per hour
+		const top = ((hours - referenceHour) * 60 + minutes) * (96 / 60);
 
 		return (
 			<div
 				className='absolute left-0 right-0 h-0.5 bg-red-500 z-10'
 				style={{ top: `${top}px` }}
 			>
-				{/* <span>{now.toISOString()}</span> */}
 				<div className='absolute -left-1 -top-1 w-2 h-2 rounded-full bg-red-500' />
 			</div>
 		);
@@ -105,17 +158,12 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 			date1.getDate() === date2.getDate()
 		);
 	}
-	const Event = ({ dateInfo, event_data }) => {
-		// console.log('DATE_INFO: ', dateInfo);
-		// console.log('=========================');
-		// console.log('DATE_INFO_FULL_DATE: ', dateInfo.fullDate);
-		// console.log('EVENT_DATA_DATE: ', event_data.start_time);
-		// console.log(isSameDate(dateInfo.fullDate, event_data.start_time));
-		// console.log('=========================\n\n');
-		// console.log(IS);
-		// if (!dateInfo.isToday) return null;
+
+	const Event: React.FC<{ dateInfo: DateInfo; event_data: CalendarEvent }> = ({
+		dateInfo,
+		event_data,
+	}) => {
 		if (!isSameDate(dateInfo.fullDate, event_data.start_time)) return null;
-		// const event_data = transformBookingToCalendarEvent(booking);
 
 		const start_hour =
 			event_data.start_time.getHours() +
@@ -127,14 +175,7 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 			event_data.end_time.getMinutes() / 60 -
 			referenceHour;
 
-		const start_top = start_hour * 96;
-		// const height = start_hour
-		// console.log('START_HOUR: ', start_hour);
-		// console.log('END_HOUR: ', end_hour);
-		// const referenceHour = 9;
-		// const start_hour = 10.9 - referenceHour; // 7 PM
-		// const end_hour = 11 - referenceHour; // 8 PM
-		const startTop = start_hour * 96; // 14px per hour
+		const startTop = start_hour * 96;
 		const height = (end_hour - start_hour) * 96;
 
 		return (
@@ -147,49 +188,32 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 			>
 				<div className='flex flex-col h-full '>
 					<p className='sm:text-sm lg:text-base font-semibold text-[#00BFCC]'>
-						{/* {event_data.start_time.getHours()}:
-						{event_data.start_time.getMinutes()} -
-						{event_data.end_time.getHours()}:{event_data.end_time.getMinutes()} */}
 						{event_data.start_time
 							.toLocaleTimeString()
 							.slice(
 								0,
 								event_data.start_time.toLocaleTimeString().lastIndexOf(':')
 							)}{' '}
-						-{' '}
+						-
 						{event_data.end_time
 							.toLocaleTimeString()
 							.slice(
 								0,
 								event_data.end_time.toLocaleTimeString().lastIndexOf(':')
 							)}
-						{/* 05:00 - 07:00 */}
 					</p>
 					<p className='truncate font-medium md:text-sm lg:text-base'>
 						{event_data.service_name}
 					</p>
-					{/* <div className='flex justify-between items-center md:flex-col lg:flex-row'>
-						<div className='flex items-center space-x-2'>
-							<div className='h-8 w-8 bg-gray-500 rounded-full'></div>
-							<p className='md:text-sm lg:text-base'>
-								{event_data.customer_name}
-							</p>
-						</div>
-						<Badge className='w-fit bg-[#DCFFDB] text-[#14AC0F] h-6 text-xs'>
-							Confirmed
-						</Badge>
-					</div> */}
 				</div>
 			</div>
 		);
 	};
 
-	const DayColumn = ({ dateInfo }) => (
+	const DayColumn: React.FC<{ dateInfo: DateInfo }> = ({ dateInfo }) => (
 		<Card className='border-none shadow-none h-[calc(100vh-200px)] flex flex-col'>
 			<CardContent className='flex-1 p-2 relative'>
 				<div className='relative' style={{ height: '336px' }}>
-					{' '}
-					{/* 24 hours * 14px */}
 					{hours.map((hour) => (
 						<TimeSlot key={hour} hour={hour} />
 					))}
@@ -292,21 +316,18 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 					))}
 				</div>
 
-				{/* Small screens - 1 day */}
 				<div className='flex-1 grid grid-cols-1 sm:hidden'>
 					{visibleDates.sm.map((dateInfo, index) => (
 						<DayColumn key={index} dateInfo={dateInfo} />
 					))}
 				</div>
 
-				{/* Medium screens - 3 days */}
 				<div className='flex-1 hidden sm:grid md:hidden grid-cols-2'>
 					{visibleDates.md.map((dateInfo, index) => (
 						<DayColumn key={index} dateInfo={dateInfo} />
 					))}
 				</div>
 
-				{/* Large screens - 7 days */}
 				<div className='flex-1 hidden md:grid grid-cols-4'>
 					{visibleDates.lg.map((dateInfo, index) => (
 						<DayColumn key={index} dateInfo={dateInfo} />
@@ -319,48 +340,7 @@ const WeeklyView = ({ bookings }: { bookings: any[] }) => {
 
 export default WeeklyView;
 
-const booking = {
-	_id: '650f05be63e0e32556cece98',
-	customer: {
-		id: '11b34814',
-		name: 'Steve',
-		profile_picture_url: null,
-	},
-	merchant: {
-		id: '4814270',
-		profile_picture_url: null,
-		name: 'Emanual ',
-	},
-	service: {
-		_id: 'c7caa70',
-		service_name: 'Classic Haircut',
-		duration_minutes: 45,
-		out_call: true,
-		description:
-			'A timeless haircut that suits your style and preferences. Our experienced barbers will give you a fresh look.',
-		images: [],
-		price: {
-			currency: {
-				symbol: 'CA$',
-				name: 'Canadian Dollar',
-				code: 'CAD',
-			},
-			amount: 25,
-		},
-		owner_id: '4814270',
-	},
-	date_created: '2023-09-23T15:35:26.988265+00:00',
-	booking_status: 'Pending',
-	payment_status: 'Pending',
-	appointment_date: {
-		start_time: '2024-10-13T09:00:00+02:00',
-		end_time: '2024-10-13T09:45:00+02:00',
-	},
-	appointment_location: null,
-	comments: null,
-};
-
-function transformBookingToCalendarEvent(booking) {
+function transformBookingToCalendarEvent(booking: Booking): CalendarEvent {
 	return {
 		_id: booking._id,
 		service_name: booking.service.service_name,
