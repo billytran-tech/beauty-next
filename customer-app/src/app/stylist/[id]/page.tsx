@@ -3,6 +3,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/avatar';
 import ProfileGoogleMaps from '@/components/MapStatic';
 import ScrollableContainer from '../components/scroll-container';
 import { getMerchantByUsername } from '@/lib/utils';
+import { notFound } from 'next/navigation';
 interface Currency {
 	code: string;
 	symbol: string;
@@ -63,7 +64,13 @@ export default async function StylistPage({
 }: {
 	params: { id: string };
 }) {
-	const merchant = (await getMerchantByUsername(id)) as MerchantProfile;
+	const response = await fetch(
+		`${process.env.API_URL}/merchant/username/${id}`
+	);
+	if (!response.ok) {
+		notFound();
+	}
+	const merchant = await response.json();
 
 	return (
 		<div className='flex flex-col lg:flex-row lg:space-y-0 space-y-4 md:space-x-6 xl:px-24 2xl:px-56'>
