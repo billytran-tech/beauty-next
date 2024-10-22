@@ -18,7 +18,6 @@ const Header = () => {
 	const scrolled = useScroll(5);
 	const selectedLayout = useSelectedLayoutSegment();
 	const pathname = usePathname();
-	console.log(pathname, 'CURRENT PATH');
 
 	return (
 		<div

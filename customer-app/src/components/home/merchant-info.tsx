@@ -4,7 +4,7 @@ import Image from 'next/image';
 export function MerchantInfoSection() {
 	return (
 		<section className='space-y-4 md:grid md:grid-cols-2 gap-5 md:space-y-0'>
-			<div className='space-y-4'>
+			<div className='space-y-4 '>
 				<p className='font-semibold text-xl self-stretch text-[#3b3c4b] sm:text-2xl lg:text-3xl max-w-[500px]'>
 					If you&apos;re a{' '}
 					<span className='text-[#f971ff]'>beauty professional</span> having
@@ -26,14 +26,12 @@ export function MerchantInfoSection() {
 					</p>
 				</div>
 
-				<div className='relative'>
+				<div className='relative min-h-52'>
 					<Image
 						src='/images/world2.png'
 						alt='World Map'
-						width={500}
-						height={150}
-						layout='responsive'
-						style={{ objectFit: 'cover' }}
+						fill
+						style={{ objectFit: 'contain' }}
 						className='rounded-md'
 					/>
 				</div>

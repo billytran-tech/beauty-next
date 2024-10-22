@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './merchant.module.css';
+// import styles from './homepage.module.css';
 import {
 	Accordion,
 	AccordionContent,
@@ -9,7 +9,7 @@ import {
 
 export function FAQSection() {
 	return (
-		<section className='bg-[#f9fafb] md:grid md:grid-cols-2 md:p-10'>
+		<section className='bg-[#f9fafb] -ml-[1rem] px-4 md:grid md:grid-cols-2 md:p-10 w-screen xl:-ml-[7rem] 2xl:-ml-[15rem]'>
 			{/* heading */}
 			<div className='flex flex-col items-center justify-center space-y-4 md:items-start md:justify-start md:border-r-2 border-[#00bfcc] md:pl-16'>
 				<p className='font-semibold text-xl self-stretch sm:text-2xl lg:text-3xl text-center md:text-start'>
@@ -38,6 +38,38 @@ export function FAQSection() {
 			</div>
 		</section>
 	);
+	// return (
+	// 	<section className='flex bg-[#f9fafb] w-screen xl:-ml-28 2xl:-ml-60 p-4 lg:p-6'>
+	// 		{/* heading */}
+	// 		<div className={styles.FAQLeft}>
+	// 			<p className={styles.FAQHeading}>Have a question?</p>
+	// 			<p className={styles.FAQSecHeading}>We got you covered!</p>
+	// 		</div>
+
+	// 		{/* <div className={styles.FAQLine} /> */}
+
+	// 		<div className={styles.FAQRight}>
+	// 			<p className={styles.faqSubHeading}>Top Questions:</p>
+
+	// 			{/* Question Accordions */}
+	// 			{FAQQuestions.map((item, index) => (
+	// 				<div key={index}>
+	// 					<Accordion type='single' collapsible key={index}>
+	// 						<AccordionItem value='key' className=''>
+	// 							<AccordionTrigger className='bg-white font-semibold rounded-lg px-4 w-full'>
+	// 								{item.question}
+	// 							</AccordionTrigger>
+	// 							<AccordionContent>{item.answer}</AccordionContent>
+	// 						</AccordionItem>
+	// 					</Accordion>
+	// 					{/* <Accordion title={item.question}>
+	// 									<p>{item.answer}</p>
+	// 								</Accordion> */}
+	// 				</div>
+	// 			))}
+	// 		</div>
+	// 	</section>
+	// );
 }
 
 {

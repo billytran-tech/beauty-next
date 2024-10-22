@@ -1,17 +1,140 @@
 import React from 'react';
-import { HomePageCallToAction } from '@/components/home/call-to-action';
-export function MerchantSetupSteps() {
-	return (
-		<section className=' space-y-4 lg:space-y-6 gap-5'>
-			<p className='self-stretch text-[#00a7b2] font-semibold text-lg text-center'>
-				How it works
-			</p>
-			<p className='font-semibold text-xl self-stretch sm:text-2xl lg:text-3xl text-center'>
-				Begin your journey with ease{' '}
-			</p>
 
-			<div className='space-y-4 md:grid md:grid-cols-3 md:space-y-0 gap-5 text-sm lg:text-base'>
-				<div className='border rounded-xl h-44 p-4 space-y-3'>
+import { HomePageCallToAction } from '@/components/home/call-to-action';
+import Link from 'next/link';
+
+import styles from './homepage.module.css';
+
+export function MerchantSetupSteps() {
+	// return (
+	// 	<section className=' space-y-4 lg:space-y-6 gap-5'>
+	// 		<p className='self-stretch text-[#00a7b2] font-semibold text-lg text-center'>
+	// 			How it works
+	// 		</p>
+	// 		<p className='font-semibold text-xl self-stretch sm:text-2xl lg:text-3xl text-center'>
+	// 			Begin your journey with ease{' '}
+	// 		</p>
+
+	// 		<div className='space-y-4 md:grid md:grid-cols-3 md:space-y-0 gap-5 text-sm lg:text-base'>
+	// 			<div className='border rounded-xl h-44 p-4 space-y-3'>
+	// 				<svg
+	// 					xmlns='http://www.w3.org/2000/svg'
+	// 					width='36'
+	// 					height='36'
+	// 					viewBox='0 0 36 36'
+	// 					fill='none'
+	// 				>
+	// 					<path
+	// 						d='M17.9996 0.75C16.8471 0.75 15.7247 1.1177 14.7956 1.79961L12.7331 3.31461C12.3221 3.61611 11.8436 3.81411 11.3396 3.89061L8.80911 4.27911C7.67012 4.45414 6.61665 4.98796 5.80194 5.80294C4.98723 6.61792 4.45376 7.67156 4.27911 8.81061L3.89061 11.3396C3.81411 11.8436 3.61612 12.3221 3.31462 12.7331L1.79961 14.7956C1.1177 15.7247 0.75 16.8471 0.75 17.9996C0.75 19.1521 1.1177 20.2745 1.79961 21.2036L3.31462 23.2661C3.61628 23.6773 3.81391 24.1554 3.89061 24.6596L4.27911 27.1901C4.45414 28.3291 4.98796 29.3826 5.80294 30.1973C6.61792 31.012 7.67156 31.5455 8.81061 31.7201L11.3396 32.1086C11.8438 32.1853 12.3219 32.3829 12.7331 32.6846L14.7956 34.1996C15.7247 34.8815 16.8471 35.2492 17.9996 35.2492C19.1521 35.2492 20.2745 34.8815 21.2036 34.1996L23.2661 32.6846C23.6773 32.3829 24.1554 32.1853 24.6596 32.1086L27.1901 31.7201C28.3291 31.5451 29.3826 31.0113 30.1973 30.1963C31.012 29.3813 31.5455 28.3277 31.7201 27.1886L32.1086 24.6596C32.1853 24.1554 32.383 23.6773 32.6846 23.2661L34.1996 21.2036C34.8815 20.2745 35.2492 19.1521 35.2492 17.9996C35.2492 16.8471 34.8815 15.7247 34.1996 14.7956L32.6846 12.7331C32.3831 12.3221 32.1851 11.8436 32.1086 11.3396L31.7201 8.80911C31.5451 7.67012 31.0113 6.61666 30.1963 5.80194C29.3813 4.98723 28.3277 4.45376 27.1886 4.27911L24.6596 3.89061C24.1556 3.81411 23.6771 3.61461 23.2661 3.31461L21.2036 1.79961C20.2745 1.1177 19.1521 0.75 17.9996 0.75Z'
+	// 						fill='url(#paint0_linear_1_10565)'
+	// 					/>
+	// 					<defs>
+	// 						<linearGradient
+	// 							id='paint0_linear_1_10565'
+	// 							x1='0.75'
+	// 							y1='0.75'
+	// 							x2='38.3845'
+	// 							y2='31.3994'
+	// 							gradientUnits='userSpaceOnUse'
+	// 						>
+	// 							<stop stopColor='#F738FF' />
+	// 							<stop offset='1' stopColor='#00EFFF' />
+	// 						</linearGradient>
+	// 					</defs>
+	// 				</svg>
+	// 				<p className='font-semibold text-lg'>Create a free account</p>
+	// 				<p className='text-[#6e7082]'>
+	// 					No cost to join. Sign up. Get access to your personal dashboard to
+	// 					follow up with your new clients
+	// 				</p>
+	// 			</div>
+	// 			<div className='border rounded-xl h-44 p-4 space-y-3'>
+	// 				<svg
+	// 					xmlns='http://www.w3.org/2000/svg'
+	// 					width='36'
+	// 					height='36'
+	// 					viewBox='0 0 36 36'
+	// 					fill='none'
+	// 				>
+	// 					<path
+	// 						d='M17.9996 0.75C16.8471 0.75 15.7247 1.1177 14.7956 1.79961L12.7331 3.31461C12.3221 3.61611 11.8436 3.81411 11.3396 3.89061L8.80911 4.27911C7.67012 4.45414 6.61665 4.98796 5.80194 5.80294C4.98723 6.61792 4.45376 7.67156 4.27911 8.81061L3.89061 11.3396C3.81411 11.8436 3.61612 12.3221 3.31462 12.7331L1.79961 14.7956C1.1177 15.7247 0.75 16.8471 0.75 17.9996C0.75 19.1521 1.1177 20.2745 1.79961 21.2036L3.31462 23.2661C3.61628 23.6773 3.81391 24.1554 3.89061 24.6596L4.27911 27.1901C4.45414 28.3291 4.98796 29.3826 5.80294 30.1973C6.61792 31.012 7.67156 31.5455 8.81061 31.7201L11.3396 32.1086C11.8438 32.1853 12.3219 32.3829 12.7331 32.6846L14.7956 34.1996C15.7247 34.8815 16.8471 35.2492 17.9996 35.2492C19.1521 35.2492 20.2745 34.8815 21.2036 34.1996L23.2661 32.6846C23.6773 32.3829 24.1554 32.1853 24.6596 32.1086L27.1901 31.7201C28.3291 31.5451 29.3826 31.0113 30.1973 30.1963C31.012 29.3813 31.5455 28.3277 31.7201 27.1886L32.1086 24.6596C32.1853 24.1554 32.383 23.6773 32.6846 23.2661L34.1996 21.2036C34.8815 20.2745 35.2492 19.1521 35.2492 17.9996C35.2492 16.8471 34.8815 15.7247 34.1996 14.7956L32.6846 12.7331C32.3831 12.3221 32.1851 11.8436 32.1086 11.3396L31.7201 8.80911C31.5451 7.67012 31.0113 6.61666 30.1963 5.80194C29.3813 4.98723 28.3277 4.45376 27.1886 4.27911L24.6596 3.89061C24.1556 3.81411 23.6771 3.61461 23.2661 3.31461L21.2036 1.79961C20.2745 1.1177 19.1521 0.75 17.9996 0.75Z'
+	// 						fill='url(#paint0_linear_1_10565)'
+	// 					/>
+	// 					<defs>
+	// 						<linearGradient
+	// 							id='paint0_linear_1_10565'
+	// 							x1='0.75'
+	// 							y1='0.75'
+	// 							x2='38.3845'
+	// 							y2='31.3994'
+	// 							gradientUnits='userSpaceOnUse'
+	// 						>
+	// 							<stop stopColor='#F738FF' />
+	// 							<stop offset='1' stopColor='#00EFFF' />
+	// 						</linearGradient>
+	// 					</defs>
+	// 				</svg>{' '}
+	// 				<p className='font-semibold text-lg'>
+	// 					Add your services to the platform
+	// 				</p>
+	// 				<p className='text-[#6e7082]'>
+	// 					Upload your best pictures set your price.
+	// 				</p>
+	// 			</div>
+
+	// 			<div className='border rounded-xl h-44 p-4 space-y-3'>
+	// 				<svg
+	// 					xmlns='http://www.w3.org/2000/svg'
+	// 					width='36'
+	// 					height='36'
+	// 					viewBox='0 0 36 36'
+	// 					fill='none'
+	// 				>
+	// 					<path
+	// 						d='M17.9996 0.75C16.8471 0.75 15.7247 1.1177 14.7956 1.79961L12.7331 3.31461C12.3221 3.61611 11.8436 3.81411 11.3396 3.89061L8.80911 4.27911C7.67012 4.45414 6.61665 4.98796 5.80194 5.80294C4.98723 6.61792 4.45376 7.67156 4.27911 8.81061L3.89061 11.3396C3.81411 11.8436 3.61612 12.3221 3.31462 12.7331L1.79961 14.7956C1.1177 15.7247 0.75 16.8471 0.75 17.9996C0.75 19.1521 1.1177 20.2745 1.79961 21.2036L3.31462 23.2661C3.61628 23.6773 3.81391 24.1554 3.89061 24.6596L4.27911 27.1901C4.45414 28.3291 4.98796 29.3826 5.80294 30.1973C6.61792 31.012 7.67156 31.5455 8.81061 31.7201L11.3396 32.1086C11.8438 32.1853 12.3219 32.3829 12.7331 32.6846L14.7956 34.1996C15.7247 34.8815 16.8471 35.2492 17.9996 35.2492C19.1521 35.2492 20.2745 34.8815 21.2036 34.1996L23.2661 32.6846C23.6773 32.3829 24.1554 32.1853 24.6596 32.1086L27.1901 31.7201C28.3291 31.5451 29.3826 31.0113 30.1973 30.1963C31.012 29.3813 31.5455 28.3277 31.7201 27.1886L32.1086 24.6596C32.1853 24.1554 32.383 23.6773 32.6846 23.2661L34.1996 21.2036C34.8815 20.2745 35.2492 19.1521 35.2492 17.9996C35.2492 16.8471 34.8815 15.7247 34.1996 14.7956L32.6846 12.7331C32.3831 12.3221 32.1851 11.8436 32.1086 11.3396L31.7201 8.80911C31.5451 7.67012 31.0113 6.61666 30.1963 5.80194C29.3813 4.98723 28.3277 4.45376 27.1886 4.27911L24.6596 3.89061C24.1556 3.81411 23.6771 3.61461 23.2661 3.31461L21.2036 1.79961C20.2745 1.1177 19.1521 0.75 17.9996 0.75Z'
+	// 						fill='url(#paint0_linear_1_10565)'
+	// 					/>
+	// 					<defs>
+	// 						<linearGradient
+	// 							id='paint0_linear_1_10565'
+	// 							x1='0.75'
+	// 							y1='0.75'
+	// 							x2='38.3845'
+	// 							y2='31.3994'
+	// 							gradientUnits='userSpaceOnUse'
+	// 						>
+	// 							<stop stopColor='#F738FF' />
+	// 							<stop offset='1' stopColor='#00EFFF' />
+	// 						</linearGradient>
+	// 					</defs>
+	// 				</svg>{' '}
+	// 				<p className='font-semibold text-lg'>Setup your schedule</p>
+	// 				<p className='text-[#6e7082]'>
+	// 					Set up your availability and work with clients whenever you feel
+	// 					like it.
+	// 				</p>
+	// 			</div>
+	// 		</div>
+	// 		<div className='flex items-center justify-center'>
+	// 			<HomePageCallToAction />
+	// 		</div>
+	// 	</section>
+	// );
+	return (
+		<section className={styles.StylistSection}>
+			<div className={styles.StylistSection}>
+				{/* p tag */}
+				<p className={styles.StylistSectionFirstTitle}>How it works</p>
+				{/* p tag */}
+				<p className={styles.StylistSectionSecondTitle}>
+					Begin your journey with ease
+				</p>
+			</div>
+			{/* Selling Points Cards */}
+			<div className={styles.SPCards}>
+				{/* Card 1 */}
+				<div className={styles.SPCardContainer}>
+					{/* icon */}
 					<svg
 						xmlns='http://www.w3.org/2000/svg'
 						width='36'
@@ -32,18 +155,21 @@ export function MerchantSetupSteps() {
 								y2='31.3994'
 								gradientUnits='userSpaceOnUse'
 							>
-								<stop stop-color='#F738FF' />
-								<stop offset='1' stop-color='#00EFFF' />
+								<stop stopColor='#F738FF' />
+								<stop offset='1' stopColor='#00EFFF' />
 							</linearGradient>
 						</defs>
 					</svg>
-					<p className='font-semibold text-lg'>Create a free account</p>
-					<p className='text-[#6e7082]'>
-						No cost to join. Sign up. Get access to your personal dashboard to
-						follow up with your new clients
+					{/* title */}
+					<p className={styles.SPCardTitle}>Create a free account</p>
+					{/* content */}
+					<p className={styles.SPCardContent}>
+						No cost to join. Sign up with your email to access your personal
+						dashboard.
 					</p>
 				</div>
-				<div className='border rounded-xl h-44 p-4 space-y-3'>
+				{/* Card 2 */}
+				<div className={styles.SPCardContainer}>
 					<svg
 						xmlns='http://www.w3.org/2000/svg'
 						width='36'
@@ -64,20 +190,20 @@ export function MerchantSetupSteps() {
 								y2='31.3994'
 								gradientUnits='userSpaceOnUse'
 							>
-								<stop stop-color='#F738FF' />
-								<stop offset='1' stop-color='#00EFFF' />
+								<stop stopColor='#F738FF' />
+								<stop offset='1' stopColor='#00EFFF' />
 							</linearGradient>
 						</defs>
-					</svg>{' '}
-					<p className='font-semibold text-lg'>
-						Add your services to the platform
-					</p>
-					<p className='text-[#6e7082]'>
-						Upload your best pictures set your price.
-					</p>
-				</div>
+					</svg>
 
-				<div className='border rounded-xl h-44 p-4 space-y-3'>
+					<p className={styles.SPCardTitle}>Add your service to the platform</p>
+					<p className={styles.SPCardContent}>
+						Upload your best pictures and select your favourite payment currency
+						for clients booking you across the globe.
+					</p>
+				</div>
+				{/* Card 3 */}
+				<div className={styles.SPCardContainer}>
 					<svg
 						xmlns='http://www.w3.org/2000/svg'
 						width='36'
@@ -98,18 +224,22 @@ export function MerchantSetupSteps() {
 								y2='31.3994'
 								gradientUnits='userSpaceOnUse'
 							>
-								<stop stop-color='#F738FF' />
-								<stop offset='1' stop-color='#00EFFF' />
+								<stop stopColor='#F738FF' />
+								<stop offset='1' stopColor='#00EFFF' />
 							</linearGradient>
 						</defs>
-					</svg>{' '}
-					<p className='font-semibold text-lg'>Setup your schedule</p>
-					<p className='text-[#6e7082]'>
-						Set up your availability and work with clients whenever you feel
-						like it.
+					</svg>
+
+					<p className={styles.SPCardTitle}>
+						Sit back, we bring you notifications
+					</p>
+					<p className={styles.SPCardContent}>
+						Control your workflow and get booking appointments based on your
+						availability anytime in the year.
 					</p>
 				</div>
 			</div>
+
 			<div className='flex items-center justify-center'>
 				<HomePageCallToAction />
 			</div>

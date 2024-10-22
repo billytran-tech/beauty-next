@@ -23,7 +23,7 @@ export async function HomeExploreCardsSection() {
 					))}
 				</div>
 			</Suspense>
-			<div className='flex items-center justify-center'>
+			{/* <div className='flex items-center justify-center'>
 				<Button
 					asChild
 					variant='suav'
@@ -31,7 +31,7 @@ export async function HomeExploreCardsSection() {
 				>
 					<Link href='/explore'>Explore Stylists</Link>
 				</Button>
-			</div>
+			</div> */}
 		</section>
 	);
 }

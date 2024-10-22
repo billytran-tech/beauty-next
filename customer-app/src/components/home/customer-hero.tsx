@@ -10,7 +10,7 @@ export function CustomerHero() {
 	return (
 		<section className='space-y-4 md:grid md:grid-cols-2 gap-5 md:space-y-0 '>
 			{/* H1 Tag */}
-			<div className='space-y-4 lg:space-y-6 md:min-h-80'>
+			<div className='space-y-4 lg:space-y-6 md:min-h-72 flex flex-col justify-between'>
 				<h1 className='font-semibold text-xl self-stretch text-[#3b3c4b] sm:text-3xl lg:text-4xl max-w-[500px]'>
 					The App designed for you to find top stylists near you.
 				</h1>
@@ -41,8 +41,10 @@ export function CustomerHero() {
 					<Image
 						src='/images/image1hero.png'
 						alt='Left Image'
-						layout='fill'
-						objectFit='cover'
+						fill
+						style={{
+							objectFit: 'cover',
+						}}
 					/>
 				</div>
 				<div className={styles.rightColumn}>
@@ -50,24 +52,30 @@ export function CustomerHero() {
 						<Image
 							src='/images/image2hero.png'
 							alt='Top Right Image'
-							layout='fill'
-							objectFit='cover'
+							fill
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 					<div className={styles.imageContainer}>
 						<Image
 							src='/images/image3hero.png'
 							alt='Middle Right Image'
-							layout='fill'
-							objectFit='cover'
+							fill
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 					<div className={styles.imageContainer}>
 						<Image
 							src='/images/image4hero.png'
 							alt='Bottom Right Image'
-							layout='fill'
-							objectFit='cover'
+							fill
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 				</div>
@@ -78,8 +86,10 @@ export function CustomerHero() {
 					<Image
 						src='/images/image1hero.png'
 						alt='Left Image'
-						layout='fill'
-						objectFit='cover'
+						fill
+						style={{
+							objectFit: 'cover',
+						}}
 					/>
 				</div>
 				<div className={styles.rightColumn}>
@@ -87,36 +97,43 @@ export function CustomerHero() {
 						<Image
 							src='/images/image2hero.png'
 							alt='Top Right Image'
-							layout='fill'
-							objectFit='cover'
+							fill
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 					<div className={styles.imageContainer}>
 						<Image
 							src='/images/image3hero.png'
 							alt='Middle Right Image'
-							layout='fill'
-							objectFit='cover'
+							fill
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 					<div className={styles.imageContainer}>
 						<Image
 							src='/images/image4hero.png'
 							alt='Bottom Right Image'
-							layout='fill'
-							objectFit='cover'
+							fill
+							style={{
+								objectFit: 'cover',
+							}}
 						/>
 					</div>
 				</div>
 			</div>
 
-			<div className='relative sm:hidden'>
+			<div className='relative min-h-[350px] sm:hidden'>
 				<Image
 					src='/images/image5hero.png'
 					alt='World Map'
-					width={500}
-					height={150}
-					layout='responsive'
+					// width={500}
+					// height={150}
+					// sizes='300px'
+					fill
 					style={{ objectFit: 'cover' }}
 					className='rounded-md'
 				/>

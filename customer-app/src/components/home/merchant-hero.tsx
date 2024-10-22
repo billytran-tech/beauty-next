@@ -26,13 +26,11 @@ export function MerchantHero() {
 				</div>
 			</div>
 
-			<div className='relative'>
+			<div className='relative min-h-[350px] md:min-h-0'>
 				<Image
 					src='/images/stylist1hero.png'
 					alt='World Map'
-					width={500}
-					height={150}
-					layout='responsive'
+					fill
 					style={{ objectFit: 'cover' }}
 					className='rounded-md'
 				/>
