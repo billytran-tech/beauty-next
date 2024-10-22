@@ -7,38 +7,81 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/dialog';
+import {
+	Drawer,
+	DrawerContent,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+} from '@/components/drawer';
 import { Button } from '@/components/button';
+import { useMediaQuery } from '@/hooks/use-media-query';
+
 import { ExternalLink } from 'lucide-react';
 import SuavLogo from '../suav-logo';
 import Link from 'next/link';
 
 export function HomePageCallToAction() {
+	const [loading, setLoading] = React.useState(true);
+	const [open, setOpen] = React.useState<boolean>(false);
+	const isDesktop = useMediaQuery('(min-width: 768px)');
+
+	// Handle iframe load event
+	const handleIframeLoad = () => {
+		setLoading(false);
+	};
+	if (isDesktop) {
+		return (
+			<Dialog open={open} onOpenChange={setOpen}>
+				<DialogTrigger asChild>
+					<Button variant='suav' className='w-full h-12 md:w-56'>
+						Get Early Access
+					</Button>
+				</DialogTrigger>
+				<DialogContent className='max-w-[400px] sm:max-w-[450px] md:max-w-[600px] bg-white border-none shadow-none items-center justify-center'>
+					<div className='relative min-h-[600px] h-full w-full rounded-md '>
+						{loading && (
+							<div className='absolute inset-0 flex items-center justify-center bg-background/80'>
+								<div className='h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent'></div>
+							</div>
+						)}
+						<iframe
+							src='https://9ccbb653.sibforms.com/serve/MUIFAK7CZEMW4JX_zXPQuGfksUPcf6zyTR6xeG9FQx8yhx4hRZnLk-CHWaxMtSw_lyUc_2FqQW0-WHuALRpgop7WX6sZ8xFRZAgSsBUyKL6VBF14DLEqpohMTmoapZR4W5MuF3BHLuwS4IqPna_ZPduWy7I0SJToGTbVk2KGqab3ZYuZRq9jT7g2opNhDfAJNLf0IJ6HPdAxo_QX'
+							className='h-full w-[380px] sm:w-[400px] md:w-[580px] m-0 p-0'
+							allowFullScreen
+							onLoad={handleIframeLoad}
+							title='Embedded form'
+						/>
+					</div>
+				</DialogContent>
+			</Dialog>
+		);
+	}
 	return (
-		<Dialog>
-			<DialogTrigger asChild>
+		<Drawer open={open} onOpenChange={setOpen}>
+			<DrawerTrigger asChild>
 				<Button variant='suav' className='w-full h-12 md:w-56'>
 					Get Early Access
 				</Button>
-			</DialogTrigger>
-			<DialogContent className='sm:max-w-[450px] bg-white border-none shadow-none items-center justify-center'>
-				<div className='flex flex-col space-x-4 items-center justify-between space-y-6'>
-					<SuavLogo />
-					<div className='flex items-center space-x-1 hover:underline cursor-pointer'>
-						<div className='h-4 w-4 md:h-6 md:w-6'>
-							<WhatsAppSVG />
+			</DrawerTrigger>
+			<DrawerContent className='bg-white w-screen h-[95vh]'>
+				<div className='relative min-h-[600px] h-full w-full rounded-md '>
+					{loading && (
+						<div className='absolute inset-0 flex items-center justify-center bg-background/80'>
+							<div className='h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent'></div>
 						</div>
-						<Link
-							target='_blank'
-							href='https://chat.whatsapp.com/HAhqYKw4llc6D63HnJIoQm/'
-							className='text-xs sm:text-base'
-						>
-							Join our WhatsApp Community{' '}
-						</Link>
-						<ExternalLink size={14} />
-					</div>
+					)}
+					<iframe
+						src='https://9ccbb653.sibforms.com/serve/MUIFAK7CZEMW4JX_zXPQuGfksUPcf6zyTR6xeG9FQx8yhx4hRZnLk-CHWaxMtSw_lyUc_2FqQW0-WHuALRpgop7WX6sZ8xFRZAgSsBUyKL6VBF14DLEqpohMTmoapZR4W5MuF3BHLuwS4IqPna_ZPduWy7I0SJToGTbVk2KGqab3ZYuZRq9jT7g2opNhDfAJNLf0IJ6HPdAxo_QX'
+						className='h-full w-full'
+						allowFullScreen
+						onLoad={handleIframeLoad}
+						title='Embedded form'
+					/>
 				</div>
-			</DialogContent>
-		</Dialog>
+			</DrawerContent>
+		</Drawer>
 	);
 }
 
