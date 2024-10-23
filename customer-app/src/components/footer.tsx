@@ -20,6 +20,15 @@ export function Footer() {
 					>
 						<Icon icon='mdi:linkedin' height='20' width='20' />
 					</Link>
+					<Link
+						href='https://chat.whatsapp.com/HAhqYKw4llc6D63HnJIoQm'
+						target='_blank'
+					>
+						<Icon icon='la:whatsapp' height='20' width='20' />
+					</Link>
+					<Link href='https://www.instagram.com/suav.beauty' target='_blank'>
+						<Icon icon='mdi:instagram' height='20' width='20' />
+					</Link>
 				</div>
 			</div>
 			{FooterData.map((item, idx) => {
@@ -56,6 +65,15 @@ export function Footer() {
 						target='_blank'
 					>
 						<Icon icon='mdi:linkedin' height='20' width='20' />
+					</Link>
+					<Link
+						href='https://chat.whatsapp.com/HAhqYKw4llc6D63HnJIoQm'
+						target='_blank'
+					>
+						<Icon icon='la:whatsapp' height='20' width='20' />
+					</Link>
+					<Link href='https://www.instagram.com/suav.beauty' target='_blank'>
+						<Icon icon='mdi:instagram' height='20' width='20' />
 					</Link>
 				</div>
 			</div>
